@@ -1,0 +1,53 @@
+name: Synthetic development
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17-alpine@sha256:f9cf3e1f0066f0eb0c48707d864f0ac5941e9ff454a072077d97a4d278d07d73
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 127.0.0.1:5432:5432
+        options: --health-cmd pg_isready --health-interval 5s --health-timeout 3s --health-retries 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Check the runtime and synthetic prototypes
+        env:
+          DATABASE_URL: postgresql://postgres@127.0.0.1:5432/postgres
+        run: bash scripts/check.sh
+      - name: Audit locked dependencies and scan commits
+        run: bash scripts/audit.sh
+      - name: Exercise the desktop and mobile workflows
+        env:
+          DATABASE_URL: postgresql://postgres@127.0.0.1:5432/postgres
+          DACIA_BIND: 127.0.0.1:8101
+          DACIA_API_TARGET: http://127.0.0.1:8101
+        run: |
+          python3 -m venv "$RUNNER_TEMP/browser-tests"
+          source "$RUNNER_TEMP/browser-tests/bin/activate"
+          pip install -r tests/web/requirements.txt
+          playwright install --with-deps chromium
+          cargo build --workspace --locked
+          target/debug/dacia-api &
+          npm --prefix apps/web run dev -- --host 127.0.0.1 --strictPort &
+          curl --fail --retry 20 --retry-delay 1 --retry-all-errors http://127.0.0.1:5173/api/readyz
+          python3 -m unittest discover -s tests/web -v
+      - name: Generate a source dependency inventory
+        run: bash scripts/sbom.sh > "$RUNNER_TEMP/project-dacia.spdx.json"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: source-sbom
+          path: ${{ runner.temp }}/project-dacia.spdx.json

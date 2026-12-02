@@ -1,10 +1,18 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+python3 scripts/generate_synthetic_pedigree.py | diff -u fixtures/synthetic/pedigree.json -
 cargo fmt --all -- --check
-cargo clippy --workspace --all-targets -- -D warnings
-cargo test --workspace
-cd apps/web
-# Install dependencies once locally; use npm ci after the reviewed lockfile lands.
-npm run typecheck
-npm run build
+cargo clippy --locked --workspace --all-targets -- -D warnings
+cargo test --locked --workspace
+if [[ -n "${DATABASE_URL:-}" ]]; then
+    cargo test --locked --workspace -- --ignored
+else
+    echo "PostgreSQL integration tests skipped. Set DATABASE_URL to a disposable development database."
+fi
+npm --prefix apps/web ci --no-audit --no-fund
+npm --prefix apps/web run build
+npm --prefix apps/web test
+python3 -B -m unittest discover -s tests/science -v
+python3 -B -m unittest discover -s prototypes/markers -v
+python3 -B -m unittest discover -s prototypes/consent -v
