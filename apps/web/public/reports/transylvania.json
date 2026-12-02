@@ -7,7 +7,7 @@
   "period": "19th–20th centuries",
   "target_id": "synthetic-claudine-rhedey",
   "report_id": "DAC-TRA-001",
-  "revision": "1.0",
+  "revision": "2.0",
   "scope": "Historical family records with simulated DNA. The target’s own DNA was withheld and used only to check the predictions.",
   "cohort": "Six simulated relatives: Claudine’s three children, their father and both of Claudine’s parents.",
   "summary": "Across 2,454 scorable sites, the family established both letters at 1,037 and one letter at 1,325. The co-parent and the grandparents provide information from two generations.",
@@ -22,6 +22,150 @@
     "threshold": 0.9,
     "accepted": 1037,
     "correct": 1037
+  },
+  "comparison_note": "Each row adds relatives while keeping Claudine’s hidden DNA and the spots checked the same. The six-relative row gives the opening result.",
+  "comparisons": [
+    {
+      "label": "Three shared children",
+      "scorable": 2454,
+      "accepted": 120,
+      "correct": 120
+    },
+    {
+      "label": "Three children and their father",
+      "scorable": 2454,
+      "accepted": 462,
+      "correct": 462
+    },
+    {
+      "label": "Three children, their father and both of Claudine’s parents",
+      "scorable": 2454,
+      "accepted": 1037,
+      "correct": 1037
+    }
+  ],
+  "editions": {
+    "guide": {
+      "intro": "We gave Countess Claudine and her relatives invented DNA, then put her two test files aside. We tried to work out her DNA first from her children, then from the people on either side of them in the family tree.",
+      "sections": [
+        {
+          "id": "through-daughter",
+          "title": "A daughter shows where one letter came from",
+          "paragraphs": [
+            "At one spot, Claudine’s daughter had A/G and her father had A/A. He could only have passed on A. The daughter’s G had to come from Claudine. Claudine’s other letter was still open."
+          ]
+        },
+        {
+          "id": "through-parents",
+          "title": "Sometimes the grandparents finish the answer",
+          "paragraphs": [
+            "At another spot, all three children had T/C. Their father had T/T, so Claudine had to supply the C. Then we looked one generation further back. Claudine’s father had C/C and her mother had T/T. Claudine herself had to have T/C."
+          ]
+        },
+        {
+          "id": "reading-42",
+          "title": "What does 42.3% mean here?",
+          "paragraphs": [
+            "With all six relatives, the software got both letters right at 1,037 of 2,454 spots. At another 1,325, the family could still establish one letter. The remaining 92 stayed open.",
+            "Those counts describe this family with these six tests. A family with more children or different relatives available can give a different result."
+          ]
+        }
+      ]
+    },
+    "technical": {
+      "intro": "Three nested observation cohorts hold target, pedigree, assay masks and comparison loci fixed. Exact single-locus transmission constraints and external posterior probabilities are scored separately against withheld synthetic calls.",
+      "sections": [
+        {
+          "id": "simulation-and-masking",
+          "title": "Simulation, assay masks and comparison panel",
+          "paragraphs": [
+            "The simulator used seed 1476 and 2,464 biallelic SNPs on GRCh37/hg19, 112 per autosome. Founder allele frequencies were drawn independently from 0.2 to 0.8. Each chromosome transmission began on a random homolog. At distance d Morgans, the probability of switching homologs was (1 − exp(−2d))/2, using an illustrative sex-averaged map of 1 cM/Mb.",
+            "One vendor-style report per observed person supplied genotype input. The two assay designs omitted different markers and added simulated no-calls at rates of 1.2% and 1.8%. Called alleles contained no simulated genotyping errors. The scorer took the union of the target’s two reports after fitting. It could score 2,454 loci and excluded 10 with no comparison genotype."
+          ]
+        },
+        {
+          "id": "transylvania-genotype-sets",
+          "title": "Feasible genotypes across the three cohorts",
+          "paragraphs": [
+            "The three children share one father. At each locus, a candidate maternal genotype must explain all observed children with the same paternal genotype. Each typed parent of Claudine also constrains which allele she could inherit. An absent or missing observation permits all three genotypes for that person. If all feasible target genotypes contain the same allele, the family establishes at least one copy of that allele.",
+            "At rs17162987, three heterozygous T/C children admit every target genotype until their father’s T/T forces a maternal C. Claudine’s own parents supplied C/C and T/T calls, which establish her T/C genotype and agree with her withheld comparison.",
+            "The three-, four- and six-relative cohorts use the same target truth and retain the same observations for previously included people. At six relatives, 3,399/4,908 allele values (69.25%) were forced. A supported allele has no assigned chromosome copy until there is evidence for phase."
+          ],
+          "table": {
+            "columns": [
+              "Typed relatives",
+              "Complete loci",
+              "One allele",
+              "Unresolved"
+            ],
+            "rows": [
+              [
+                "3",
+                "119",
+                "1,786",
+                "549"
+              ],
+              [
+                "4",
+                "462",
+                "1,733",
+                "259"
+              ],
+              [
+                "6",
+                "1,037",
+                "1,325",
+                "92"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "transylvania-model-sensitivity",
+          "title": "Phasing sensitivity and decision rules",
+          "paragraphs": [
+            "AlphaPeel 1.4.0 ran five single-locus cycles, using a founder ALT probability of 0.5 and genotype-error probability of 0.0001. The scorer accepted a complete call at maximum genotype probability ≥0.90. Otherwise it tested the probability of at least one REF or ALT copy, choosing the stronger allele at ≥0.90 and REF on an exact tie. The scorer evaluated complete genotypes and allele presence separately.",
+            "Each cohort ran a second time with founder phasing disabled. In the three-child cohort the default setting added one complete call where direct inheritance established one allele. That call happened to match this target. The last column shows agreement when every scorable locus receives its maximum-probability genotype, including weak predictions."
+          ],
+          "table": {
+            "columns": [
+              "Typed relatives",
+              "Default calls ≥0.90",
+              "Phase off ≥0.90",
+              "Correct at maximum"
+            ],
+            "rows": [
+              [
+                "3",
+                "120",
+                "119",
+                "1,577 / 2,454"
+              ],
+              [
+                "4",
+                "462",
+                "462",
+                "1,793 / 2,454"
+              ],
+              [
+                "6",
+                "1,037",
+                "1,037",
+                "2,051 / 2,454"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "transylvania-replay",
+          "title": "Scope, uncertainty and reproduction",
+          "paragraphs": [
+            "The primary result concerns one simulated maternal genome and six available relatives. It has no between-family sampling interval. Linkage makes a site-by-site independence assumption unsuitable. The 100% concordance among accepted primary calls is conditional on this pedigree, assay design, error-free observations and threshold. Human accuracy requires a separate held-out cohort.",
+            "In fixtures/synthetic/transylvania, PROTOCOL.md defines the comparisons, manifest.json lists the selected reports and their hashes, and target_predictions.csv.gz contains all six frozen panels. From the repository root, run python3 fixtures/synthetic/transylvania/study.py --check to rescore them against the public target. result.json records input and output hashes for each fit. Adding --fit /path/to/AlphaPeel to that command reruns the six fits and checks their results."
+          ]
+        }
+      ]
+    }
   },
   "sections": [
     {
@@ -211,6 +355,10 @@
   },
   "sources": [
     {
+      "label": "Transylvanian protocol, frozen inputs and per-site predictions",
+      "url": "https://github.com/tuckthomas/Project-Dacia/tree/95d6661746fa9f065a82045d001b7b2b37475f95/fixtures/synthetic/transylvania"
+    },
+    {
       "label": "György Gaal, “Kisrédétől Erdőszentgyörgyön át Windsorig”, Művelődés, 23 February 2023",
       "url": "https://muvelodesfolyoirat.ro/kisredetol-erdoszentgyorgyon-at-windsorig"
     },
@@ -225,6 +373,10 @@
     {
       "label": "AlphaPeel 1.4.0",
       "url": "https://pypi.org/project/AlphaPeel/1.4.0/"
+    },
+    {
+      "label": "Whalen et al. (2018), Hybrid peeling for calling, phasing and imputation in pedigrees",
+      "url": "https://doi.org/10.1186/s12711-018-0438-2"
     }
   ]
 }

@@ -33,12 +33,20 @@ BUILD_INPUTS = {
     "apps/web/src/pedigree.ts",
     "apps/web/src/styles.css",
     "apps/web/src/Reports.tsx",
+    "apps/web/src/ReportEvidence.tsx",
     "apps/web/src/report.ts",
     "apps/web/src/reports.css",
     "apps/web/public/reports/wallachia.json",
     "apps/web/public/reports/wallachia.pdf",
     "apps/web/public/reports/transylvania.json",
     "apps/web/public/reports/transylvania.pdf",
+    "apps/web/public/reports/wallachia-guide.pdf",
+    "apps/web/public/reports/wallachia-technical.pdf",
+    "apps/web/public/reports/transylvania-guide.pdf",
+    "apps/web/public/reports/transylvania-technical.pdf",
+    "apps/web/public/reports/olt.json",
+    "apps/web/public/reports/olt-guide.pdf",
+    "apps/web/public/reports/olt-technical.pdf",
 }
 
 

@@ -2,7 +2,7 @@
 
 These Chromium tests cover PRO-6 (WP-01) web and API smoke checks and the bounded PRO-20 (WP-15) pedigree prototype. They exercise the read-only fixture workspace and the tree portion of T-031. Positive cases use the live web proxy and API, compare the response with the versioned fixture, and check the rendered browser interactions. The error, empty and malformed response cases intercept only the pedigree request. The recovery step after the simulated HTTP 503 uses the live API.
 
-The research report tests also exercise homepage discovery by keyboard, navigation between families, the pedigree's relationship table, and the metric values and denominators rendered from live report data. They verify that Chromium downloads the actual PDF document and compare its bytes with the direct PDF response. Run just these tests with `python -m unittest discover -s tests/web -p 'test_reports.py' -v`. Both report JSON and PDF assets must be present. [Offline report checks](../reports/README.md)
+The research report tests cover the Wallachia, Transylvania and Olt guides and technical reports. They exercise homepage discovery, keyboard tab controls, technical deep links, family navigation, mobile layout and the relationship table. Each edition is checked against the live report data and downloads its own PDF. The two previous PDF URLs are checked against the corresponding technical editions. Run just these tests with `python -m unittest discover -s tests/web -p 'test_reports.py' -v`. The report JSON and PDF assets must be present in the running application. [Offline report checks](../reports/README.md)
 
 Start the synthetic development stack with `bash scripts/dev.sh`. From the repository root, install Playwright and Chromium and run the suite.
 

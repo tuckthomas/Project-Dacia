@@ -1,0 +1,1408 @@
+{
+  "schema_version": 1,
+  "id": "olt",
+  "title": "Elena Popescu",
+  "subtitle": "What eleven child branches reveal about one grandmother",
+  "region": "Olt, Romania",
+  "period": "1883–2014 (birth years)",
+  "target_id": "synthetic-olt-elena",
+  "report_id": "DAC-OLT-001",
+  "revision": "1.0",
+  "scope": "Every person, relationship and DNA test in this Romanian family example is fictional.",
+  "cohort": "The primary comparison used 83 relatives. Elena, her husband Ion, and both of Elena’s parents were missing from the DNA supplied to the model.",
+  "summary": "With 83 relatives, the software correctly filled in both letters at 1,091 of 2,458 spots. Under the rules of inheritance the family settled both letters at 337 spots and one letter at another 1,863.",
+  "evidence": {
+    "scorable": 2458,
+    "both": 337,
+    "one": 1863,
+    "neither": 258
+  },
+  "model": {
+    "engine": "AlphaPeel 1.4.0",
+    "threshold": 0.9,
+    "accepted": 1113,
+    "correct": 1091
+  },
+  "comparisons": [
+    {
+      "label": "3 tested · Three children only",
+      "scorable": 2458,
+      "accepted": 94,
+      "correct": 94
+    },
+    {
+      "label": "16 tested · Add 13 grandchildren",
+      "scorable": 2458,
+      "accepted": 586,
+      "correct": 559
+    },
+    {
+      "label": "50 tested · Add other branches and partners",
+      "scorable": 2458,
+      "accepted": 775,
+      "correct": 749
+    },
+    {
+      "label": "83 tested · High participation across branches",
+      "scorable": 2458,
+      "accepted": 1113,
+      "correct": 1091
+    },
+    {
+      "label": "86 tested · Add Elena’s husband and parents",
+      "scorable": 2458,
+      "accepted": 2087,
+      "correct": 2066
+    }
+  ],
+  "editions": {
+    "guide": {
+      "intro": "We invented a Romanian family large enough to ask a practical question. If a grandmother never took a DNA test, how much could her children, grandchildren and other relatives tell us? We hid Elena’s test before every prediction, then opened it to see which answers were right.",
+      "sections": [
+        {
+          "id": "elena-family",
+          "title": "Eleven children, eleven different branches",
+          "paragraphs": [
+            "Elena and Ion had eleven children. One had no children of their own. The other ten had between one and five, giving Elena 26 grandchildren. The example contains 95 people and 190 invented test files. Each person has two file formats for the same DNA.",
+            "Some descendants share a first and last name with an older relative. The tree shows their birth years so you can follow each person’s branch."
+          ]
+        },
+        {
+          "id": "which-branches",
+          "title": "A grandchild can speak for a missing parent",
+          "paragraphs": [
+            "We started with three children’s tests, then added 13 grandchildren through seven more of Elena’s children who had no test in that group. At each spot, a grandchild can carry one of Elena’s letters only if their parent inherited it from her. The grandchild’s other parent also contributes a letter.",
+            "The three children alone led to 94 correct two-letter answers. With 83 relatives across the family, that rose to 1,091 of the same 2,458 spots. Elena’s husband and her parents were still missing."
+          ]
+        },
+        {
+          "id": "parents-available",
+          "title": "What if an older generation had tested?",
+          "paragraphs": [
+            "In a separate, more optimistic example we added Ion and both of Elena’s parents. That brought the total to 86 relatives and yielded 2,066 correct two-letter answers.",
+            "One spot shows why her parents mattered. The 83 relatives could tell Elena carried a T, but her pair could still be C/T or T/T. At that same spot, her father Petre had C/C and her mother Maria had T/T. Elena had to inherit a C from him and a T from her. Her hidden test confirmed C/T."
+          ]
+        },
+        {
+          "id": "new-dna",
+          "title": "Would a different draw of DNA change the result?",
+          "paragraphs": [
+            "We gave this same family fresh DNA 8 more times and used the same 83 relatives each time. The software correctly recovered both letters at 45.1 to 47.8 out of every 100 spots. This range shows the variation we actually saw."
+          ]
+        },
+        {
+          "id": "letters",
+          "title": "When a second letter stays open",
+          "paragraphs": [
+            "If a child carries A/A, Elena had to have an A to pass on. Her other letter might also have been A, or it might have been different. Several children can inherit the same letter, so their tests do not automatically settle the second one.",
+            "In the main group the family’s inheritance rules alone settled exactly one letter at 1,863 spots and neither at 258. The software sometimes assigns a likely pair even where the family leaves more than one possible answer."
+          ]
+        }
+      ]
+    },
+    "technical": {
+      "intro": "A masked-target experiment on a 95-person, loop-free fictional pedigree compares nested sampling of nuclear, descendant and collateral relatives. The prespecified primary cohort withholds the target, her co-parent and her two parents.",
+      "sections": [
+        {
+          "id": "design",
+          "title": "Pedigree, gene drop and assay design",
+          "paragraphs": [
+            "The design contains 132 parent–child edges and eleven full-sibling child branches. The primary gene drop used seed 74001 on 2,464 biallelic GRCh37 autosomal SNPs. Founder haplotypes used independent per-locus allele frequencies drawn uniformly between 0.2 and 0.8. A Haldane model used a constant sex-averaged 1 cM/Mb map.",
+            "Each person has two array-like reports of one simulated genome. Each observed relative contributed one prespecified report. The assay design omitted markers and included no-calls. Called genotypes were error-free. The target's two reports contributed comparison truth only after prediction."
+          ]
+        },
+        {
+          "id": "cohorts",
+          "title": "Observation cohorts and target masking",
+          "paragraphs": [
+            "Three children form the first arm. The second adds grandchildren through seven untyped children. The third adds other grandchildren, their other parents and collateral descendants. The primary arm adds further children, great-grandchildren, partners and siblings. The fifth is a separate optimistic benchmark that reveals Ion and Elena’s parents.",
+            "All arms use the same 2,458 loci with a nonmissing target comparison call. The published cohort manifest records stable person IDs, selected assays and checksums. Each step changes several observations together, so a gain can be attributed to the added group only."
+          ]
+        },
+        {
+          "id": "direct-evidence",
+          "title": "Mendelian identifiability by cohort",
+          "paragraphs": [
+            "At each locus, the constraint analysis determines which unordered target genotypes can coexist with the observed relatives across the pedigree. A singleton feasible set resolves the pair. A common allele in multiple feasible genotypes establishes at least one copy. These conclusions assume the recorded parentage and zero calling error.",
+            "At rs148591887 (GRCh37 chr1:28528549, C/T), the first three cohorts permit all three target genotypes. The 83-relative cohort excludes C/C. Revealing Petre (C/C) and Maria (T/T) restricts Elena to C/T, the withheld comparison genotype."
+          ],
+          "table": {
+            "columns": [
+              "Relatives tested",
+              "Both alleles",
+              "One allele",
+              "Neither"
+            ],
+            "rows": [
+              [
+                "3",
+                "94",
+                "1,781",
+                "583"
+              ],
+              [
+                "16",
+                "94",
+                "1,781",
+                "583"
+              ],
+              [
+                "50",
+                "94",
+                "1,781",
+                "583"
+              ],
+              [
+                "83",
+                "337",
+                "1,863",
+                "258"
+              ],
+              [
+                "86",
+                "1,290",
+                "1,140",
+                "28"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "model-sensitivity",
+          "title": "Posterior scoring and founder-phase sensitivity",
+          "paragraphs": [
+            "An independently installed AlphaPeel 1.4.0 ran five single-locus peeling cycles. A complete call required a maximum unphased genotype probability of at least 0.90. The table compares the default with the same fit using the founder-phase heuristic disabled. Values are correct complete predictions divided by accepted complete predictions.",
+            "In the primary fit, 1,091 of 1,113 accepted pairs agreed with truth. Dividing the correct count by all 2,458 comparable loci gives 44.4 correct pairs per 100. These two denominators answer different questions.",
+            "Of those 1,113 accepted pairs, 336 were forced under the Mendelian constraints. The remaining 777 still had multiple feasible genotypes. Conversely, 1 directly determined pair fell below the model cutoff."
+          ],
+          "table": {
+            "columns": [
+              "Relatives tested",
+              "Default · correct / accepted",
+              "Phase off · correct / accepted"
+            ],
+            "rows": [
+              [
+                "3",
+                "94 / 94",
+                "94 / 94"
+              ],
+              [
+                "16",
+                "559 / 586",
+                "559 / 586"
+              ],
+              [
+                "50",
+                "749 / 775",
+                "748 / 774"
+              ],
+              [
+                "83",
+                "1,091 / 1,113",
+                "1,090 / 1,110"
+              ],
+              [
+                "86",
+                "2,066 / 2,087",
+                "2,066 / 2,087"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "replicated-genomes",
+          "title": "Variation across independent gene drops",
+          "paragraphs": [
+            "The primary cohort was repeated with 8 additional seeds. Pedigree, donors, assay masks, threshold and comparison loci stayed fixed. The seed varied the founder draws and inheritance. Excluding the example genome, the default fit produced 9,091 correct pairs among 9,203 accepted calls in 19,664 scorable site observations.",
+            "The observed per-seed range was 45.1–47.8 correct full calls per 100 scorable loci. This describes within-design simulation variability. The study has one pedigree and does not estimate variation across human families."
+          ],
+          "table": {
+            "columns": [
+              "Seed",
+              "Scorable loci",
+              "Correct / accepted",
+              "Correct per 100"
+            ],
+            "rows": [
+              [
+                "74002",
+                "2,458",
+                "1,150 / 1,160",
+                "46.8"
+              ],
+              [
+                "74003",
+                "2,458",
+                "1,175 / 1,186",
+                "47.8"
+              ],
+              [
+                "74004",
+                "2,458",
+                "1,133 / 1,147",
+                "46.1"
+              ],
+              [
+                "74005",
+                "2,458",
+                "1,116 / 1,129",
+                "45.4"
+              ],
+              [
+                "74006",
+                "2,458",
+                "1,133 / 1,152",
+                "46.1"
+              ],
+              [
+                "74007",
+                "2,458",
+                "1,126 / 1,138",
+                "45.8"
+              ],
+              [
+                "74008",
+                "2,458",
+                "1,109 / 1,126",
+                "45.1"
+              ],
+              [
+                "74009",
+                "2,458",
+                "1,149 / 1,165",
+                "46.7"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "reproduction",
+          "title": "Reproducing the result",
+          "paragraphs": [
+            "In fixtures/synthetic/olt, generate.py --check recreates the invented pedigree, GEDCOM, two sample formats and checksum manifest. The frozen comparison protocol specifies masking, cohorts, scoring and seeds.",
+            "Run python3 fixtures/synthetic/olt/experiment.py --check from the repository root to verify the deposited results. The protocol also describes replay with the independently installed engine. Input and output hashes identify the files used in the study."
+          ]
+        },
+        {
+          "id": "limits",
+          "title": "Limits of interpretation",
+          "paragraphs": [
+            "The panel samples a small number of sites spread across 22 autosomes. Linked markers within one family are correlated. A count of recovered genotypes does not estimate the physical fraction of an ancestor’s genome, haplotype phase or parental origin.",
+            "These simulations fix parentage and use uncomplicated founder haplotypes. Performance in families with typing errors, pedigree errors, untyped branches, or relatives missing an entire array region requires separate validation."
+          ]
+        }
+      ]
+    }
+  },
+  "sections": [
+    {
+      "id": "relative-comparison",
+      "title": "What changed as relatives supplied DNA?",
+      "paragraphs": [
+        "All five groups used the same 2,458 comparison sites. Each group kept the DNA files already available in the preceding group."
+      ],
+      "table": {
+        "columns": [
+          "DNA supplied",
+          "Correct full calls per 100 sites",
+          "Correct / confident calls"
+        ],
+        "rows": [
+          [
+            "3 tested · Three children only",
+            "3.8",
+            "94 / 94"
+          ],
+          [
+            "16 tested · Add 13 grandchildren",
+            "22.7",
+            "559 / 586"
+          ],
+          [
+            "50 tested · Add other branches and partners",
+            "30.5",
+            "749 / 775"
+          ],
+          [
+            "83 tested · High participation across branches",
+            "44.4",
+            "1,091 / 1,113"
+          ],
+          [
+            "86 tested · Add Elena’s husband and parents",
+            "84.1",
+            "2,066 / 2,087"
+          ]
+        ]
+      }
+    }
+  ],
+  "comparison_note": "Each row keeps Elena’s hidden DNA and the spots checked the same. The 83-relative group gives the main result. Only the last row includes Elena’s husband and parents.",
+  "pedigree": {
+    "schema": "dacia-fictional-olt-v1",
+    "synthetic": true,
+    "persons": [
+      {
+        "id": "synthetic-olt-stoica-grandfather",
+        "label": "Dumitru Stoica (1883)"
+      },
+      {
+        "id": "synthetic-olt-stoica-grandmother",
+        "label": "Elena Stoica (1886)"
+      },
+      {
+        "id": "synthetic-olt-dinu-grandfather",
+        "label": "Grigore Dinu (1884)"
+      },
+      {
+        "id": "synthetic-olt-dinu-grandmother",
+        "label": "Ana Dinu (1888)"
+      },
+      {
+        "id": "synthetic-olt-target-father",
+        "label": "Petre Stoica (1907)"
+      },
+      {
+        "id": "synthetic-olt-target-mother",
+        "label": "Maria Stoica (1910)"
+      },
+      {
+        "id": "synthetic-olt-elena",
+        "label": "Elena Popescu (1932)"
+      },
+      {
+        "id": "synthetic-olt-ilie",
+        "label": "Ilie Stoica (1935)"
+      },
+      {
+        "id": "synthetic-olt-ana",
+        "label": "Ana Ionescu (1938)"
+      },
+      {
+        "id": "synthetic-olt-ion-father",
+        "label": "Nicolae Popescu (1905)"
+      },
+      {
+        "id": "synthetic-olt-ion-mother",
+        "label": "Elena Popescu (1908)"
+      },
+      {
+        "id": "synthetic-olt-ion",
+        "label": "Ion Popescu (1930)"
+      },
+      {
+        "id": "synthetic-olt-marin",
+        "label": "Marin Popescu (1934)"
+      },
+      {
+        "id": "synthetic-olt-b01",
+        "label": "Maria Popescu (1952)"
+      },
+      {
+        "id": "synthetic-olt-b01-partner",
+        "label": "Andrei Ionescu (1951)"
+      },
+      {
+        "id": "synthetic-olt-b01-g1",
+        "label": "Ana Ionescu (1974)"
+      },
+      {
+        "id": "synthetic-olt-b01-g1-partner",
+        "label": "Mihai Stan (1974)"
+      },
+      {
+        "id": "synthetic-olt-b01-gg1",
+        "label": "Maria Stan (1996)"
+      },
+      {
+        "id": "synthetic-olt-b01-gg2",
+        "label": "Ion Stan (1998)"
+      },
+      {
+        "id": "synthetic-olt-b01-g2",
+        "label": "Mihai Ionescu (1976)"
+      },
+      {
+        "id": "synthetic-olt-b01-g3",
+        "label": "Elena Ionescu (1978)"
+      },
+      {
+        "id": "synthetic-olt-b02",
+        "label": "Gheorghe Popescu (1953)"
+      },
+      {
+        "id": "synthetic-olt-b02-partner",
+        "label": "Ioana Popescu (1954)"
+      },
+      {
+        "id": "synthetic-olt-b02-g1",
+        "label": "Ion Popescu (1975)"
+      },
+      {
+        "id": "synthetic-olt-b03",
+        "label": "Ion Popescu (1955)"
+      },
+      {
+        "id": "synthetic-olt-b03-partner",
+        "label": "Elena Popescu (1956)"
+      },
+      {
+        "id": "synthetic-olt-b03-g1",
+        "label": "Maria Popescu (1977)"
+      },
+      {
+        "id": "synthetic-olt-b03-g1-partner",
+        "label": "Mihai Stan (1977)"
+      },
+      {
+        "id": "synthetic-olt-b03-gg1",
+        "label": "Maria Stan (1999)"
+      },
+      {
+        "id": "synthetic-olt-b03-gg2",
+        "label": "Ion Stan (2001)"
+      },
+      {
+        "id": "synthetic-olt-b03-g2",
+        "label": "Andrei Popescu (1979)"
+      },
+      {
+        "id": "synthetic-olt-b03-g3",
+        "label": "Ion Popescu (1981)"
+      },
+      {
+        "id": "synthetic-olt-b03-g4",
+        "label": "Vasile Popescu (1983)"
+      },
+      {
+        "id": "synthetic-olt-b04",
+        "label": "Ana Popescu (1957)"
+      },
+      {
+        "id": "synthetic-olt-b04-partner",
+        "label": "Mihai Dobre (1956)"
+      },
+      {
+        "id": "synthetic-olt-b04-g1",
+        "label": "Nicolae Dobre (1979)"
+      },
+      {
+        "id": "synthetic-olt-b04-g1-partner",
+        "label": "Ana Dobre (1979)"
+      },
+      {
+        "id": "synthetic-olt-b04-gg1",
+        "label": "Elena Dobre (2001)"
+      },
+      {
+        "id": "synthetic-olt-b04-g2",
+        "label": "Elena Dobre (1981)"
+      },
+      {
+        "id": "synthetic-olt-b05",
+        "label": "Nicolae Popescu (1959)"
+      },
+      {
+        "id": "synthetic-olt-b05-partner",
+        "label": "Ileana Popescu (1960)"
+      },
+      {
+        "id": "synthetic-olt-b05-g1",
+        "label": "Mihai Popescu (1981)"
+      },
+      {
+        "id": "synthetic-olt-b05-g1-partner",
+        "label": "Ana Dobre (1981)"
+      },
+      {
+        "id": "synthetic-olt-b05-gg1",
+        "label": "Maria Popescu (2003)"
+      },
+      {
+        "id": "synthetic-olt-b05-gg2",
+        "label": "Ion Popescu (2005)"
+      },
+      {
+        "id": "synthetic-olt-b05-g2",
+        "label": "Maria Popescu (1983)"
+      },
+      {
+        "id": "synthetic-olt-b05-g3",
+        "label": "Ana Popescu (1985)"
+      },
+      {
+        "id": "synthetic-olt-b06",
+        "label": "Elena Popescu (1960)"
+      },
+      {
+        "id": "synthetic-olt-b06-partner",
+        "label": "Radu Ionescu (1959)"
+      },
+      {
+        "id": "synthetic-olt-b06-g1",
+        "label": "Ioana Ionescu (1982)"
+      },
+      {
+        "id": "synthetic-olt-b07",
+        "label": "Vasile Popescu (1962)"
+      },
+      {
+        "id": "synthetic-olt-b07-partner",
+        "label": "Ana Popescu (1963)"
+      },
+      {
+        "id": "synthetic-olt-b07-g1",
+        "label": "Elena Popescu (1984)"
+      },
+      {
+        "id": "synthetic-olt-b07-g1-partner",
+        "label": "Mihai Stan (1984)"
+      },
+      {
+        "id": "synthetic-olt-b07-gg1",
+        "label": "Maria Stan (2006)"
+      },
+      {
+        "id": "synthetic-olt-b07-gg2",
+        "label": "Ion Stan (2008)"
+      },
+      {
+        "id": "synthetic-olt-b07-g2",
+        "label": "Ion Popescu (1986)"
+      },
+      {
+        "id": "synthetic-olt-b07-g3",
+        "label": "Oana Popescu (1988)"
+      },
+      {
+        "id": "synthetic-olt-b07-g4",
+        "label": "Petre Popescu (1990)"
+      },
+      {
+        "id": "synthetic-olt-b07-g5",
+        "label": "Maria Popescu (1992)"
+      },
+      {
+        "id": "synthetic-olt-b08",
+        "label": "Ileana Popescu (1964)"
+      },
+      {
+        "id": "synthetic-olt-b08-partner",
+        "label": "Petre Stan (1963)"
+      },
+      {
+        "id": "synthetic-olt-b08-g1",
+        "label": "Elena Stan (1986)"
+      },
+      {
+        "id": "synthetic-olt-b08-g1-partner",
+        "label": "Mihai Stan (1986)"
+      },
+      {
+        "id": "synthetic-olt-b08-gg1",
+        "label": "Elena Stan (2008)"
+      },
+      {
+        "id": "synthetic-olt-b08-g2",
+        "label": "Irina Stan (1988)"
+      },
+      {
+        "id": "synthetic-olt-b09",
+        "label": "Petre Popescu (1967)"
+      },
+      {
+        "id": "synthetic-olt-b09-partner",
+        "label": "Cristina Popescu (1968)"
+      },
+      {
+        "id": "synthetic-olt-b09-g1",
+        "label": "Andrei Popescu (1989)"
+      },
+      {
+        "id": "synthetic-olt-b10",
+        "label": "Ioana Popescu (1970)"
+      },
+      {
+        "id": "synthetic-olt-b10-partner",
+        "label": "Daniel Dobre (1969)"
+      },
+      {
+        "id": "synthetic-olt-b10-g1",
+        "label": "Ana Dobre (1992)"
+      },
+      {
+        "id": "synthetic-olt-b10-g1-partner",
+        "label": "Mihai Stan (1992)"
+      },
+      {
+        "id": "synthetic-olt-b10-gg1",
+        "label": "Elena Stan (2014)"
+      },
+      {
+        "id": "synthetic-olt-b10-g2",
+        "label": "Cristian Dobre (1994)"
+      },
+      {
+        "id": "synthetic-olt-b10-g3",
+        "label": "Irina Dobre (1996)"
+      },
+      {
+        "id": "synthetic-olt-b10-g4",
+        "label": "Radu Dobre (1998)"
+      },
+      {
+        "id": "synthetic-olt-b11",
+        "label": "Costel Popescu (1973)"
+      },
+      {
+        "id": "synthetic-olt-left-partner",
+        "label": "Maria Stoica (1937)"
+      },
+      {
+        "id": "synthetic-olt-left-1",
+        "label": "Mihai Stoica (1961)"
+      },
+      {
+        "id": "synthetic-olt-left-next-partner",
+        "label": "Elena Stoica (1962)"
+      },
+      {
+        "id": "synthetic-olt-left-next",
+        "label": "Maria Stoica (1986)"
+      },
+      {
+        "id": "synthetic-olt-left-2",
+        "label": "Ana Stoica (1963)"
+      },
+      {
+        "id": "synthetic-olt-left-3",
+        "label": "Petre Stoica (1965)"
+      },
+      {
+        "id": "synthetic-olt-right-partner",
+        "label": "Nicolae Ionescu (1936)"
+      },
+      {
+        "id": "synthetic-olt-right-1",
+        "label": "Dumitru Ionescu (1960)"
+      },
+      {
+        "id": "synthetic-olt-right-next-partner",
+        "label": "Elena Ionescu (1961)"
+      },
+      {
+        "id": "synthetic-olt-right-next",
+        "label": "Maria Ionescu (1985)"
+      },
+      {
+        "id": "synthetic-olt-right-2",
+        "label": "Elena Ionescu (1962)"
+      },
+      {
+        "id": "synthetic-olt-other-partner",
+        "label": "Ioana Popescu (1936)"
+      },
+      {
+        "id": "synthetic-olt-other-1",
+        "label": "Vasile Popescu (1960)"
+      },
+      {
+        "id": "synthetic-olt-other-next-partner",
+        "label": "Elena Popescu (1961)"
+      },
+      {
+        "id": "synthetic-olt-other-next",
+        "label": "Maria Popescu (1985)"
+      },
+      {
+        "id": "synthetic-olt-other-2",
+        "label": "Oana Popescu (1962)"
+      },
+      {
+        "id": "synthetic-olt-other-3",
+        "label": "Ilie Popescu (1964)"
+      }
+    ],
+    "relationships": [
+      {
+        "parent_id": "synthetic-olt-stoica-grandfather",
+        "child_id": "synthetic-olt-target-father",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-stoica-grandmother",
+        "child_id": "synthetic-olt-target-father",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-dinu-grandfather",
+        "child_id": "synthetic-olt-target-mother",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-dinu-grandmother",
+        "child_id": "synthetic-olt-target-mother",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-target-father",
+        "child_id": "synthetic-olt-elena",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-target-mother",
+        "child_id": "synthetic-olt-elena",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-target-father",
+        "child_id": "synthetic-olt-ilie",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-target-mother",
+        "child_id": "synthetic-olt-ilie",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-target-father",
+        "child_id": "synthetic-olt-ana",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-target-mother",
+        "child_id": "synthetic-olt-ana",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-ion-father",
+        "child_id": "synthetic-olt-ion",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-ion-mother",
+        "child_id": "synthetic-olt-ion",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-ion-father",
+        "child_id": "synthetic-olt-marin",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-ion-mother",
+        "child_id": "synthetic-olt-marin",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-ion",
+        "child_id": "synthetic-olt-b01",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-elena",
+        "child_id": "synthetic-olt-b01",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b01-partner",
+        "child_id": "synthetic-olt-b01-g1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b01",
+        "child_id": "synthetic-olt-b01-g1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b01-g1-partner",
+        "child_id": "synthetic-olt-b01-gg1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b01-g1",
+        "child_id": "synthetic-olt-b01-gg1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b01-g1-partner",
+        "child_id": "synthetic-olt-b01-gg2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b01-g1",
+        "child_id": "synthetic-olt-b01-gg2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b01-partner",
+        "child_id": "synthetic-olt-b01-g2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b01",
+        "child_id": "synthetic-olt-b01-g2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b01-partner",
+        "child_id": "synthetic-olt-b01-g3",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b01",
+        "child_id": "synthetic-olt-b01-g3",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-ion",
+        "child_id": "synthetic-olt-b02",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-elena",
+        "child_id": "synthetic-olt-b02",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b02",
+        "child_id": "synthetic-olt-b02-g1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b02-partner",
+        "child_id": "synthetic-olt-b02-g1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-ion",
+        "child_id": "synthetic-olt-b03",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-elena",
+        "child_id": "synthetic-olt-b03",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b03",
+        "child_id": "synthetic-olt-b03-g1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b03-partner",
+        "child_id": "synthetic-olt-b03-g1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b03-g1-partner",
+        "child_id": "synthetic-olt-b03-gg1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b03-g1",
+        "child_id": "synthetic-olt-b03-gg1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b03-g1-partner",
+        "child_id": "synthetic-olt-b03-gg2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b03-g1",
+        "child_id": "synthetic-olt-b03-gg2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b03",
+        "child_id": "synthetic-olt-b03-g2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b03-partner",
+        "child_id": "synthetic-olt-b03-g2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b03",
+        "child_id": "synthetic-olt-b03-g3",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b03-partner",
+        "child_id": "synthetic-olt-b03-g3",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b03",
+        "child_id": "synthetic-olt-b03-g4",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b03-partner",
+        "child_id": "synthetic-olt-b03-g4",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-ion",
+        "child_id": "synthetic-olt-b04",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-elena",
+        "child_id": "synthetic-olt-b04",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b04-partner",
+        "child_id": "synthetic-olt-b04-g1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b04",
+        "child_id": "synthetic-olt-b04-g1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b04-g1",
+        "child_id": "synthetic-olt-b04-gg1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b04-g1-partner",
+        "child_id": "synthetic-olt-b04-gg1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b04-partner",
+        "child_id": "synthetic-olt-b04-g2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b04",
+        "child_id": "synthetic-olt-b04-g2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-ion",
+        "child_id": "synthetic-olt-b05",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-elena",
+        "child_id": "synthetic-olt-b05",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b05",
+        "child_id": "synthetic-olt-b05-g1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b05-partner",
+        "child_id": "synthetic-olt-b05-g1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b05-g1",
+        "child_id": "synthetic-olt-b05-gg1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b05-g1-partner",
+        "child_id": "synthetic-olt-b05-gg1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b05-g1",
+        "child_id": "synthetic-olt-b05-gg2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b05-g1-partner",
+        "child_id": "synthetic-olt-b05-gg2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b05",
+        "child_id": "synthetic-olt-b05-g2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b05-partner",
+        "child_id": "synthetic-olt-b05-g2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b05",
+        "child_id": "synthetic-olt-b05-g3",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b05-partner",
+        "child_id": "synthetic-olt-b05-g3",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-ion",
+        "child_id": "synthetic-olt-b06",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-elena",
+        "child_id": "synthetic-olt-b06",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b06-partner",
+        "child_id": "synthetic-olt-b06-g1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b06",
+        "child_id": "synthetic-olt-b06-g1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-ion",
+        "child_id": "synthetic-olt-b07",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-elena",
+        "child_id": "synthetic-olt-b07",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b07",
+        "child_id": "synthetic-olt-b07-g1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b07-partner",
+        "child_id": "synthetic-olt-b07-g1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b07-g1-partner",
+        "child_id": "synthetic-olt-b07-gg1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b07-g1",
+        "child_id": "synthetic-olt-b07-gg1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b07-g1-partner",
+        "child_id": "synthetic-olt-b07-gg2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b07-g1",
+        "child_id": "synthetic-olt-b07-gg2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b07",
+        "child_id": "synthetic-olt-b07-g2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b07-partner",
+        "child_id": "synthetic-olt-b07-g2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b07",
+        "child_id": "synthetic-olt-b07-g3",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b07-partner",
+        "child_id": "synthetic-olt-b07-g3",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b07",
+        "child_id": "synthetic-olt-b07-g4",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b07-partner",
+        "child_id": "synthetic-olt-b07-g4",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b07",
+        "child_id": "synthetic-olt-b07-g5",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b07-partner",
+        "child_id": "synthetic-olt-b07-g5",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-ion",
+        "child_id": "synthetic-olt-b08",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-elena",
+        "child_id": "synthetic-olt-b08",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b08-partner",
+        "child_id": "synthetic-olt-b08-g1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b08",
+        "child_id": "synthetic-olt-b08-g1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b08-g1-partner",
+        "child_id": "synthetic-olt-b08-gg1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b08-g1",
+        "child_id": "synthetic-olt-b08-gg1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b08-partner",
+        "child_id": "synthetic-olt-b08-g2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b08",
+        "child_id": "synthetic-olt-b08-g2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-ion",
+        "child_id": "synthetic-olt-b09",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-elena",
+        "child_id": "synthetic-olt-b09",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b09",
+        "child_id": "synthetic-olt-b09-g1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b09-partner",
+        "child_id": "synthetic-olt-b09-g1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-ion",
+        "child_id": "synthetic-olt-b10",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-elena",
+        "child_id": "synthetic-olt-b10",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b10-partner",
+        "child_id": "synthetic-olt-b10-g1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b10",
+        "child_id": "synthetic-olt-b10-g1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b10-g1-partner",
+        "child_id": "synthetic-olt-b10-gg1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b10-g1",
+        "child_id": "synthetic-olt-b10-gg1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b10-partner",
+        "child_id": "synthetic-olt-b10-g2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b10",
+        "child_id": "synthetic-olt-b10-g2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b10-partner",
+        "child_id": "synthetic-olt-b10-g3",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b10",
+        "child_id": "synthetic-olt-b10-g3",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b10-partner",
+        "child_id": "synthetic-olt-b10-g4",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-b10",
+        "child_id": "synthetic-olt-b10-g4",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-ion",
+        "child_id": "synthetic-olt-b11",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-elena",
+        "child_id": "synthetic-olt-b11",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-ilie",
+        "child_id": "synthetic-olt-left-1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-left-partner",
+        "child_id": "synthetic-olt-left-1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-left-1",
+        "child_id": "synthetic-olt-left-next",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-left-next-partner",
+        "child_id": "synthetic-olt-left-next",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-ilie",
+        "child_id": "synthetic-olt-left-2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-left-partner",
+        "child_id": "synthetic-olt-left-2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-ilie",
+        "child_id": "synthetic-olt-left-3",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-left-partner",
+        "child_id": "synthetic-olt-left-3",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-right-partner",
+        "child_id": "synthetic-olt-right-1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-ana",
+        "child_id": "synthetic-olt-right-1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-right-1",
+        "child_id": "synthetic-olt-right-next",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-right-next-partner",
+        "child_id": "synthetic-olt-right-next",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-right-partner",
+        "child_id": "synthetic-olt-right-2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-ana",
+        "child_id": "synthetic-olt-right-2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-marin",
+        "child_id": "synthetic-olt-other-1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-other-partner",
+        "child_id": "synthetic-olt-other-1",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-other-1",
+        "child_id": "synthetic-olt-other-next",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-other-next-partner",
+        "child_id": "synthetic-olt-other-next",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-marin",
+        "child_id": "synthetic-olt-other-2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-other-partner",
+        "child_id": "synthetic-olt-other-2",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-marin",
+        "child_id": "synthetic-olt-other-3",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-olt-other-partner",
+        "child_id": "synthetic-olt-other-3",
+        "kind": "biological"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "Popescu family design, protocol, simulated files and masked-target results",
+      "url": "https://github.com/tuckthomas/Project-Dacia/tree/361472c503b57a613731478e1a0fe08dcf7cbdfe/fixtures/synthetic/olt"
+    },
+    {
+      "label": "Shared GRCh37 SNP panel and provenance",
+      "url": "https://github.com/tuckthomas/Project-Dacia/blob/770d159ffe13d9789bf9f5a5ee576b9afc0c88bf/fixtures/synthetic/wallachia/README.md"
+    },
+    {
+      "label": "AlphaPeel 1.4.0",
+      "url": "https://pypi.org/project/AlphaPeel/1.4.0/"
+    },
+    {
+      "label": "Whalen et al. (2018), Hybrid peeling for calling, phasing and imputation in pedigrees",
+      "url": "https://doi.org/10.1186/s12711-018-0438-2"
+    }
+  ]
+}

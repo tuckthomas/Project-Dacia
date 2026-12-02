@@ -16,9 +16,10 @@ For native setup, tool requirements, checks, and current limitations, see [Local
 
 ## Example data
 
-Open **Research reports** in the running app to read both family studies, explore their pedigrees, or download a formatted PDF. The local report library is at <http://127.0.0.1:5173/reports>.
+Open **Research reports** in the running app and choose a family. The **Family guide** walks through what its relatives reveal in everyday language. The **Technical report** gives the study design, evidence, denominators and limitations. Each tab has its own PDF download. [Local report library](http://127.0.0.1:5173/reports)
 
 - [Vlad III Țepeș of Wallachia](fixtures/synthetic/wallachia/README.md) examines what two sons and more distant relatives can reveal about their father.
 - [Countess Claudine Rhédey of Transylvania](fixtures/synthetic/transylvania/README.md) adds a shared co-parent and both of the target’s parents to a three-child example.
+- [Elena Popescu of Olt](fixtures/synthetic/olt/README.md) is a fictional Romanian grandmother with eleven children. The study tests how much a much larger family can tell us when different branches supply DNA.
 
-Each example includes historical sources, a GEDCOM pedigree and simulated DNA in two consumer-style formats. The reports distinguish directly supported letters, model confidence and the number of correct complete answers per 100 scorable sites. [Report generation instructions](scripts/example-pdf.md)
+Each example includes a GEDCOM pedigree and simulated DNA in two consumer-style formats. The first two pedigrees draw on historical sources. All people and relationships in the Olt example are invented. The reports distinguish directly supported letters, model confidence and correct complete answers per 100 scorable sites. [Report generation instructions](scripts/example-pdf.md)

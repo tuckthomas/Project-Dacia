@@ -14,20 +14,39 @@ export const reportExamples = [
     target: 'Countess Claudine Rhédey',
     family: 'The study starts with three children, then adds their father and the countess’s parents.',
   },
+  {
+    id: 'olt',
+    name: 'Olt',
+    target: 'Elena Popescu',
+    family: 'An entirely fictional Romanian family built for a simulated inheritance study.',
+  },
 ] as const;
 
 export type ReportExample = typeof reportExamples[number];
+export type ReportEditionId = 'guide' | 'technical';
 
-interface ReportTable {
+export interface ReportTable {
   columns: string[];
   rows: string[][];
 }
 
-interface ReportSection {
+export interface ReportSection {
   id: string;
   title: string;
   paragraphs: string[];
   table?: ReportTable;
+}
+
+interface ReportEdition {
+  intro: string;
+  sections: ReportSection[];
+}
+
+export interface ReportComparison {
+  label: string;
+  scorable: number;
+  accepted: number;
+  correct: number;
 }
 
 interface ReportSource {
@@ -51,6 +70,9 @@ export interface ResearchReport {
   evidence: { scorable: number; both: number; one: number; neither: number };
   model: { engine: string; threshold: number; accepted: number; correct: number };
   sections: ReportSection[];
+  editions?: Record<ReportEditionId, ReportEdition>;
+  comparisons: ReportComparison[];
+  comparison_note?: string;
   pedigree: Pedigree;
   sources: ReportSource[];
 }
@@ -104,6 +126,29 @@ function parseSection(value: unknown): ReportSection {
   return { id, title: text(section.title), paragraphs: list(section.paragraphs).map(text), table };
 }
 
+function parseSections(value: unknown): ReportSection[] {
+  const sections = list(value).map(parseSection);
+  if (new Set(sections.map(({ id }) => id)).size !== sections.length) {
+    throw new Error('Duplicate report section IDs');
+  }
+  return sections;
+}
+
+function parseEdition(value: unknown): ReportEdition {
+  const edition = record(value);
+  return { intro: text(edition.intro), sections: parseSections(edition.sections) };
+}
+
+function parseComparison(value: unknown): ReportComparison {
+  const comparison = record(value);
+  const label = text(comparison.label);
+  const scorable = count(comparison.scorable);
+  const accepted = count(comparison.accepted);
+  const correct = count(comparison.correct);
+  if (correct > accepted || accepted > scorable) throw new Error('Invalid report comparison counts');
+  return { label, scorable, accepted, correct };
+}
+
 function parseSource(value: unknown): ReportSource {
   const source = record(value);
   const url = new URL(text(source.url));
@@ -139,11 +184,15 @@ function parseReport(value: unknown, id: ReportExample['id']): ResearchReport {
 
   const pedigree = parsePedigree(report.pedigree);
   const targetId = text(report.target_id);
-  const sections = list(report.sections).map(parseSection);
-  if (!pedigree.persons.some(({ id }) => id === targetId)
-    || new Set(sections.map(({ id }) => id)).size !== sections.length) {
-    throw new Error('Invalid report target or section IDs');
+  if (!pedigree.persons.some(({ id }) => id === targetId)) throw new Error('Invalid report target');
+  const sections = parseSections(report.sections);
+
+  let editions: ResearchReport['editions'];
+  if (report.editions !== undefined) {
+    const rawEditions = record(report.editions);
+    editions = { guide: parseEdition(rawEditions.guide), technical: parseEdition(rawEditions.technical) };
   }
+  const comparisons = report.comparisons === undefined ? [] : list(report.comparisons).map(parseComparison);
 
   return {
     schema_version: 1,
@@ -161,6 +210,9 @@ function parseReport(value: unknown, id: ReportExample['id']): ResearchReport {
     evidence,
     model,
     sections,
+    editions,
+    comparisons,
+    comparison_note: report.comparison_note === undefined ? undefined : text(report.comparison_note),
     pedigree,
     sources: list(report.sources).map(parseSource),
   };

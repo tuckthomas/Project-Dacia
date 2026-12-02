@@ -18,7 +18,9 @@ ROOT = Path(__file__).resolve().parents[2]
 REPORTS = ROOT / "apps/web/public/reports"
 WALLACHIA = ROOT / "experiments/wallachia-evidence"
 TRANSYLVANIA = ROOT / "fixtures/synthetic/transylvania"
-FAMILIES = ("wallachia", "transylvania")
+OLT = ROOT / "fixtures/synthetic/olt"
+FAMILIES = ("wallachia", "transylvania", "olt")
+EDITIONS = {"guide": "Family guide", "technical": "Technical report"}
 
 
 def read_json(path):
@@ -54,7 +56,14 @@ class ReportSourceTests(unittest.TestCase):
                 self.assertTrue(all(source["label"] and source["url"] for source in report["sources"]))
                 section_ids = [section["id"] for section in report["sections"]]
                 self.assertEqual(len(set(section_ids)), len(section_ids))
-                self.assertIn("relative-comparison", section_ids)
+                sections_by_edition = report["editions"]
+                self.assertEqual(sections_by_edition.keys(), EDITIONS.keys())
+                self.assertNotEqual(sections_by_edition["guide"]["intro"], sections_by_edition["technical"]["intro"])
+                self.assertTrue(sections_by_edition["guide"]["sections"])
+                for edition, content in sections_by_edition.items():
+                    self.assertTrue(content["intro"].strip())
+                    edition_ids = [section["id"] for section in content["sections"]]
+                    self.assertEqual(len(edition_ids), len(set(edition_ids)))
 
                 evidence = report["evidence"]
                 self.assertEqual(set(evidence), {"scorable", "both", "one", "neither"})
@@ -112,24 +121,11 @@ class ReportSourceTests(unittest.TestCase):
         self.assertEqual(actual, supported)
 
     def assert_comparison_counts(self, report, expected):
-        section = next(item for item in report["sections"] if item["id"] == "relative-comparison")
-        table = section["table"]
-        self.assertEqual(table["columns"][1:], ["Correct full calls per 100 sites", "Correct / confident calls"])
-        self.assertEqual(len(table["rows"]), len(expected))
-        actual = {}
-        for label, per_100, match in table["rows"]:
-            counts = tuple(map(int, re.findall(r"\d+", str(match).replace(",", ""))))
-            self.assertEqual(len(counts), 2)
-            self.assertTrue(label)
-            self.assertNotIn(counts, actual)
-            rendered = str(per_100).replace("%", "").strip()
-            value = Decimal(rendered)
-            half_unit = Decimal("0.5") * Decimal(10) ** value.as_tuple().exponent
-            actual[counts] = (value, half_unit)
-        self.assertEqual(actual.keys(), expected.keys())
-        for counts, expected_rate in expected.items():
-            value, half_unit = actual[counts]
-            self.assertLessEqual(abs(value - expected_rate), half_unit, f"Incorrect rate for {counts}")
+        labels = [row["label"] for row in report["comparisons"]]
+        self.assertTrue(all(label.strip() for label in labels))
+        self.assertEqual(len(labels), len(set(labels)))
+        actual = Counter((row["scorable"], row["accepted"], row["correct"]) for row in report["comparisons"])
+        self.assertEqual(actual, Counter(expected))
 
     def test_wallachia_relatives_table_matches_fresh_seed_counts(self):
         rows = csv_rows(WALLACHIA / "relatives/by_seed.csv")
@@ -143,16 +139,14 @@ class ReportSourceTests(unittest.TestCase):
             aggregate["seeds"] += 1
         self.assertEqual(len(totals), 6)
         self.assertTrue(all(arm["seeds"] == 12 for arm in totals.values()))
-        self.assert_comparison_counts(self.reports["wallachia"], {
-            (arm["correct_calls"], arm["calls"]): Decimal(100 * arm["correct_calls"]) / arm["scorable"]
+        self.assert_comparison_counts(self.reports["wallachia"], [
+            (arm["scorable"], arm["calls"], arm["correct_calls"])
             for arm in totals.values()
-        })
+        ])
 
-    def test_transylvania_headline_and_table_match_simulation(self):
-        report = self.reports["transylvania"]
-        source = read_json(TRANSYLVANIA / "result.json")
+    def assert_simulation_counts(self, report, source, scenario_id):
         scenarios = {scenario["id"]: scenario for scenario in source["scenarios"]}
-        primary = scenarios["add_target_parents"]
+        primary = scenarios[scenario_id]
         direct = primary["direct"]
         scorable = source["truth_scorable_loci"]
         self.assertEqual(report["evidence"], {
@@ -162,56 +156,130 @@ class ReportSourceTests(unittest.TestCase):
         self.assertEqual((report["model"]["accepted"], report["model"]["correct"]),
                          (model["complete"], model["complete_correct"]))
         observations = [scenario["alpha"]["default"] for scenario in scenarios.values()]
-        self.assert_comparison_counts(report, {
-            (run["complete_correct"], run["complete"]): Decimal(100 * run["complete_correct"]) / scorable
+        self.assert_comparison_counts(report, [
+            (scorable, run["complete"], run["complete_correct"])
             for run in observations
-        })
+        ])
+
+    def test_transylvania_headline_and_table_match_simulation(self):
+        self.assert_simulation_counts(
+            self.reports["transylvania"], read_json(TRANSYLVANIA / "result.json"), "add_target_parents",
+        )
+
+    def test_olt_headline_and_table_match_simulation(self):
+        report = self.reports["olt"]
+        source = read_json(OLT / "result.json")
+        self.assert_simulation_counts(report, source, "rich_extended")
+        self.assertEqual(report["target_id"], source["target"]["id"])
+        self.assertEqual(report["title"], "Elena Popescu")
+        historical = read_json(OLT / "pedigree.json")
+        original_people = historical["persons"]
+        self.assertLess(len({person["label"] for person in original_people}), len(original_people))
+        expected_labels = {person["id"]: f"{person['label']} ({person['birth_year']})" for person in original_people}
+        actual_labels = {person["id"]: person["label"] for person in report["pedigree"]["persons"]}
+        self.assertEqual(actual_labels, expected_labels)
+        self.assertEqual(actual_labels[report["target_id"]], "Elena Popescu (1932)")
+        selected_edges = {(edge["parent_id"], edge["child_id"]) for edge in historical["relationships"]
+                          if edge["status"] == "supported" and edge["kind"] == "biological"}
+        actual_edges = {(edge["parent_id"], edge["child_id"]) for edge in report["pedigree"]["relationships"]}
+        self.assertEqual(actual_edges, selected_edges)
+
+    def test_olt_technical_tables_match_frozen_scenarios_and_replicates(self):
+        source = read_json(OLT / "result.json")
+        sections = self.reports["olt"]["editions"]["technical"]["sections"]
+        tables = {section["id"]: section["table"]["rows"] for section in sections if "table" in section}
+        self.assertEqual(source["primary_scenario"], "rich_extended")
+
+        def model_ratio(model):
+            return f"{model['complete_correct']:,} / {model['complete']:,}"
+
+        direct = []
+        sensitivity = []
+        for scenario in source["scenarios"]:
+            observed = str(scenario["n_observed"])
+            direct.append([observed, *(f"{scenario['direct'][key]:,}" for key in ("complete", "one_copy", "none"))])
+            sensitivity.append([observed, *(model_ratio(scenario["alpha"][setting])
+                                            for setting in ("default", "no_phase_founder"))])
+        self.assertEqual(tables["direct-evidence"], direct)
+        self.assertEqual(tables["model-sensitivity"], sensitivity)
+
+        repeats = []
+        for replicate in source["replicates"]:
+            model = replicate["alpha"]["default"]
+            scorable = replicate["truth_scorable_loci"]
+            rate = Decimal(100 * model["complete_correct"]) / scorable
+            repeats.append([str(replicate["seed"]), f"{scorable:,}", model_ratio(model), f"{rate:.1f}"])
+        self.assertEqual(tables["replicated-genomes"], repeats)
 
 
 class ReportAssetTests(unittest.TestCase):
-    def test_pdf_signature_and_embedded_source_digest(self):
+    def test_six_distinct_pdf_signatures_and_embedded_source_digests(self):
+        pdf_digests = set()
         for family in FAMILIES:
+            digest = hashlib.sha256((REPORTS / f"{family}.json").read_bytes()).hexdigest().encode("ascii")
+            for edition in EDITIONS:
+                with self.subTest(family=family, edition=edition):
+                    pdf = (REPORTS / f"{family}-{edition}.pdf").read_bytes()
+                    self.assertTrue(pdf.startswith(b"%PDF-"))
+                    self.assertTrue(pdf.rstrip().endswith(b"%%EOF"))
+                    subject = re.search(rb"/Subject[^\r\n]*source JSON SHA-256 ([0-9a-f]{64})", pdf)
+                    self.assertIsNotNone(subject, "Missing report data digest in PDF metadata")
+                    self.assertEqual(subject.group(1), digest)
+                    pdf_digests.add(hashlib.sha256(pdf).hexdigest())
+        self.assertEqual(len(pdf_digests), len(FAMILIES) * len(EDITIONS))
+
+    def test_legacy_pdfs_match_their_technical_editions(self):
+        for family in ("wallachia", "transylvania"):
             with self.subTest(family=family):
-                pdf = (REPORTS / f"{family}.pdf").read_bytes()
-                digest = hashlib.sha256((REPORTS / f"{family}.json").read_bytes()).hexdigest().encode("ascii")
-                self.assertTrue(pdf.startswith(b"%PDF-"))
-                self.assertTrue(pdf.rstrip().endswith(b"%%EOF"))
-                self.assertRegex(pdf, rb"/Subject[^\r\n]*source JSON SHA-256 " + digest)
+                self.assertEqual((REPORTS / f"{family}.pdf").read_bytes(),
+                                 (REPORTS / f"{family}-technical.pdf").read_bytes())
 
 
 @unittest.skipUnless(shutil.which("pdftotext") and shutil.which("pdfinfo"), "PDF text checks require Poppler command-line tools")
 class ReportPdfTests(unittest.TestCase):
-    def test_pdf_cover_layout_numbering_unicode_and_source_identity(self):
+    def test_pdf_covers_editions_numbering_unicode_and_source_identity(self):
         for family in FAMILIES:
-            with self.subTest(family=family):
-                document = REPORTS / f"{family}.json"
-                report = read_json(document)
-                pdf = REPORTS / f"{family}.pdf"
-                self.assertTrue(pdf.read_bytes().startswith(b"%PDF-"))
-                metadata = pdf_command("pdfinfo", pdf)
-                self.assertIn(hashlib.sha256(document.read_bytes()).hexdigest(), metadata)
-                pages = [plain_text(page) for page in pdf_command("pdftotext", "-layout", pdf, "-").split("\f") if page.strip()]
-                self.assertGreaterEqual(len(pages), 3)
-                self.assertRegex(metadata, rf"(?m)^Pages:\s+{len(pages)}\s*$")
-                self.assertIn(plain_text(report["title"]), pages[0])
-                self.assertIn("Project Dacia", pages[0])
-                if family == "wallachia":
-                    self.assertRegex(pages[0], r"[TȚ]epeș")
-                for page, text in enumerate(pages, 1):
-                    self.assertIn(f"Page {page} of {len(pages)}", text)
+            document = REPORTS / f"{family}.json"
+            report = read_json(document)
+            for edition, label in EDITIONS.items():
+                with self.subTest(family=family, edition=edition):
+                    pdf = REPORTS / f"{family}-{edition}.pdf"
+                    metadata = pdf_command("pdfinfo", pdf)
+                    self.assertIn(hashlib.sha256(document.read_bytes()).hexdigest(), metadata)
+                    pages = [plain_text(page) for page in pdf_command("pdftotext", "-layout", pdf, "-").split("\f") if page.strip()]
+                    self.assertGreaterEqual(len(pages), 3)
+                    self.assertRegex(metadata, rf"(?m)^Pages:\s+{len(pages)}\s*$")
+                    self.assertIn(plain_text(report["title"]), pages[0])
+                    self.assertIn("Project Dacia", pages[0])
+                    self.assertIn(label.casefold(), pages[0].casefold())
+                    if family == "wallachia":
+                        self.assertRegex(pages[0], r"[TȚ]epeș")
+                    for page, text in enumerate(pages, 1):
+                        self.assertIn(f"Page {page} of {len(pages)}", text)
+                    self.assert_edition_parity(pdf, report, edition)
 
-                # PDF tables read columnwise in layout mode when a cell wraps.
-                whole = plain_text(pdf_command("pdftotext", "-raw", pdf, "-"))
-                for count in (*report["evidence"].values(), report["model"]["accepted"], report["model"]["correct"]):
-                    rendered = (re.escape(str(count)), re.escape(format(count, ",")))
-                    self.assertRegex(whole, rf"(?<!\d)(?:{'|'.join(rendered)})(?!\d)")
-                self.assertIn(report["model"]["engine"], whole)
-                for section in report["sections"]:
-                    self.assertIn(plain_text(section["title"]), whole)
-                    if "table" in section:
-                        for row in section["table"]["rows"]:
-                            for cell in row:
-                                self.assertIn(plain_text(str(cell)), whole)
+    def assert_edition_parity(self, pdf, report, edition):
+        # PDF tables read columnwise in layout mode when a cell wraps.
+        whole = plain_text(pdf_command("pdftotext", "-raw", pdf, "-"))
+        for count in (*report["evidence"].values(), report["model"]["accepted"], report["model"]["correct"]):
+            rendered = (re.escape(str(count)), re.escape(format(count, ",")))
+            self.assertRegex(whole, rf"(?<!\d)(?:{'|'.join(rendered)})(?!\d)")
+        view = report["editions"][edition]
+        self.assertIn(plain_text(view["intro"]), whole)
+        sections = view["sections"]
+        if edition == "technical":
+            self.assertIn(report["model"]["engine"], whole)
+            for scenario in report["comparisons"]:
+                self.assertIn(plain_text(scenario["label"]), whole)
+                for key in ("scorable", "accepted", "correct"):
+                    count = scenario[key]
+                    self.assertRegex(whole, rf"(?<!\d)(?:{count}|{count:,})(?!\d)")
+        for section in sections:
+            self.assertIn(plain_text(section["title"]), whole)
+            if "table" in section:
+                for row in section["table"]["rows"]:
+                    for cell in row:
+                        self.assertIn(plain_text(str(cell)), whole)
 
 
 if __name__ == "__main__":
