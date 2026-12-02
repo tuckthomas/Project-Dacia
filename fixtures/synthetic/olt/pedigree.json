@@ -1,0 +1,2287 @@
+{
+  "schema": "dacia-fictional-olt-v1",
+  "synthetic": true,
+  "fictional_people": true,
+  "target_id": "synthetic-olt-elena",
+  "persons": [
+    {
+      "id": "synthetic-olt-stoica-grandfather",
+      "label": "Dumitru Stoica",
+      "birth_year": 1883
+    },
+    {
+      "id": "synthetic-olt-stoica-grandmother",
+      "label": "Elena Stoica",
+      "birth_year": 1886
+    },
+    {
+      "id": "synthetic-olt-dinu-grandfather",
+      "label": "Grigore Dinu",
+      "birth_year": 1884
+    },
+    {
+      "id": "synthetic-olt-dinu-grandmother",
+      "label": "Ana Dinu",
+      "birth_year": 1888
+    },
+    {
+      "id": "synthetic-olt-target-father",
+      "label": "Petre Stoica",
+      "birth_year": 1907
+    },
+    {
+      "id": "synthetic-olt-target-mother",
+      "label": "Maria Stoica",
+      "birth_year": 1910
+    },
+    {
+      "id": "synthetic-olt-elena",
+      "label": "Elena Popescu",
+      "birth_year": 1932
+    },
+    {
+      "id": "synthetic-olt-ilie",
+      "label": "Ilie Stoica",
+      "birth_year": 1935
+    },
+    {
+      "id": "synthetic-olt-ana",
+      "label": "Ana Ionescu",
+      "birth_year": 1938
+    },
+    {
+      "id": "synthetic-olt-ion-father",
+      "label": "Nicolae Popescu",
+      "birth_year": 1905
+    },
+    {
+      "id": "synthetic-olt-ion-mother",
+      "label": "Elena Popescu",
+      "birth_year": 1908
+    },
+    {
+      "id": "synthetic-olt-ion",
+      "label": "Ion Popescu",
+      "birth_year": 1930
+    },
+    {
+      "id": "synthetic-olt-marin",
+      "label": "Marin Popescu",
+      "birth_year": 1934
+    },
+    {
+      "id": "synthetic-olt-b01",
+      "label": "Maria Popescu",
+      "birth_year": 1952
+    },
+    {
+      "id": "synthetic-olt-b01-partner",
+      "label": "Andrei Ionescu",
+      "birth_year": 1951
+    },
+    {
+      "id": "synthetic-olt-b01-g1",
+      "label": "Ana Ionescu",
+      "birth_year": 1974
+    },
+    {
+      "id": "synthetic-olt-b01-g1-partner",
+      "label": "Mihai Stan",
+      "birth_year": 1974
+    },
+    {
+      "id": "synthetic-olt-b01-gg1",
+      "label": "Maria Stan",
+      "birth_year": 1996
+    },
+    {
+      "id": "synthetic-olt-b01-gg2",
+      "label": "Ion Stan",
+      "birth_year": 1998
+    },
+    {
+      "id": "synthetic-olt-b01-g2",
+      "label": "Mihai Ionescu",
+      "birth_year": 1976
+    },
+    {
+      "id": "synthetic-olt-b01-g3",
+      "label": "Elena Ionescu",
+      "birth_year": 1978
+    },
+    {
+      "id": "synthetic-olt-b02",
+      "label": "Gheorghe Popescu",
+      "birth_year": 1953
+    },
+    {
+      "id": "synthetic-olt-b02-partner",
+      "label": "Ioana Popescu",
+      "birth_year": 1954
+    },
+    {
+      "id": "synthetic-olt-b02-g1",
+      "label": "Ion Popescu",
+      "birth_year": 1975
+    },
+    {
+      "id": "synthetic-olt-b03",
+      "label": "Ion Popescu",
+      "birth_year": 1955
+    },
+    {
+      "id": "synthetic-olt-b03-partner",
+      "label": "Elena Popescu",
+      "birth_year": 1956
+    },
+    {
+      "id": "synthetic-olt-b03-g1",
+      "label": "Maria Popescu",
+      "birth_year": 1977
+    },
+    {
+      "id": "synthetic-olt-b03-g1-partner",
+      "label": "Mihai Stan",
+      "birth_year": 1977
+    },
+    {
+      "id": "synthetic-olt-b03-gg1",
+      "label": "Maria Stan",
+      "birth_year": 1999
+    },
+    {
+      "id": "synthetic-olt-b03-gg2",
+      "label": "Ion Stan",
+      "birth_year": 2001
+    },
+    {
+      "id": "synthetic-olt-b03-g2",
+      "label": "Andrei Popescu",
+      "birth_year": 1979
+    },
+    {
+      "id": "synthetic-olt-b03-g3",
+      "label": "Ion Popescu",
+      "birth_year": 1981
+    },
+    {
+      "id": "synthetic-olt-b03-g4",
+      "label": "Vasile Popescu",
+      "birth_year": 1983
+    },
+    {
+      "id": "synthetic-olt-b04",
+      "label": "Ana Popescu",
+      "birth_year": 1957
+    },
+    {
+      "id": "synthetic-olt-b04-partner",
+      "label": "Mihai Dobre",
+      "birth_year": 1956
+    },
+    {
+      "id": "synthetic-olt-b04-g1",
+      "label": "Nicolae Dobre",
+      "birth_year": 1979
+    },
+    {
+      "id": "synthetic-olt-b04-g1-partner",
+      "label": "Ana Dobre",
+      "birth_year": 1979
+    },
+    {
+      "id": "synthetic-olt-b04-gg1",
+      "label": "Elena Dobre",
+      "birth_year": 2001
+    },
+    {
+      "id": "synthetic-olt-b04-g2",
+      "label": "Elena Dobre",
+      "birth_year": 1981
+    },
+    {
+      "id": "synthetic-olt-b05",
+      "label": "Nicolae Popescu",
+      "birth_year": 1959
+    },
+    {
+      "id": "synthetic-olt-b05-partner",
+      "label": "Ileana Popescu",
+      "birth_year": 1960
+    },
+    {
+      "id": "synthetic-olt-b05-g1",
+      "label": "Mihai Popescu",
+      "birth_year": 1981
+    },
+    {
+      "id": "synthetic-olt-b05-g1-partner",
+      "label": "Ana Dobre",
+      "birth_year": 1981
+    },
+    {
+      "id": "synthetic-olt-b05-gg1",
+      "label": "Maria Popescu",
+      "birth_year": 2003
+    },
+    {
+      "id": "synthetic-olt-b05-gg2",
+      "label": "Ion Popescu",
+      "birth_year": 2005
+    },
+    {
+      "id": "synthetic-olt-b05-g2",
+      "label": "Maria Popescu",
+      "birth_year": 1983
+    },
+    {
+      "id": "synthetic-olt-b05-g3",
+      "label": "Ana Popescu",
+      "birth_year": 1985
+    },
+    {
+      "id": "synthetic-olt-b06",
+      "label": "Elena Popescu",
+      "birth_year": 1960
+    },
+    {
+      "id": "synthetic-olt-b06-partner",
+      "label": "Radu Ionescu",
+      "birth_year": 1959
+    },
+    {
+      "id": "synthetic-olt-b06-g1",
+      "label": "Ioana Ionescu",
+      "birth_year": 1982
+    },
+    {
+      "id": "synthetic-olt-b07",
+      "label": "Vasile Popescu",
+      "birth_year": 1962
+    },
+    {
+      "id": "synthetic-olt-b07-partner",
+      "label": "Ana Popescu",
+      "birth_year": 1963
+    },
+    {
+      "id": "synthetic-olt-b07-g1",
+      "label": "Elena Popescu",
+      "birth_year": 1984
+    },
+    {
+      "id": "synthetic-olt-b07-g1-partner",
+      "label": "Mihai Stan",
+      "birth_year": 1984
+    },
+    {
+      "id": "synthetic-olt-b07-gg1",
+      "label": "Maria Stan",
+      "birth_year": 2006
+    },
+    {
+      "id": "synthetic-olt-b07-gg2",
+      "label": "Ion Stan",
+      "birth_year": 2008
+    },
+    {
+      "id": "synthetic-olt-b07-g2",
+      "label": "Ion Popescu",
+      "birth_year": 1986
+    },
+    {
+      "id": "synthetic-olt-b07-g3",
+      "label": "Oana Popescu",
+      "birth_year": 1988
+    },
+    {
+      "id": "synthetic-olt-b07-g4",
+      "label": "Petre Popescu",
+      "birth_year": 1990
+    },
+    {
+      "id": "synthetic-olt-b07-g5",
+      "label": "Maria Popescu",
+      "birth_year": 1992
+    },
+    {
+      "id": "synthetic-olt-b08",
+      "label": "Ileana Popescu",
+      "birth_year": 1964
+    },
+    {
+      "id": "synthetic-olt-b08-partner",
+      "label": "Petre Stan",
+      "birth_year": 1963
+    },
+    {
+      "id": "synthetic-olt-b08-g1",
+      "label": "Elena Stan",
+      "birth_year": 1986
+    },
+    {
+      "id": "synthetic-olt-b08-g1-partner",
+      "label": "Mihai Stan",
+      "birth_year": 1986
+    },
+    {
+      "id": "synthetic-olt-b08-gg1",
+      "label": "Elena Stan",
+      "birth_year": 2008
+    },
+    {
+      "id": "synthetic-olt-b08-g2",
+      "label": "Irina Stan",
+      "birth_year": 1988
+    },
+    {
+      "id": "synthetic-olt-b09",
+      "label": "Petre Popescu",
+      "birth_year": 1967
+    },
+    {
+      "id": "synthetic-olt-b09-partner",
+      "label": "Cristina Popescu",
+      "birth_year": 1968
+    },
+    {
+      "id": "synthetic-olt-b09-g1",
+      "label": "Andrei Popescu",
+      "birth_year": 1989
+    },
+    {
+      "id": "synthetic-olt-b10",
+      "label": "Ioana Popescu",
+      "birth_year": 1970
+    },
+    {
+      "id": "synthetic-olt-b10-partner",
+      "label": "Daniel Dobre",
+      "birth_year": 1969
+    },
+    {
+      "id": "synthetic-olt-b10-g1",
+      "label": "Ana Dobre",
+      "birth_year": 1992
+    },
+    {
+      "id": "synthetic-olt-b10-g1-partner",
+      "label": "Mihai Stan",
+      "birth_year": 1992
+    },
+    {
+      "id": "synthetic-olt-b10-gg1",
+      "label": "Elena Stan",
+      "birth_year": 2014
+    },
+    {
+      "id": "synthetic-olt-b10-g2",
+      "label": "Cristian Dobre",
+      "birth_year": 1994
+    },
+    {
+      "id": "synthetic-olt-b10-g3",
+      "label": "Irina Dobre",
+      "birth_year": 1996
+    },
+    {
+      "id": "synthetic-olt-b10-g4",
+      "label": "Radu Dobre",
+      "birth_year": 1998
+    },
+    {
+      "id": "synthetic-olt-b11",
+      "label": "Costel Popescu",
+      "birth_year": 1973
+    },
+    {
+      "id": "synthetic-olt-left-partner",
+      "label": "Maria Stoica",
+      "birth_year": 1937
+    },
+    {
+      "id": "synthetic-olt-left-1",
+      "label": "Mihai Stoica",
+      "birth_year": 1961
+    },
+    {
+      "id": "synthetic-olt-left-next-partner",
+      "label": "Elena Stoica",
+      "birth_year": 1962
+    },
+    {
+      "id": "synthetic-olt-left-next",
+      "label": "Maria Stoica",
+      "birth_year": 1986
+    },
+    {
+      "id": "synthetic-olt-left-2",
+      "label": "Ana Stoica",
+      "birth_year": 1963
+    },
+    {
+      "id": "synthetic-olt-left-3",
+      "label": "Petre Stoica",
+      "birth_year": 1965
+    },
+    {
+      "id": "synthetic-olt-right-partner",
+      "label": "Nicolae Ionescu",
+      "birth_year": 1936
+    },
+    {
+      "id": "synthetic-olt-right-1",
+      "label": "Dumitru Ionescu",
+      "birth_year": 1960
+    },
+    {
+      "id": "synthetic-olt-right-next-partner",
+      "label": "Elena Ionescu",
+      "birth_year": 1961
+    },
+    {
+      "id": "synthetic-olt-right-next",
+      "label": "Maria Ionescu",
+      "birth_year": 1985
+    },
+    {
+      "id": "synthetic-olt-right-2",
+      "label": "Elena Ionescu",
+      "birth_year": 1962
+    },
+    {
+      "id": "synthetic-olt-other-partner",
+      "label": "Ioana Popescu",
+      "birth_year": 1936
+    },
+    {
+      "id": "synthetic-olt-other-1",
+      "label": "Vasile Popescu",
+      "birth_year": 1960
+    },
+    {
+      "id": "synthetic-olt-other-next-partner",
+      "label": "Elena Popescu",
+      "birth_year": 1961
+    },
+    {
+      "id": "synthetic-olt-other-next",
+      "label": "Maria Popescu",
+      "birth_year": 1985
+    },
+    {
+      "id": "synthetic-olt-other-2",
+      "label": "Oana Popescu",
+      "birth_year": 1962
+    },
+    {
+      "id": "synthetic-olt-other-3",
+      "label": "Ilie Popescu",
+      "birth_year": 1964
+    }
+  ],
+  "relationships": [
+    {
+      "parent_id": "synthetic-olt-stoica-grandfather",
+      "child_id": "synthetic-olt-target-father",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-stoica-grandmother",
+      "child_id": "synthetic-olt-target-father",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-dinu-grandfather",
+      "child_id": "synthetic-olt-target-mother",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-dinu-grandmother",
+      "child_id": "synthetic-olt-target-mother",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-target-father",
+      "child_id": "synthetic-olt-elena",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-target-mother",
+      "child_id": "synthetic-olt-elena",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-target-father",
+      "child_id": "synthetic-olt-ilie",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-target-mother",
+      "child_id": "synthetic-olt-ilie",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-target-father",
+      "child_id": "synthetic-olt-ana",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-target-mother",
+      "child_id": "synthetic-olt-ana",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-ion-father",
+      "child_id": "synthetic-olt-ion",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-ion-mother",
+      "child_id": "synthetic-olt-ion",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-ion-father",
+      "child_id": "synthetic-olt-marin",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-ion-mother",
+      "child_id": "synthetic-olt-marin",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-ion",
+      "child_id": "synthetic-olt-b01",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-elena",
+      "child_id": "synthetic-olt-b01",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b01-partner",
+      "child_id": "synthetic-olt-b01-g1",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b01",
+      "child_id": "synthetic-olt-b01-g1",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b01-g1-partner",
+      "child_id": "synthetic-olt-b01-gg1",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b01-g1",
+      "child_id": "synthetic-olt-b01-gg1",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b01-g1-partner",
+      "child_id": "synthetic-olt-b01-gg2",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b01-g1",
+      "child_id": "synthetic-olt-b01-gg2",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b01-partner",
+      "child_id": "synthetic-olt-b01-g2",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b01",
+      "child_id": "synthetic-olt-b01-g2",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b01-partner",
+      "child_id": "synthetic-olt-b01-g3",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b01",
+      "child_id": "synthetic-olt-b01-g3",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-ion",
+      "child_id": "synthetic-olt-b02",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-elena",
+      "child_id": "synthetic-olt-b02",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b02",
+      "child_id": "synthetic-olt-b02-g1",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b02-partner",
+      "child_id": "synthetic-olt-b02-g1",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-ion",
+      "child_id": "synthetic-olt-b03",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-elena",
+      "child_id": "synthetic-olt-b03",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b03",
+      "child_id": "synthetic-olt-b03-g1",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b03-partner",
+      "child_id": "synthetic-olt-b03-g1",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b03-g1-partner",
+      "child_id": "synthetic-olt-b03-gg1",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b03-g1",
+      "child_id": "synthetic-olt-b03-gg1",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b03-g1-partner",
+      "child_id": "synthetic-olt-b03-gg2",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b03-g1",
+      "child_id": "synthetic-olt-b03-gg2",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b03",
+      "child_id": "synthetic-olt-b03-g2",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b03-partner",
+      "child_id": "synthetic-olt-b03-g2",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b03",
+      "child_id": "synthetic-olt-b03-g3",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b03-partner",
+      "child_id": "synthetic-olt-b03-g3",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b03",
+      "child_id": "synthetic-olt-b03-g4",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b03-partner",
+      "child_id": "synthetic-olt-b03-g4",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-ion",
+      "child_id": "synthetic-olt-b04",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-elena",
+      "child_id": "synthetic-olt-b04",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b04-partner",
+      "child_id": "synthetic-olt-b04-g1",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b04",
+      "child_id": "synthetic-olt-b04-g1",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b04-g1",
+      "child_id": "synthetic-olt-b04-gg1",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b04-g1-partner",
+      "child_id": "synthetic-olt-b04-gg1",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b04-partner",
+      "child_id": "synthetic-olt-b04-g2",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b04",
+      "child_id": "synthetic-olt-b04-g2",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-ion",
+      "child_id": "synthetic-olt-b05",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-elena",
+      "child_id": "synthetic-olt-b05",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b05",
+      "child_id": "synthetic-olt-b05-g1",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b05-partner",
+      "child_id": "synthetic-olt-b05-g1",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b05-g1",
+      "child_id": "synthetic-olt-b05-gg1",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b05-g1-partner",
+      "child_id": "synthetic-olt-b05-gg1",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b05-g1",
+      "child_id": "synthetic-olt-b05-gg2",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b05-g1-partner",
+      "child_id": "synthetic-olt-b05-gg2",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b05",
+      "child_id": "synthetic-olt-b05-g2",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b05-partner",
+      "child_id": "synthetic-olt-b05-g2",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b05",
+      "child_id": "synthetic-olt-b05-g3",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b05-partner",
+      "child_id": "synthetic-olt-b05-g3",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-ion",
+      "child_id": "synthetic-olt-b06",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-elena",
+      "child_id": "synthetic-olt-b06",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b06-partner",
+      "child_id": "synthetic-olt-b06-g1",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b06",
+      "child_id": "synthetic-olt-b06-g1",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-ion",
+      "child_id": "synthetic-olt-b07",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-elena",
+      "child_id": "synthetic-olt-b07",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b07",
+      "child_id": "synthetic-olt-b07-g1",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b07-partner",
+      "child_id": "synthetic-olt-b07-g1",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b07-g1-partner",
+      "child_id": "synthetic-olt-b07-gg1",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b07-g1",
+      "child_id": "synthetic-olt-b07-gg1",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b07-g1-partner",
+      "child_id": "synthetic-olt-b07-gg2",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b07-g1",
+      "child_id": "synthetic-olt-b07-gg2",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b07",
+      "child_id": "synthetic-olt-b07-g2",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b07-partner",
+      "child_id": "synthetic-olt-b07-g2",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b07",
+      "child_id": "synthetic-olt-b07-g3",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b07-partner",
+      "child_id": "synthetic-olt-b07-g3",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b07",
+      "child_id": "synthetic-olt-b07-g4",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b07-partner",
+      "child_id": "synthetic-olt-b07-g4",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b07",
+      "child_id": "synthetic-olt-b07-g5",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b07-partner",
+      "child_id": "synthetic-olt-b07-g5",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-ion",
+      "child_id": "synthetic-olt-b08",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-elena",
+      "child_id": "synthetic-olt-b08",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b08-partner",
+      "child_id": "synthetic-olt-b08-g1",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b08",
+      "child_id": "synthetic-olt-b08-g1",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b08-g1-partner",
+      "child_id": "synthetic-olt-b08-gg1",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b08-g1",
+      "child_id": "synthetic-olt-b08-gg1",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b08-partner",
+      "child_id": "synthetic-olt-b08-g2",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b08",
+      "child_id": "synthetic-olt-b08-g2",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-ion",
+      "child_id": "synthetic-olt-b09",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-elena",
+      "child_id": "synthetic-olt-b09",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b09",
+      "child_id": "synthetic-olt-b09-g1",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b09-partner",
+      "child_id": "synthetic-olt-b09-g1",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-ion",
+      "child_id": "synthetic-olt-b10",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-elena",
+      "child_id": "synthetic-olt-b10",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b10-partner",
+      "child_id": "synthetic-olt-b10-g1",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b10",
+      "child_id": "synthetic-olt-b10-g1",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b10-g1-partner",
+      "child_id": "synthetic-olt-b10-gg1",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b10-g1",
+      "child_id": "synthetic-olt-b10-gg1",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b10-partner",
+      "child_id": "synthetic-olt-b10-g2",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b10",
+      "child_id": "synthetic-olt-b10-g2",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b10-partner",
+      "child_id": "synthetic-olt-b10-g3",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b10",
+      "child_id": "synthetic-olt-b10-g3",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b10-partner",
+      "child_id": "synthetic-olt-b10-g4",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-b10",
+      "child_id": "synthetic-olt-b10-g4",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-ion",
+      "child_id": "synthetic-olt-b11",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-elena",
+      "child_id": "synthetic-olt-b11",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-ilie",
+      "child_id": "synthetic-olt-left-1",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-left-partner",
+      "child_id": "synthetic-olt-left-1",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-left-1",
+      "child_id": "synthetic-olt-left-next",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-left-next-partner",
+      "child_id": "synthetic-olt-left-next",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-ilie",
+      "child_id": "synthetic-olt-left-2",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-left-partner",
+      "child_id": "synthetic-olt-left-2",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-ilie",
+      "child_id": "synthetic-olt-left-3",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-left-partner",
+      "child_id": "synthetic-olt-left-3",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-right-partner",
+      "child_id": "synthetic-olt-right-1",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-ana",
+      "child_id": "synthetic-olt-right-1",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-right-1",
+      "child_id": "synthetic-olt-right-next",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-right-next-partner",
+      "child_id": "synthetic-olt-right-next",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-right-partner",
+      "child_id": "synthetic-olt-right-2",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-ana",
+      "child_id": "synthetic-olt-right-2",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-marin",
+      "child_id": "synthetic-olt-other-1",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-other-partner",
+      "child_id": "synthetic-olt-other-1",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-other-1",
+      "child_id": "synthetic-olt-other-next",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-other-next-partner",
+      "child_id": "synthetic-olt-other-next",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-marin",
+      "child_id": "synthetic-olt-other-2",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-other-partner",
+      "child_id": "synthetic-olt-other-2",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-marin",
+      "child_id": "synthetic-olt-other-3",
+      "kind": "biological",
+      "parent_role": "father",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    },
+    {
+      "parent_id": "synthetic-olt-other-partner",
+      "child_id": "synthetic-olt-other-3",
+      "kind": "biological",
+      "parent_role": "mother",
+      "status": "supported",
+      "sources": [
+        "fictional-design"
+      ],
+      "evidence": "Explicit edge of the fictional simulation design."
+    }
+  ],
+  "sources": [
+    {
+      "id": "fictional-design",
+      "title": "Project Dacia fictional family design",
+      "url": "README.md"
+    }
+  ],
+  "roles": {
+    "target": "synthetic-olt-elena",
+    "coparent": "synthetic-olt-ion",
+    "target_father": "synthetic-olt-target-father",
+    "target_mother": "synthetic-olt-target-mother",
+    "children": [
+      "synthetic-olt-b01",
+      "synthetic-olt-b02",
+      "synthetic-olt-b03",
+      "synthetic-olt-b04",
+      "synthetic-olt-b05",
+      "synthetic-olt-b06",
+      "synthetic-olt-b07",
+      "synthetic-olt-b08",
+      "synthetic-olt-b09",
+      "synthetic-olt-b10",
+      "synthetic-olt-b11"
+    ],
+    "childless": "synthetic-olt-b11",
+    "target_siblings": [
+      "synthetic-olt-ilie",
+      "synthetic-olt-ana"
+    ],
+    "grandchildren_by_child": {
+      "synthetic-olt-b01": [
+        "synthetic-olt-b01-g1",
+        "synthetic-olt-b01-g2",
+        "synthetic-olt-b01-g3"
+      ],
+      "synthetic-olt-b02": [
+        "synthetic-olt-b02-g1"
+      ],
+      "synthetic-olt-b03": [
+        "synthetic-olt-b03-g1",
+        "synthetic-olt-b03-g2",
+        "synthetic-olt-b03-g3",
+        "synthetic-olt-b03-g4"
+      ],
+      "synthetic-olt-b04": [
+        "synthetic-olt-b04-g1",
+        "synthetic-olt-b04-g2"
+      ],
+      "synthetic-olt-b05": [
+        "synthetic-olt-b05-g1",
+        "synthetic-olt-b05-g2",
+        "synthetic-olt-b05-g3"
+      ],
+      "synthetic-olt-b06": [
+        "synthetic-olt-b06-g1"
+      ],
+      "synthetic-olt-b07": [
+        "synthetic-olt-b07-g1",
+        "synthetic-olt-b07-g2",
+        "synthetic-olt-b07-g3",
+        "synthetic-olt-b07-g4",
+        "synthetic-olt-b07-g5"
+      ],
+      "synthetic-olt-b08": [
+        "synthetic-olt-b08-g1",
+        "synthetic-olt-b08-g2"
+      ],
+      "synthetic-olt-b09": [
+        "synthetic-olt-b09-g1"
+      ],
+      "synthetic-olt-b10": [
+        "synthetic-olt-b10-g1",
+        "synthetic-olt-b10-g2",
+        "synthetic-olt-b10-g3",
+        "synthetic-olt-b10-g4"
+      ],
+      "synthetic-olt-b11": []
+    }
+  },
+  "scenarios": [
+    {
+      "id": "sparse_children",
+      "label": "Three children",
+      "person_ids": [
+        "synthetic-olt-b01",
+        "synthetic-olt-b04",
+        "synthetic-olt-b08"
+      ]
+    },
+    {
+      "id": "grandchildren",
+      "label": "Add 13 grandchildren through seven untyped children",
+      "person_ids": [
+        "synthetic-olt-b01",
+        "synthetic-olt-b04",
+        "synthetic-olt-b08",
+        "synthetic-olt-b02-g1",
+        "synthetic-olt-b03-g1",
+        "synthetic-olt-b03-g2",
+        "synthetic-olt-b03-g3",
+        "synthetic-olt-b05-g1",
+        "synthetic-olt-b05-g2",
+        "synthetic-olt-b06-g1",
+        "synthetic-olt-b07-g1",
+        "synthetic-olt-b07-g2",
+        "synthetic-olt-b07-g3",
+        "synthetic-olt-b09-g1",
+        "synthetic-olt-b10-g1",
+        "synthetic-olt-b10-g2"
+      ]
+    },
+    {
+      "id": "extended_relatives",
+      "label": "Add remaining grandchildren, other parents and collateral descendants",
+      "person_ids": [
+        "synthetic-olt-b01",
+        "synthetic-olt-b04",
+        "synthetic-olt-b08",
+        "synthetic-olt-b02-g1",
+        "synthetic-olt-b03-g1",
+        "synthetic-olt-b03-g2",
+        "synthetic-olt-b03-g3",
+        "synthetic-olt-b05-g1",
+        "synthetic-olt-b05-g2",
+        "synthetic-olt-b06-g1",
+        "synthetic-olt-b07-g1",
+        "synthetic-olt-b07-g2",
+        "synthetic-olt-b07-g3",
+        "synthetic-olt-b09-g1",
+        "synthetic-olt-b10-g1",
+        "synthetic-olt-b10-g2",
+        "synthetic-olt-b01-g1",
+        "synthetic-olt-b01-g2",
+        "synthetic-olt-b01-g3",
+        "synthetic-olt-b03-g4",
+        "synthetic-olt-b04-g1",
+        "synthetic-olt-b04-g2",
+        "synthetic-olt-b05-g3",
+        "synthetic-olt-b07-g4",
+        "synthetic-olt-b07-g5",
+        "synthetic-olt-b08-g1",
+        "synthetic-olt-b08-g2",
+        "synthetic-olt-b10-g3",
+        "synthetic-olt-b10-g4",
+        "synthetic-olt-b01-partner",
+        "synthetic-olt-b02-partner",
+        "synthetic-olt-b03-partner",
+        "synthetic-olt-b04-partner",
+        "synthetic-olt-b05-partner",
+        "synthetic-olt-b06-partner",
+        "synthetic-olt-b07-partner",
+        "synthetic-olt-b08-partner",
+        "synthetic-olt-b09-partner",
+        "synthetic-olt-b10-partner",
+        "synthetic-olt-left-1",
+        "synthetic-olt-left-next",
+        "synthetic-olt-left-2",
+        "synthetic-olt-left-3",
+        "synthetic-olt-right-1",
+        "synthetic-olt-right-next",
+        "synthetic-olt-right-2",
+        "synthetic-olt-other-1",
+        "synthetic-olt-other-next",
+        "synthetic-olt-other-2",
+        "synthetic-olt-other-3"
+      ]
+    },
+    {
+      "id": "rich_extended",
+      "label": "High participation across generations",
+      "person_ids": [
+        "synthetic-olt-b01",
+        "synthetic-olt-b04",
+        "synthetic-olt-b08",
+        "synthetic-olt-b02-g1",
+        "synthetic-olt-b03-g1",
+        "synthetic-olt-b03-g2",
+        "synthetic-olt-b03-g3",
+        "synthetic-olt-b05-g1",
+        "synthetic-olt-b05-g2",
+        "synthetic-olt-b06-g1",
+        "synthetic-olt-b07-g1",
+        "synthetic-olt-b07-g2",
+        "synthetic-olt-b07-g3",
+        "synthetic-olt-b09-g1",
+        "synthetic-olt-b10-g1",
+        "synthetic-olt-b10-g2",
+        "synthetic-olt-b01-g1",
+        "synthetic-olt-b01-g2",
+        "synthetic-olt-b01-g3",
+        "synthetic-olt-b03-g4",
+        "synthetic-olt-b04-g1",
+        "synthetic-olt-b04-g2",
+        "synthetic-olt-b05-g3",
+        "synthetic-olt-b07-g4",
+        "synthetic-olt-b07-g5",
+        "synthetic-olt-b08-g1",
+        "synthetic-olt-b08-g2",
+        "synthetic-olt-b10-g3",
+        "synthetic-olt-b10-g4",
+        "synthetic-olt-b01-partner",
+        "synthetic-olt-b02-partner",
+        "synthetic-olt-b03-partner",
+        "synthetic-olt-b04-partner",
+        "synthetic-olt-b05-partner",
+        "synthetic-olt-b06-partner",
+        "synthetic-olt-b07-partner",
+        "synthetic-olt-b08-partner",
+        "synthetic-olt-b09-partner",
+        "synthetic-olt-b10-partner",
+        "synthetic-olt-left-1",
+        "synthetic-olt-left-next",
+        "synthetic-olt-left-2",
+        "synthetic-olt-left-3",
+        "synthetic-olt-right-1",
+        "synthetic-olt-right-next",
+        "synthetic-olt-right-2",
+        "synthetic-olt-other-1",
+        "synthetic-olt-other-next",
+        "synthetic-olt-other-2",
+        "synthetic-olt-other-3",
+        "synthetic-olt-b02",
+        "synthetic-olt-b03",
+        "synthetic-olt-b05",
+        "synthetic-olt-b06",
+        "synthetic-olt-b07",
+        "synthetic-olt-b09",
+        "synthetic-olt-b01-gg1",
+        "synthetic-olt-b01-gg2",
+        "synthetic-olt-b03-gg1",
+        "synthetic-olt-b03-gg2",
+        "synthetic-olt-b04-gg1",
+        "synthetic-olt-b05-gg1",
+        "synthetic-olt-b05-gg2",
+        "synthetic-olt-b07-gg1",
+        "synthetic-olt-b07-gg2",
+        "synthetic-olt-b08-gg1",
+        "synthetic-olt-b10-gg1",
+        "synthetic-olt-b01-g1-partner",
+        "synthetic-olt-b03-g1-partner",
+        "synthetic-olt-b04-g1-partner",
+        "synthetic-olt-b05-g1-partner",
+        "synthetic-olt-b07-g1-partner",
+        "synthetic-olt-b08-g1-partner",
+        "synthetic-olt-b10-g1-partner",
+        "synthetic-olt-ilie",
+        "synthetic-olt-ana",
+        "synthetic-olt-marin",
+        "synthetic-olt-left-partner",
+        "synthetic-olt-left-next-partner",
+        "synthetic-olt-right-partner",
+        "synthetic-olt-right-next-partner",
+        "synthetic-olt-other-partner",
+        "synthetic-olt-other-next-partner"
+      ]
+    },
+    {
+      "id": "best_case",
+      "label": "Optimistic addition of Elena’s spouse and both parents",
+      "person_ids": [
+        "synthetic-olt-b01",
+        "synthetic-olt-b04",
+        "synthetic-olt-b08",
+        "synthetic-olt-b02-g1",
+        "synthetic-olt-b03-g1",
+        "synthetic-olt-b03-g2",
+        "synthetic-olt-b03-g3",
+        "synthetic-olt-b05-g1",
+        "synthetic-olt-b05-g2",
+        "synthetic-olt-b06-g1",
+        "synthetic-olt-b07-g1",
+        "synthetic-olt-b07-g2",
+        "synthetic-olt-b07-g3",
+        "synthetic-olt-b09-g1",
+        "synthetic-olt-b10-g1",
+        "synthetic-olt-b10-g2",
+        "synthetic-olt-b01-g1",
+        "synthetic-olt-b01-g2",
+        "synthetic-olt-b01-g3",
+        "synthetic-olt-b03-g4",
+        "synthetic-olt-b04-g1",
+        "synthetic-olt-b04-g2",
+        "synthetic-olt-b05-g3",
+        "synthetic-olt-b07-g4",
+        "synthetic-olt-b07-g5",
+        "synthetic-olt-b08-g1",
+        "synthetic-olt-b08-g2",
+        "synthetic-olt-b10-g3",
+        "synthetic-olt-b10-g4",
+        "synthetic-olt-b01-partner",
+        "synthetic-olt-b02-partner",
+        "synthetic-olt-b03-partner",
+        "synthetic-olt-b04-partner",
+        "synthetic-olt-b05-partner",
+        "synthetic-olt-b06-partner",
+        "synthetic-olt-b07-partner",
+        "synthetic-olt-b08-partner",
+        "synthetic-olt-b09-partner",
+        "synthetic-olt-b10-partner",
+        "synthetic-olt-left-1",
+        "synthetic-olt-left-next",
+        "synthetic-olt-left-2",
+        "synthetic-olt-left-3",
+        "synthetic-olt-right-1",
+        "synthetic-olt-right-next",
+        "synthetic-olt-right-2",
+        "synthetic-olt-other-1",
+        "synthetic-olt-other-next",
+        "synthetic-olt-other-2",
+        "synthetic-olt-other-3",
+        "synthetic-olt-b02",
+        "synthetic-olt-b03",
+        "synthetic-olt-b05",
+        "synthetic-olt-b06",
+        "synthetic-olt-b07",
+        "synthetic-olt-b09",
+        "synthetic-olt-b01-gg1",
+        "synthetic-olt-b01-gg2",
+        "synthetic-olt-b03-gg1",
+        "synthetic-olt-b03-gg2",
+        "synthetic-olt-b04-gg1",
+        "synthetic-olt-b05-gg1",
+        "synthetic-olt-b05-gg2",
+        "synthetic-olt-b07-gg1",
+        "synthetic-olt-b07-gg2",
+        "synthetic-olt-b08-gg1",
+        "synthetic-olt-b10-gg1",
+        "synthetic-olt-b01-g1-partner",
+        "synthetic-olt-b03-g1-partner",
+        "synthetic-olt-b04-g1-partner",
+        "synthetic-olt-b05-g1-partner",
+        "synthetic-olt-b07-g1-partner",
+        "synthetic-olt-b08-g1-partner",
+        "synthetic-olt-b10-g1-partner",
+        "synthetic-olt-ilie",
+        "synthetic-olt-ana",
+        "synthetic-olt-marin",
+        "synthetic-olt-left-partner",
+        "synthetic-olt-left-next-partner",
+        "synthetic-olt-right-partner",
+        "synthetic-olt-right-next-partner",
+        "synthetic-olt-other-partner",
+        "synthetic-olt-other-next-partner",
+        "synthetic-olt-ion",
+        "synthetic-olt-target-father",
+        "synthetic-olt-target-mother"
+      ]
+    }
+  ]
+}

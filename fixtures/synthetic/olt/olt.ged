@@ -1,0 +1,1116 @@
+0 HEAD
+1 GEDC
+2 VERS 7.0
+1 SOUR Project-Dacia
+1 NOTE Wholly fictional teaching pedigree. Every person and relationship is simulated.
+2 CONT All accompanying DNA files are computer-generated examples.
+0 @I1@ INDI
+1 NAME Dumitru Stoica
+1 BIRT
+2 DATE 1883
+1 EXID synthetic-olt-stoica-grandfather
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Elena Stoica
+1 BIRT
+2 DATE 1886
+1 EXID synthetic-olt-stoica-grandmother
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Grigore Dinu
+1 BIRT
+2 DATE 1884
+1 EXID synthetic-olt-dinu-grandfather
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F2@
+0 @I4@ INDI
+1 NAME Ana Dinu
+1 BIRT
+2 DATE 1888
+1 EXID synthetic-olt-dinu-grandmother
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F2@
+0 @I5@ INDI
+1 NAME Petre Stoica
+1 BIRT
+2 DATE 1907
+1 EXID synthetic-olt-target-father
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F1@
+1 FAMS @F3@
+0 @I6@ INDI
+1 NAME Maria Stoica
+1 BIRT
+2 DATE 1910
+1 EXID synthetic-olt-target-mother
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F2@
+1 FAMS @F3@
+0 @I7@ INDI
+1 NAME Elena Popescu
+1 BIRT
+2 DATE 1932
+1 EXID synthetic-olt-elena
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F3@
+1 FAMS @F5@
+0 @I8@ INDI
+1 NAME Ilie Stoica
+1 BIRT
+2 DATE 1935
+1 EXID synthetic-olt-ilie
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F3@
+1 FAMS @F23@
+0 @I9@ INDI
+1 NAME Ana Ionescu
+1 BIRT
+2 DATE 1938
+1 EXID synthetic-olt-ana
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F3@
+1 FAMS @F25@
+0 @I10@ INDI
+1 NAME Nicolae Popescu
+1 BIRT
+2 DATE 1905
+1 EXID synthetic-olt-ion-father
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F4@
+0 @I11@ INDI
+1 NAME Elena Popescu
+1 BIRT
+2 DATE 1908
+1 EXID synthetic-olt-ion-mother
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F4@
+0 @I12@ INDI
+1 NAME Ion Popescu
+1 BIRT
+2 DATE 1930
+1 EXID synthetic-olt-ion
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F4@
+1 FAMS @F5@
+0 @I13@ INDI
+1 NAME Marin Popescu
+1 BIRT
+2 DATE 1934
+1 EXID synthetic-olt-marin
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F4@
+1 FAMS @F27@
+0 @I14@ INDI
+1 NAME Maria Popescu
+1 BIRT
+2 DATE 1952
+1 EXID synthetic-olt-b01
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F5@
+1 FAMS @F6@
+0 @I15@ INDI
+1 NAME Andrei Ionescu
+1 BIRT
+2 DATE 1951
+1 EXID synthetic-olt-b01-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F6@
+0 @I16@ INDI
+1 NAME Ana Ionescu
+1 BIRT
+2 DATE 1974
+1 EXID synthetic-olt-b01-g1
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F6@
+1 FAMS @F7@
+0 @I17@ INDI
+1 NAME Mihai Stan
+1 BIRT
+2 DATE 1974
+1 EXID synthetic-olt-b01-g1-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F7@
+0 @I18@ INDI
+1 NAME Maria Stan
+1 BIRT
+2 DATE 1996
+1 EXID synthetic-olt-b01-gg1
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F7@
+0 @I19@ INDI
+1 NAME Ion Stan
+1 BIRT
+2 DATE 1998
+1 EXID synthetic-olt-b01-gg2
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F7@
+0 @I20@ INDI
+1 NAME Mihai Ionescu
+1 BIRT
+2 DATE 1976
+1 EXID synthetic-olt-b01-g2
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F6@
+0 @I21@ INDI
+1 NAME Elena Ionescu
+1 BIRT
+2 DATE 1978
+1 EXID synthetic-olt-b01-g3
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F6@
+0 @I22@ INDI
+1 NAME Gheorghe Popescu
+1 BIRT
+2 DATE 1953
+1 EXID synthetic-olt-b02
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F5@
+1 FAMS @F8@
+0 @I23@ INDI
+1 NAME Ioana Popescu
+1 BIRT
+2 DATE 1954
+1 EXID synthetic-olt-b02-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F8@
+0 @I24@ INDI
+1 NAME Ion Popescu
+1 BIRT
+2 DATE 1975
+1 EXID synthetic-olt-b02-g1
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F8@
+0 @I25@ INDI
+1 NAME Ion Popescu
+1 BIRT
+2 DATE 1955
+1 EXID synthetic-olt-b03
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F5@
+1 FAMS @F9@
+0 @I26@ INDI
+1 NAME Elena Popescu
+1 BIRT
+2 DATE 1956
+1 EXID synthetic-olt-b03-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F9@
+0 @I27@ INDI
+1 NAME Maria Popescu
+1 BIRT
+2 DATE 1977
+1 EXID synthetic-olt-b03-g1
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F9@
+1 FAMS @F10@
+0 @I28@ INDI
+1 NAME Mihai Stan
+1 BIRT
+2 DATE 1977
+1 EXID synthetic-olt-b03-g1-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F10@
+0 @I29@ INDI
+1 NAME Maria Stan
+1 BIRT
+2 DATE 1999
+1 EXID synthetic-olt-b03-gg1
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F10@
+0 @I30@ INDI
+1 NAME Ion Stan
+1 BIRT
+2 DATE 2001
+1 EXID synthetic-olt-b03-gg2
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F10@
+0 @I31@ INDI
+1 NAME Andrei Popescu
+1 BIRT
+2 DATE 1979
+1 EXID synthetic-olt-b03-g2
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F9@
+0 @I32@ INDI
+1 NAME Ion Popescu
+1 BIRT
+2 DATE 1981
+1 EXID synthetic-olt-b03-g3
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F9@
+0 @I33@ INDI
+1 NAME Vasile Popescu
+1 BIRT
+2 DATE 1983
+1 EXID synthetic-olt-b03-g4
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F9@
+0 @I34@ INDI
+1 NAME Ana Popescu
+1 BIRT
+2 DATE 1957
+1 EXID synthetic-olt-b04
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F5@
+1 FAMS @F11@
+0 @I35@ INDI
+1 NAME Mihai Dobre
+1 BIRT
+2 DATE 1956
+1 EXID synthetic-olt-b04-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F11@
+0 @I36@ INDI
+1 NAME Nicolae Dobre
+1 BIRT
+2 DATE 1979
+1 EXID synthetic-olt-b04-g1
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F11@
+1 FAMS @F12@
+0 @I37@ INDI
+1 NAME Ana Dobre
+1 BIRT
+2 DATE 1979
+1 EXID synthetic-olt-b04-g1-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F12@
+0 @I38@ INDI
+1 NAME Elena Dobre
+1 BIRT
+2 DATE 2001
+1 EXID synthetic-olt-b04-gg1
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F12@
+0 @I39@ INDI
+1 NAME Elena Dobre
+1 BIRT
+2 DATE 1981
+1 EXID synthetic-olt-b04-g2
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F11@
+0 @I40@ INDI
+1 NAME Nicolae Popescu
+1 BIRT
+2 DATE 1959
+1 EXID synthetic-olt-b05
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F5@
+1 FAMS @F13@
+0 @I41@ INDI
+1 NAME Ileana Popescu
+1 BIRT
+2 DATE 1960
+1 EXID synthetic-olt-b05-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F13@
+0 @I42@ INDI
+1 NAME Mihai Popescu
+1 BIRT
+2 DATE 1981
+1 EXID synthetic-olt-b05-g1
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F13@
+1 FAMS @F14@
+0 @I43@ INDI
+1 NAME Ana Dobre
+1 BIRT
+2 DATE 1981
+1 EXID synthetic-olt-b05-g1-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F14@
+0 @I44@ INDI
+1 NAME Maria Popescu
+1 BIRT
+2 DATE 2003
+1 EXID synthetic-olt-b05-gg1
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F14@
+0 @I45@ INDI
+1 NAME Ion Popescu
+1 BIRT
+2 DATE 2005
+1 EXID synthetic-olt-b05-gg2
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F14@
+0 @I46@ INDI
+1 NAME Maria Popescu
+1 BIRT
+2 DATE 1983
+1 EXID synthetic-olt-b05-g2
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F13@
+0 @I47@ INDI
+1 NAME Ana Popescu
+1 BIRT
+2 DATE 1985
+1 EXID synthetic-olt-b05-g3
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F13@
+0 @I48@ INDI
+1 NAME Elena Popescu
+1 BIRT
+2 DATE 1960
+1 EXID synthetic-olt-b06
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F5@
+1 FAMS @F15@
+0 @I49@ INDI
+1 NAME Radu Ionescu
+1 BIRT
+2 DATE 1959
+1 EXID synthetic-olt-b06-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F15@
+0 @I50@ INDI
+1 NAME Ioana Ionescu
+1 BIRT
+2 DATE 1982
+1 EXID synthetic-olt-b06-g1
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F15@
+0 @I51@ INDI
+1 NAME Vasile Popescu
+1 BIRT
+2 DATE 1962
+1 EXID synthetic-olt-b07
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F5@
+1 FAMS @F16@
+0 @I52@ INDI
+1 NAME Ana Popescu
+1 BIRT
+2 DATE 1963
+1 EXID synthetic-olt-b07-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F16@
+0 @I53@ INDI
+1 NAME Elena Popescu
+1 BIRT
+2 DATE 1984
+1 EXID synthetic-olt-b07-g1
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F16@
+1 FAMS @F17@
+0 @I54@ INDI
+1 NAME Mihai Stan
+1 BIRT
+2 DATE 1984
+1 EXID synthetic-olt-b07-g1-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F17@
+0 @I55@ INDI
+1 NAME Maria Stan
+1 BIRT
+2 DATE 2006
+1 EXID synthetic-olt-b07-gg1
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F17@
+0 @I56@ INDI
+1 NAME Ion Stan
+1 BIRT
+2 DATE 2008
+1 EXID synthetic-olt-b07-gg2
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F17@
+0 @I57@ INDI
+1 NAME Ion Popescu
+1 BIRT
+2 DATE 1986
+1 EXID synthetic-olt-b07-g2
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F16@
+0 @I58@ INDI
+1 NAME Oana Popescu
+1 BIRT
+2 DATE 1988
+1 EXID synthetic-olt-b07-g3
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F16@
+0 @I59@ INDI
+1 NAME Petre Popescu
+1 BIRT
+2 DATE 1990
+1 EXID synthetic-olt-b07-g4
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F16@
+0 @I60@ INDI
+1 NAME Maria Popescu
+1 BIRT
+2 DATE 1992
+1 EXID synthetic-olt-b07-g5
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F16@
+0 @I61@ INDI
+1 NAME Ileana Popescu
+1 BIRT
+2 DATE 1964
+1 EXID synthetic-olt-b08
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F5@
+1 FAMS @F18@
+0 @I62@ INDI
+1 NAME Petre Stan
+1 BIRT
+2 DATE 1963
+1 EXID synthetic-olt-b08-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F18@
+0 @I63@ INDI
+1 NAME Elena Stan
+1 BIRT
+2 DATE 1986
+1 EXID synthetic-olt-b08-g1
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F18@
+1 FAMS @F19@
+0 @I64@ INDI
+1 NAME Mihai Stan
+1 BIRT
+2 DATE 1986
+1 EXID synthetic-olt-b08-g1-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F19@
+0 @I65@ INDI
+1 NAME Elena Stan
+1 BIRT
+2 DATE 2008
+1 EXID synthetic-olt-b08-gg1
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F19@
+0 @I66@ INDI
+1 NAME Irina Stan
+1 BIRT
+2 DATE 1988
+1 EXID synthetic-olt-b08-g2
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F18@
+0 @I67@ INDI
+1 NAME Petre Popescu
+1 BIRT
+2 DATE 1967
+1 EXID synthetic-olt-b09
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F5@
+1 FAMS @F20@
+0 @I68@ INDI
+1 NAME Cristina Popescu
+1 BIRT
+2 DATE 1968
+1 EXID synthetic-olt-b09-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F20@
+0 @I69@ INDI
+1 NAME Andrei Popescu
+1 BIRT
+2 DATE 1989
+1 EXID synthetic-olt-b09-g1
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F20@
+0 @I70@ INDI
+1 NAME Ioana Popescu
+1 BIRT
+2 DATE 1970
+1 EXID synthetic-olt-b10
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F5@
+1 FAMS @F21@
+0 @I71@ INDI
+1 NAME Daniel Dobre
+1 BIRT
+2 DATE 1969
+1 EXID synthetic-olt-b10-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F21@
+0 @I72@ INDI
+1 NAME Ana Dobre
+1 BIRT
+2 DATE 1992
+1 EXID synthetic-olt-b10-g1
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F21@
+1 FAMS @F22@
+0 @I73@ INDI
+1 NAME Mihai Stan
+1 BIRT
+2 DATE 1992
+1 EXID synthetic-olt-b10-g1-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F22@
+0 @I74@ INDI
+1 NAME Elena Stan
+1 BIRT
+2 DATE 2014
+1 EXID synthetic-olt-b10-gg1
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F22@
+0 @I75@ INDI
+1 NAME Cristian Dobre
+1 BIRT
+2 DATE 1994
+1 EXID synthetic-olt-b10-g2
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F21@
+0 @I76@ INDI
+1 NAME Irina Dobre
+1 BIRT
+2 DATE 1996
+1 EXID synthetic-olt-b10-g3
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F21@
+0 @I77@ INDI
+1 NAME Radu Dobre
+1 BIRT
+2 DATE 1998
+1 EXID synthetic-olt-b10-g4
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F21@
+0 @I78@ INDI
+1 NAME Costel Popescu
+1 BIRT
+2 DATE 1973
+1 EXID synthetic-olt-b11
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F5@
+0 @I79@ INDI
+1 NAME Maria Stoica
+1 BIRT
+2 DATE 1937
+1 EXID synthetic-olt-left-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F23@
+0 @I80@ INDI
+1 NAME Mihai Stoica
+1 BIRT
+2 DATE 1961
+1 EXID synthetic-olt-left-1
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F23@
+1 FAMS @F24@
+0 @I81@ INDI
+1 NAME Elena Stoica
+1 BIRT
+2 DATE 1962
+1 EXID synthetic-olt-left-next-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F24@
+0 @I82@ INDI
+1 NAME Maria Stoica
+1 BIRT
+2 DATE 1986
+1 EXID synthetic-olt-left-next
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F24@
+0 @I83@ INDI
+1 NAME Ana Stoica
+1 BIRT
+2 DATE 1963
+1 EXID synthetic-olt-left-2
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F23@
+0 @I84@ INDI
+1 NAME Petre Stoica
+1 BIRT
+2 DATE 1965
+1 EXID synthetic-olt-left-3
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F23@
+0 @I85@ INDI
+1 NAME Nicolae Ionescu
+1 BIRT
+2 DATE 1936
+1 EXID synthetic-olt-right-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F25@
+0 @I86@ INDI
+1 NAME Dumitru Ionescu
+1 BIRT
+2 DATE 1960
+1 EXID synthetic-olt-right-1
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F25@
+1 FAMS @F26@
+0 @I87@ INDI
+1 NAME Elena Ionescu
+1 BIRT
+2 DATE 1961
+1 EXID synthetic-olt-right-next-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F26@
+0 @I88@ INDI
+1 NAME Maria Ionescu
+1 BIRT
+2 DATE 1985
+1 EXID synthetic-olt-right-next
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F26@
+0 @I89@ INDI
+1 NAME Elena Ionescu
+1 BIRT
+2 DATE 1962
+1 EXID synthetic-olt-right-2
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F25@
+0 @I90@ INDI
+1 NAME Ioana Popescu
+1 BIRT
+2 DATE 1936
+1 EXID synthetic-olt-other-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F27@
+0 @I91@ INDI
+1 NAME Vasile Popescu
+1 BIRT
+2 DATE 1960
+1 EXID synthetic-olt-other-1
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F27@
+1 FAMS @F28@
+0 @I92@ INDI
+1 NAME Elena Popescu
+1 BIRT
+2 DATE 1961
+1 EXID synthetic-olt-other-next-partner
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F28@
+0 @I93@ INDI
+1 NAME Maria Popescu
+1 BIRT
+2 DATE 1985
+1 EXID synthetic-olt-other-next
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F28@
+0 @I94@ INDI
+1 NAME Oana Popescu
+1 BIRT
+2 DATE 1962
+1 EXID synthetic-olt-other-2
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F27@
+0 @I95@ INDI
+1 NAME Ilie Popescu
+1 BIRT
+2 DATE 1964
+1 EXID synthetic-olt-other-3
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F27@
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 CHIL @I5@
+1 SOUR @S1@
+2 PAGE Dumitru Stoica → Petre Stoica: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Stoica → Petre Stoica: Explicit edge of the fictional simulation design.
+0 @F2@ FAM
+1 HUSB @I3@
+1 WIFE @I4@
+1 CHIL @I6@
+1 SOUR @S1@
+2 PAGE Grigore Dinu → Maria Stoica: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ana Dinu → Maria Stoica: Explicit edge of the fictional simulation design.
+0 @F3@ FAM
+1 HUSB @I5@
+1 WIFE @I6@
+1 CHIL @I7@
+1 SOUR @S1@
+2 PAGE Petre Stoica → Elena Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Maria Stoica → Elena Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I8@
+1 SOUR @S1@
+2 PAGE Petre Stoica → Ilie Stoica: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Maria Stoica → Ilie Stoica: Explicit edge of the fictional simulation design.
+1 CHIL @I9@
+1 SOUR @S1@
+2 PAGE Petre Stoica → Ana Ionescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Maria Stoica → Ana Ionescu: Explicit edge of the fictional simulation design.
+0 @F4@ FAM
+1 HUSB @I10@
+1 WIFE @I11@
+1 CHIL @I12@
+1 SOUR @S1@
+2 PAGE Nicolae Popescu → Ion Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Ion Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I13@
+1 SOUR @S1@
+2 PAGE Nicolae Popescu → Marin Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Marin Popescu: Explicit edge of the fictional simulation design.
+0 @F5@ FAM
+1 HUSB @I12@
+1 WIFE @I7@
+1 CHIL @I14@
+1 SOUR @S1@
+2 PAGE Ion Popescu → Maria Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Maria Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I22@
+1 SOUR @S1@
+2 PAGE Ion Popescu → Gheorghe Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Gheorghe Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I25@
+1 SOUR @S1@
+2 PAGE Ion Popescu → Ion Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Ion Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I34@
+1 SOUR @S1@
+2 PAGE Ion Popescu → Ana Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Ana Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I40@
+1 SOUR @S1@
+2 PAGE Ion Popescu → Nicolae Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Nicolae Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I48@
+1 SOUR @S1@
+2 PAGE Ion Popescu → Elena Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Elena Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I51@
+1 SOUR @S1@
+2 PAGE Ion Popescu → Vasile Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Vasile Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I61@
+1 SOUR @S1@
+2 PAGE Ion Popescu → Ileana Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Ileana Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I67@
+1 SOUR @S1@
+2 PAGE Ion Popescu → Petre Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Petre Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I70@
+1 SOUR @S1@
+2 PAGE Ion Popescu → Ioana Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Ioana Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I78@
+1 SOUR @S1@
+2 PAGE Ion Popescu → Costel Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Costel Popescu: Explicit edge of the fictional simulation design.
+0 @F6@ FAM
+1 HUSB @I15@
+1 WIFE @I14@
+1 CHIL @I16@
+1 SOUR @S1@
+2 PAGE Andrei Ionescu → Ana Ionescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Maria Popescu → Ana Ionescu: Explicit edge of the fictional simulation design.
+1 CHIL @I20@
+1 SOUR @S1@
+2 PAGE Andrei Ionescu → Mihai Ionescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Maria Popescu → Mihai Ionescu: Explicit edge of the fictional simulation design.
+1 CHIL @I21@
+1 SOUR @S1@
+2 PAGE Andrei Ionescu → Elena Ionescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Maria Popescu → Elena Ionescu: Explicit edge of the fictional simulation design.
+0 @F7@ FAM
+1 HUSB @I17@
+1 WIFE @I16@
+1 CHIL @I18@
+1 SOUR @S1@
+2 PAGE Mihai Stan → Maria Stan: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ana Ionescu → Maria Stan: Explicit edge of the fictional simulation design.
+1 CHIL @I19@
+1 SOUR @S1@
+2 PAGE Mihai Stan → Ion Stan: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ana Ionescu → Ion Stan: Explicit edge of the fictional simulation design.
+0 @F8@ FAM
+1 HUSB @I22@
+1 WIFE @I23@
+1 CHIL @I24@
+1 SOUR @S1@
+2 PAGE Gheorghe Popescu → Ion Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ioana Popescu → Ion Popescu: Explicit edge of the fictional simulation design.
+0 @F9@ FAM
+1 HUSB @I25@
+1 WIFE @I26@
+1 CHIL @I27@
+1 SOUR @S1@
+2 PAGE Ion Popescu → Maria Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Maria Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I31@
+1 SOUR @S1@
+2 PAGE Ion Popescu → Andrei Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Andrei Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I32@
+1 SOUR @S1@
+2 PAGE Ion Popescu → Ion Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Ion Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I33@
+1 SOUR @S1@
+2 PAGE Ion Popescu → Vasile Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Vasile Popescu: Explicit edge of the fictional simulation design.
+0 @F10@ FAM
+1 HUSB @I28@
+1 WIFE @I27@
+1 CHIL @I29@
+1 SOUR @S1@
+2 PAGE Mihai Stan → Maria Stan: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Maria Popescu → Maria Stan: Explicit edge of the fictional simulation design.
+1 CHIL @I30@
+1 SOUR @S1@
+2 PAGE Mihai Stan → Ion Stan: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Maria Popescu → Ion Stan: Explicit edge of the fictional simulation design.
+0 @F11@ FAM
+1 HUSB @I35@
+1 WIFE @I34@
+1 CHIL @I36@
+1 SOUR @S1@
+2 PAGE Mihai Dobre → Nicolae Dobre: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ana Popescu → Nicolae Dobre: Explicit edge of the fictional simulation design.
+1 CHIL @I39@
+1 SOUR @S1@
+2 PAGE Mihai Dobre → Elena Dobre: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ana Popescu → Elena Dobre: Explicit edge of the fictional simulation design.
+0 @F12@ FAM
+1 HUSB @I36@
+1 WIFE @I37@
+1 CHIL @I38@
+1 SOUR @S1@
+2 PAGE Nicolae Dobre → Elena Dobre: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ana Dobre → Elena Dobre: Explicit edge of the fictional simulation design.
+0 @F13@ FAM
+1 HUSB @I40@
+1 WIFE @I41@
+1 CHIL @I42@
+1 SOUR @S1@
+2 PAGE Nicolae Popescu → Mihai Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ileana Popescu → Mihai Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I46@
+1 SOUR @S1@
+2 PAGE Nicolae Popescu → Maria Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ileana Popescu → Maria Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I47@
+1 SOUR @S1@
+2 PAGE Nicolae Popescu → Ana Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ileana Popescu → Ana Popescu: Explicit edge of the fictional simulation design.
+0 @F14@ FAM
+1 HUSB @I42@
+1 WIFE @I43@
+1 CHIL @I44@
+1 SOUR @S1@
+2 PAGE Mihai Popescu → Maria Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ana Dobre → Maria Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I45@
+1 SOUR @S1@
+2 PAGE Mihai Popescu → Ion Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ana Dobre → Ion Popescu: Explicit edge of the fictional simulation design.
+0 @F15@ FAM
+1 HUSB @I49@
+1 WIFE @I48@
+1 CHIL @I50@
+1 SOUR @S1@
+2 PAGE Radu Ionescu → Ioana Ionescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Ioana Ionescu: Explicit edge of the fictional simulation design.
+0 @F16@ FAM
+1 HUSB @I51@
+1 WIFE @I52@
+1 CHIL @I53@
+1 SOUR @S1@
+2 PAGE Vasile Popescu → Elena Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ana Popescu → Elena Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I57@
+1 SOUR @S1@
+2 PAGE Vasile Popescu → Ion Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ana Popescu → Ion Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I58@
+1 SOUR @S1@
+2 PAGE Vasile Popescu → Oana Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ana Popescu → Oana Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I59@
+1 SOUR @S1@
+2 PAGE Vasile Popescu → Petre Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ana Popescu → Petre Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I60@
+1 SOUR @S1@
+2 PAGE Vasile Popescu → Maria Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ana Popescu → Maria Popescu: Explicit edge of the fictional simulation design.
+0 @F17@ FAM
+1 HUSB @I54@
+1 WIFE @I53@
+1 CHIL @I55@
+1 SOUR @S1@
+2 PAGE Mihai Stan → Maria Stan: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Maria Stan: Explicit edge of the fictional simulation design.
+1 CHIL @I56@
+1 SOUR @S1@
+2 PAGE Mihai Stan → Ion Stan: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Ion Stan: Explicit edge of the fictional simulation design.
+0 @F18@ FAM
+1 HUSB @I62@
+1 WIFE @I61@
+1 CHIL @I63@
+1 SOUR @S1@
+2 PAGE Petre Stan → Elena Stan: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ileana Popescu → Elena Stan: Explicit edge of the fictional simulation design.
+1 CHIL @I66@
+1 SOUR @S1@
+2 PAGE Petre Stan → Irina Stan: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ileana Popescu → Irina Stan: Explicit edge of the fictional simulation design.
+0 @F19@ FAM
+1 HUSB @I64@
+1 WIFE @I63@
+1 CHIL @I65@
+1 SOUR @S1@
+2 PAGE Mihai Stan → Elena Stan: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Stan → Elena Stan: Explicit edge of the fictional simulation design.
+0 @F20@ FAM
+1 HUSB @I67@
+1 WIFE @I68@
+1 CHIL @I69@
+1 SOUR @S1@
+2 PAGE Petre Popescu → Andrei Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Cristina Popescu → Andrei Popescu: Explicit edge of the fictional simulation design.
+0 @F21@ FAM
+1 HUSB @I71@
+1 WIFE @I70@
+1 CHIL @I72@
+1 SOUR @S1@
+2 PAGE Daniel Dobre → Ana Dobre: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ioana Popescu → Ana Dobre: Explicit edge of the fictional simulation design.
+1 CHIL @I75@
+1 SOUR @S1@
+2 PAGE Daniel Dobre → Cristian Dobre: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ioana Popescu → Cristian Dobre: Explicit edge of the fictional simulation design.
+1 CHIL @I76@
+1 SOUR @S1@
+2 PAGE Daniel Dobre → Irina Dobre: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ioana Popescu → Irina Dobre: Explicit edge of the fictional simulation design.
+1 CHIL @I77@
+1 SOUR @S1@
+2 PAGE Daniel Dobre → Radu Dobre: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ioana Popescu → Radu Dobre: Explicit edge of the fictional simulation design.
+0 @F22@ FAM
+1 HUSB @I73@
+1 WIFE @I72@
+1 CHIL @I74@
+1 SOUR @S1@
+2 PAGE Mihai Stan → Elena Stan: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ana Dobre → Elena Stan: Explicit edge of the fictional simulation design.
+0 @F23@ FAM
+1 HUSB @I8@
+1 WIFE @I79@
+1 CHIL @I80@
+1 SOUR @S1@
+2 PAGE Ilie Stoica → Mihai Stoica: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Maria Stoica → Mihai Stoica: Explicit edge of the fictional simulation design.
+1 CHIL @I83@
+1 SOUR @S1@
+2 PAGE Ilie Stoica → Ana Stoica: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Maria Stoica → Ana Stoica: Explicit edge of the fictional simulation design.
+1 CHIL @I84@
+1 SOUR @S1@
+2 PAGE Ilie Stoica → Petre Stoica: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Maria Stoica → Petre Stoica: Explicit edge of the fictional simulation design.
+0 @F24@ FAM
+1 HUSB @I80@
+1 WIFE @I81@
+1 CHIL @I82@
+1 SOUR @S1@
+2 PAGE Mihai Stoica → Maria Stoica: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Stoica → Maria Stoica: Explicit edge of the fictional simulation design.
+0 @F25@ FAM
+1 HUSB @I85@
+1 WIFE @I9@
+1 CHIL @I86@
+1 SOUR @S1@
+2 PAGE Nicolae Ionescu → Dumitru Ionescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ana Ionescu → Dumitru Ionescu: Explicit edge of the fictional simulation design.
+1 CHIL @I89@
+1 SOUR @S1@
+2 PAGE Nicolae Ionescu → Elena Ionescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ana Ionescu → Elena Ionescu: Explicit edge of the fictional simulation design.
+0 @F26@ FAM
+1 HUSB @I86@
+1 WIFE @I87@
+1 CHIL @I88@
+1 SOUR @S1@
+2 PAGE Dumitru Ionescu → Maria Ionescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Ionescu → Maria Ionescu: Explicit edge of the fictional simulation design.
+0 @F27@ FAM
+1 HUSB @I13@
+1 WIFE @I90@
+1 CHIL @I91@
+1 SOUR @S1@
+2 PAGE Marin Popescu → Vasile Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ioana Popescu → Vasile Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I94@
+1 SOUR @S1@
+2 PAGE Marin Popescu → Oana Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ioana Popescu → Oana Popescu: Explicit edge of the fictional simulation design.
+1 CHIL @I95@
+1 SOUR @S1@
+2 PAGE Marin Popescu → Ilie Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Ioana Popescu → Ilie Popescu: Explicit edge of the fictional simulation design.
+0 @F28@ FAM
+1 HUSB @I91@
+1 WIFE @I92@
+1 CHIL @I93@
+1 SOUR @S1@
+2 PAGE Vasile Popescu → Maria Popescu: Explicit edge of the fictional simulation design.
+1 SOUR @S1@
+2 PAGE Elena Popescu → Maria Popescu: Explicit edge of the fictional simulation design.
+0 @S1@ SOUR
+1 TITL Project Dacia fictional family design
+1 NOTE README.md
+0 TRLR
