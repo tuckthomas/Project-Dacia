@@ -19,7 +19,7 @@ Build an independent, self-hosted genetic genealogy and ancestral genome reconst
 ## Start here
 1. Read [master plan](docs/plan.md), [issue backlog](docs/backlog.md), [discovery register](docs/discovery.md), and [ADR register](docs/adr/README.md).
 2. Inspect the linked work package, requirements, owner role, prerequisites, acceptance tests and relevant gates. Do not treat a checkbox or proposal as evidence of completion.
-3. Use branch `PRO-N/wp-XX-short-description`, small reviewable changes and a PR referencing the Linear and work-package identifiers. Work in parallel only on non-conflicting paths or documented interfaces; coordinate shared contracts/migrations with the lead.
+3. Keep `main` as the only long-lived branch. When a change needs a PR, use one short-lived branch off `main` and target `main`. All agents contributing to the change share that branch. Put related follow-ups in the same PR, then merge and delete the branch before starting the next PR. Coordinate parallel edits and shared contracts with the lead.
 4. Follow the plan §7 assignment and handoff templates. Include allowed paths, inputs, outputs, security restrictions, review role, stop conditions and dependencies.
 5. Record commands actually executed, pass/fail results, exact dependency revisions, reproducible seeds, limitations and artifacts. If tests cannot run, say so. Never self-certify scientific or security acceptance.
 6. Lead agent integrates changes only after applicable prerequisites and independent review. Do not close issues or tick gates based solely on code being present.
