@@ -1,0 +1,279 @@
+{
+  "synthetic": true,
+  "schema": "draft-fixture-1",
+  "persons": [
+    {
+      "id": "synthetic-founder-01",
+      "label": "Aster Vale"
+    },
+    {
+      "id": "synthetic-founder-02",
+      "label": "Cedar Vale"
+    },
+    {
+      "id": "synthetic-target",
+      "label": "Laurel Vale"
+    },
+    {
+      "id": "synthetic-spouse",
+      "label": "Alder Reed"
+    },
+    {
+      "id": "synthetic-collateral-01",
+      "label": "Briar Vale"
+    },
+    {
+      "id": "synthetic-cousin-01",
+      "label": "Fern Vale"
+    },
+    {
+      "id": "synthetic-collateral-02",
+      "label": "Sorrel Vale"
+    },
+    {
+      "id": "synthetic-cousin-02",
+      "label": "Elm Vale"
+    },
+    {
+      "id": "synthetic-child-01",
+      "label": "Hazel Reed"
+    },
+    {
+      "id": "synthetic-child-02",
+      "label": "Ash Reed"
+    },
+    {
+      "id": "synthetic-child-03",
+      "label": "Iris Reed"
+    },
+    {
+      "id": "synthetic-child-04",
+      "label": "Rowan Reed"
+    },
+    {
+      "id": "synthetic-child-05",
+      "label": "Olive Reed"
+    },
+    {
+      "id": "synthetic-child-06",
+      "label": "Linden Reed"
+    },
+    {
+      "id": "synthetic-child-07",
+      "label": "Juniper Reed"
+    },
+    {
+      "id": "synthetic-child-08",
+      "label": "Lark Reed"
+    },
+    {
+      "id": "synthetic-child-09",
+      "label": "Willow Reed"
+    },
+    {
+      "id": "synthetic-child-10",
+      "label": "Maple Reed"
+    },
+    {
+      "id": "synthetic-child-11",
+      "label": "Hollis Reed"
+    },
+    {
+      "id": "synthetic-grandchild-01",
+      "label": "Wren Reed"
+    },
+    {
+      "id": "synthetic-grandchild-02",
+      "label": "Flint Reed"
+    },
+    {
+      "id": "synthetic-grandchild-03",
+      "label": "Rue Reed"
+    },
+    {
+      "id": "synthetic-grandchild-04",
+      "label": "Sage Reed"
+    },
+    {
+      "id": "synthetic-grandchild-05",
+      "label": "Ivy Reed"
+    }
+  ],
+  "relationships": [
+    {
+      "parent_id": "synthetic-founder-01",
+      "child_id": "synthetic-target",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-founder-02",
+      "child_id": "synthetic-target",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-founder-01",
+      "child_id": "synthetic-collateral-01",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-founder-02",
+      "child_id": "synthetic-collateral-01",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-collateral-01",
+      "child_id": "synthetic-cousin-01",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-founder-01",
+      "child_id": "synthetic-collateral-02",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-founder-02",
+      "child_id": "synthetic-collateral-02",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-collateral-02",
+      "child_id": "synthetic-cousin-02",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-target",
+      "child_id": "synthetic-child-01",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-spouse",
+      "child_id": "synthetic-child-01",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-target",
+      "child_id": "synthetic-child-02",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-spouse",
+      "child_id": "synthetic-child-02",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-target",
+      "child_id": "synthetic-child-03",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-spouse",
+      "child_id": "synthetic-child-03",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-target",
+      "child_id": "synthetic-child-04",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-spouse",
+      "child_id": "synthetic-child-04",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-target",
+      "child_id": "synthetic-child-05",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-spouse",
+      "child_id": "synthetic-child-05",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-target",
+      "child_id": "synthetic-child-06",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-spouse",
+      "child_id": "synthetic-child-06",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-target",
+      "child_id": "synthetic-child-07",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-spouse",
+      "child_id": "synthetic-child-07",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-target",
+      "child_id": "synthetic-child-08",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-spouse",
+      "child_id": "synthetic-child-08",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-target",
+      "child_id": "synthetic-child-09",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-spouse",
+      "child_id": "synthetic-child-09",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-target",
+      "child_id": "synthetic-child-10",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-spouse",
+      "child_id": "synthetic-child-10",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-target",
+      "child_id": "synthetic-child-11",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-spouse",
+      "child_id": "synthetic-child-11",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-child-01",
+      "child_id": "synthetic-grandchild-01",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-child-04",
+      "child_id": "synthetic-grandchild-02",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-child-04",
+      "child_id": "synthetic-grandchild-03",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-child-05",
+      "child_id": "synthetic-grandchild-04",
+      "kind": "biological"
+    },
+    {
+      "parent_id": "synthetic-child-07",
+      "child_id": "synthetic-grandchild-05",
+      "kind": "biological"
+    }
+  ]
+}

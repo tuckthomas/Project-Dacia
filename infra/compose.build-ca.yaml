@@ -1,0 +1,14 @@
+# For HTTPS-inspecting build environments. The certificate is available only to RUN.
+services:
+  api:
+    build:
+      secrets: [build_ca]
+  worker:
+    build:
+      secrets: [build_ca]
+  web:
+    build:
+      secrets: [build_ca]
+secrets:
+  build_ca:
+    file: ${DACIA_BUILD_CA_FILE:?Set the absolute path to the trusted CA bundle}
