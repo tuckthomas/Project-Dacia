@@ -1,0 +1,319 @@
+0 HEAD
+1 GEDC
+2 VERS 7.0
+1 SOUR Project-Dacia
+1 NOTE Historical teaching pedigree. Includes only the source-supported relationships.
+2 CONT All accompanying DNA files are computer-generated examples.
+0 @I1@ INDI
+1 NAME Basarab I
+1 EXID synthetic-basarab-i
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Nicolae Alexandru
+1 EXID synthetic-nicolae-alexandru
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F1@
+1 FAMS @F2@
+0 @I3@ INDI
+1 NAME Radu I
+1 EXID synthetic-radu-i
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F2@
+1 FAMS @F3@
+0 @I4@ INDI
+1 NAME Mircea cel Bătrân
+1 EXID synthetic-mircea-cel-batran
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F3@
+1 FAMS @F4@
+0 @I5@ INDI
+1 NAME Vlad II Dracul
+1 EXID synthetic-vlad-ii-dracul
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F4@
+1 FAMS @F5@
+0 @I6@ INDI
+1 NAME Vlad III Țepeș
+1 EXID synthetic-vlad-iii
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F5@
+1 FAMS @F6@
+0 @I7@ INDI
+1 NAME Mircea, elder son of Vlad Dracul
+1 EXID synthetic-mircea-elder
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F5@
+0 @I8@ INDI
+1 NAME Vlad Călugărul
+1 EXID synthetic-vlad-calugarul
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F5@
+1 FAMS @F10@
+0 @I9@ INDI
+1 NAME Radu cel Frumos
+1 EXID synthetic-radu-cel-frumos
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F5@
+1 FAMS @F12@
+0 @I10@ INDI
+1 NAME Mihnea cel Rău
+1 EXID synthetic-mihnea-cel-rau
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F6@
+1 FAMS @F7@
+0 @I11@ INDI
+1 NAME Vlad, son of Vlad Țepeș
+1 EXID synthetic-vlad-son
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F6@
+0 @I12@ INDI
+1 NAME Mircea, son of Mihnea cel Rău
+1 EXID synthetic-mircea-iii
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F7@
+1 FAMS @F8@
+0 @I13@ INDI
+1 NAME Doamna Despina, mother of Alexandru II
+1 EXID synthetic-despina
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F8@
+0 @I14@ INDI
+1 NAME Alexandru II Mircea
+1 EXID synthetic-alexandru-ii-mircea
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F8@
+1 FAMS @F9@
+0 @I15@ INDI
+1 NAME Mihnea Turcitul
+1 EXID synthetic-mihnea-turcitul
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F9@
+0 @I16@ INDI
+1 NAME Radu cel Mare
+1 EXID synthetic-radu-cel-mare
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F10@
+1 FAMS @F11@
+0 @I17@ INDI
+1 NAME Radu de la Afumați
+1 EXID synthetic-radu-de-la-afumati
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F11@
+0 @I18@ INDI
+1 NAME Doamna Maria, wife of Radu cel Frumos
+1 EXID synthetic-maria-of-wallachia
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F12@
+0 @I19@ INDI
+1 NAME Maria Voichița
+1 EXID synthetic-maria-voichita
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F12@
+1 FAMS @F13@
+0 @I20@ INDI
+1 NAME Ștefan cel Mare
+1 EXID synthetic-stefan-cel-mare
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F13@
+0 @I21@ INDI
+1 NAME Bogdan III of Moldavia
+1 EXID synthetic-bogdan-iii
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F13@
+0 @I22@ INDI
+1 NAME Dan I
+1 EXID synthetic-dan-i
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F3@
+1 FAMS @F14@
+0 @I23@ INDI
+1 NAME Dan II
+1 EXID synthetic-dan-ii
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F14@
+1 FAMS @F15@
+0 @I24@ INDI
+1 NAME Basarab II
+1 EXID synthetic-basarab-ii
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F15@
+1 FAMS @F16@
+0 @I25@ INDI
+1 NAME Basarab cel Tânăr Țepeluș
+1 EXID synthetic-basarab-cel-tanar
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F16@
+1 FAMS @F17@
+0 @I26@ INDI
+1 NAME Danciu, son of Basarab cel Tânăr
+1 EXID synthetic-danciu-pretender
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F17@
+0 @I27@ INDI
+1 NAME Dan (Danciu), son of Dan II
+1 EXID synthetic-danciu-elder
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F15@
+0 @I28@ INDI
+1 NAME Vladislav II
+1 EXID synthetic-vladislav-ii
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+0 @F1@ FAM
+1 HUSB @I1@
+1 CHIL @I2@
+1 SOUR @S1@
+2 PAGE Basarab I → Nicolae Alexandru: Rezachevici, “Basarab I”, scan leaf 33, discusses the 1714 act identifying Nicolae Alexandru as Basarab’s son. The Medieval Lands entry for Ioan Bassaraba also lists Nicola Alexandru as his son.
+1 SOUR @S2@
+2 PAGE Basarab I → Nicolae Alexandru: Rezachevici, “Basarab I”, scan leaf 33, discusses the 1714 act identifying Nicolae Alexandru as Basarab’s son. The Medieval Lands entry for Ioan Bassaraba also lists Nicola Alexandru as his son.
+0 @F2@ FAM
+1 HUSB @I2@
+1 CHIL @I3@
+1 SOUR @S2@
+2 PAGE Nicolae Alexandru → Radu I: In “Voivodes of Wallachia”, the entry for Radu Bassaraba explicitly calls him the son of Nicola Alexandru.
+0 @F3@ FAM
+1 HUSB @I3@
+1 CHIL @I4@
+1 SOUR @S2@
+2 PAGE Radu I → Mircea cel Bătrân: The Radu Bassaraba entry lists Mircea as Radu’s child. The fixture records only the shared paternal link with Dan I.
+1 CHIL @I22@
+1 SOUR @S2@
+2 PAGE Radu I → Dan I: The Radu Bassaraba entry lists Dan as another son, in a different maternal grouping from Mircea. Their mothers are omitted.
+0 @F4@ FAM
+1 HUSB @I4@
+1 CHIL @I5@
+1 SOUR @S2@
+2 PAGE Mircea cel Bătrân → Vlad II Dracul: Medieval Lands lists Vlad Dracul immediately under Mircea. Rezachevici, “Vlad Călugărul”, scan leaf 61, identifies Mircea as the grandfather and Vlad Dracul as the father of Călugărul.
+1 SOUR @S1@
+2 PAGE Mircea cel Bătrân → Vlad II Dracul: Medieval Lands lists Vlad Dracul immediately under Mircea. Rezachevici, “Vlad Călugărul”, scan leaf 61, identifies Mircea as the grandfather and Vlad Dracul as the father of Călugărul.
+0 @F5@ FAM
+1 HUSB @I5@
+1 CHIL @I6@
+1 SOUR @S3@
+2 PAGE Vlad II Dracul → Vlad III Țepeș: Britannica’s childhood section identifies Vlad III as the second son of Vlad II Dracul. Rezachevici, “Vlad Călugărul”, scan leaf 61, also discusses the paternal sibling group.
+1 SOUR @S1@
+2 PAGE Vlad II Dracul → Vlad III Țepeș: Britannica’s childhood section identifies Vlad III as the second son of Vlad II Dracul. Rezachevici, “Vlad Călugărul”, scan leaf 61, also discusses the paternal sibling group.
+1 CHIL @I7@
+1 SOUR @S1@
+2 PAGE Vlad II Dracul → Mircea, elder son of Vlad Dracul: Rezachevici, discussion of the 1442 succession, scan leaf 46, identifies Mircea as Vlad Dracul’s eldest son while examining the separate question of his rulership. Britannica mentions the elder brother without naming him.
+1 SOUR @S3@
+2 PAGE Vlad II Dracul → Mircea, elder son of Vlad Dracul: Rezachevici, discussion of the 1442 succession, scan leaf 46, identifies Mircea as Vlad Dracul’s eldest son while examining the separate question of his rulership. Britannica mentions the elder brother without naming him.
+1 CHIL @I8@
+1 SOUR @S1@
+2 PAGE Vlad II Dracul → Vlad Călugărul: “Vlad Călugărul”, p. 125, scan leaf 61. In discussing the charter of 3 June 1493, Rezachevici identifies Călugărul as son of Vlad Dracul and brother of Vlad Țepeș and Radu cel Frumos.
+1 CHIL @I9@
+1 SOUR @S1@
+2 PAGE Vlad II Dracul → Radu cel Frumos: “Vlad Călugărul”, p. 125, scan leaf 61, identifies the siblings under Vlad Dracul. The discussion of Radu’s later campaigns also identifies him as the son of Dracul.
+0 @F6@ FAM
+1 HUSB @I6@
+1 CHIL @I10@
+1 SOUR @S1@
+2 PAGE Vlad III Țepeș → Mihnea cel Rău: Rezachevici, pp. 132–133, scan leaves 65–66, and Szilágyi and Nagy, pp. 154–155 and conclusion, both identify Vlad as Mihnea’s father. They interpret differently the mother’s identity, the marriage and the account naming Dracea. No maternal edge is asserted.
+1 SOUR @S4@
+2 PAGE Vlad III Țepeș → Mihnea cel Rău: Rezachevici, pp. 132–133, scan leaves 65–66, and Szilágyi and Nagy, pp. 154–155 and conclusion, both identify Vlad as Mihnea’s father. They interpret differently the mother’s identity, the marriage and the account naming Dracea. No maternal edge is asserted.
+1 CHIL @I11@
+1 SOUR @S1@
+2 PAGE Vlad III Țepeș → Vlad, son of Vlad Țepeș: “Mihnea cel Rău”, pp. 133–134, scan leaves 65–66. Rezachevici distinguishes Mihnea from a son named Vlad then at the Hungarian court, citing the Slavonic narratives. The fixture does not identify the latter with a particular later claimant.
+0 @F7@ FAM
+1 HUSB @I10@
+1 CHIL @I12@
+1 SOUR @S7@
+2 PAGE Mihnea cel Rău → Mircea, son of Mihnea cel Rău: In DRH B VI, no. 234 of 8 October 1570, pp. 287–288 (PDF p. 316), Alexandru identifies himself as son of Mircea, son of Mihnea. Mircea’s own 1509 charters likewise name Mihnea as his father (Rezachevici, scan leaf 67). The 2022 study also discusses this descent.
+1 SOUR @S1@
+2 PAGE Mihnea cel Rău → Mircea, son of Mihnea cel Rău: In DRH B VI, no. 234 of 8 October 1570, pp. 287–288 (PDF p. 316), Alexandru identifies himself as son of Mircea, son of Mihnea. Mircea’s own 1509 charters likewise name Mihnea as his father (Rezachevici, scan leaf 67). The 2022 study also discusses this descent.
+1 SOUR @S4@
+2 PAGE Mihnea cel Rău → Mircea, son of Mihnea cel Rău: In DRH B VI, no. 234 of 8 October 1570, pp. 287–288 (PDF p. 316), Alexandru identifies himself as son of Mircea, son of Mihnea. Mircea’s own 1509 charters likewise name Mihnea as his father (Rezachevici, scan leaf 67). The 2022 study also discusses this descent.
+0 @F8@ FAM
+1 HUSB @I12@
+1 WIFE @I13@
+1 CHIL @I14@
+1 SOUR @S7@
+2 PAGE Mircea, son of Mihnea cel Rău → Alexandru II Mircea: In the Bucharest charter of 8 October 1570, Alexandru identifies his father as Mircea and paternal grandfather as Mihnea (DRH B VI, no. 234, pp. 287–288, PDF p. 316, museum parchment no. 39 072). No. 236, p. 291, repeats the father and grandfather. Rezachevici discusses this family in “Alexandru II Mircea”, scan leaf 127.
+1 SOUR @S1@
+2 PAGE Mircea, son of Mihnea cel Rău → Alexandru II Mircea: In the Bucharest charter of 8 October 1570, Alexandru identifies his father as Mircea and paternal grandfather as Mihnea (DRH B VI, no. 234, pp. 287–288, PDF p. 316, museum parchment no. 39 072). No. 236, p. 291, repeats the father and grandfather. Rezachevici discusses this family in “Alexandru II Mircea”, scan leaf 127.
+1 SOUR @S7@
+2 PAGE Doamna Despina, mother of Alexandru II → Alexandru II Mircea: Alexandru’s grant to St Catherine at Sinai explicitly names his mother Despina (DRH B VI, no. 235, pp. 288–290, list on p. 290 / PDF p. 318). The editors date this grant after 8 October 1570 and through 7 August 1574. See also Rezachevici, scan leaf 127.
+1 SOUR @S1@
+2 PAGE Doamna Despina, mother of Alexandru II → Alexandru II Mircea: Alexandru’s grant to St Catherine at Sinai explicitly names his mother Despina (DRH B VI, no. 235, pp. 288–290, list on p. 290 / PDF p. 318). The editors date this grant after 8 October 1570 and through 7 August 1574. See also Rezachevici, scan leaf 127.
+0 @F9@ FAM
+1 HUSB @I14@
+1 CHIL @I15@
+1 SOUR @S7@
+2 PAGE Alexandru II Mircea → Mihnea Turcitul: Alexandru names his son Mihnea in the Sinai memorial list (DRH B VI, no. 235, pp. 288–290, list on p. 290 / PDF p. 318). Rezachevici, scan leaf 136, also cites the investiture of 29 July 1577 identifying its recipient as Alexandru’s son.
+1 SOUR @S1@
+2 PAGE Alexandru II Mircea → Mihnea Turcitul: Alexandru names his son Mihnea in the Sinai memorial list (DRH B VI, no. 235, pp. 288–290, list on p. 290 / PDF p. 318). Rezachevici, scan leaf 136, also cites the investiture of 29 July 1577 identifying its recipient as Alexandru’s son.
+0 @F10@ FAM
+1 HUSB @I8@
+1 CHIL @I16@
+1 SOUR @S5@
+2 PAGE Vlad Călugărul → Radu cel Mare: The DE entry calls Radu the son of Vlad Călugărul. Rezachevici, “Radu cel Mare”, scan leaf 63, cites testimony that Radu succeeded his father Călugărul.
+1 SOUR @S1@
+2 PAGE Vlad Călugărul → Radu cel Mare: The DE entry calls Radu the son of Vlad Călugărul. Rezachevici, “Radu cel Mare”, scan leaf 63, cites testimony that Radu succeeded his father Călugărul.
+0 @F11@ FAM
+1 HUSB @I16@
+1 CHIL @I17@
+1 SOUR @S6@
+2 PAGE Radu cel Mare → Radu de la Afumați: The DE entry explicitly names Radu cel Mare as his father, and distinguishes his father-in-law Neagoe Basarab. Rezachevici’s “Radu de la Afumați” likewise describes this paternal link.
+1 SOUR @S1@
+2 PAGE Radu cel Mare → Radu de la Afumați: The DE entry explicitly names Radu cel Mare as his father, and distinguishes his father-in-law Neagoe Basarab. Rezachevici’s “Radu de la Afumați” likewise describes this paternal link.
+0 @F12@ FAM
+1 HUSB @I9@
+1 WIFE @I18@
+1 CHIL @I19@
+1 SOUR @S1@
+2 PAGE Radu cel Frumos → Maria Voichița: “Radu cel Frumos”, p. 107, scan leaf 52. Rezachevici identifies Maria, later called Voichița, as the daughter of Radu and his wife Maria.
+1 SOUR @S1@
+2 PAGE Doamna Maria, wife of Radu cel Frumos → Maria Voichița: “Radu cel Frumos”, p. 107, scan leaf 52 distinguishes the mother Maria, buried at Putna, from her daughter of the same name, later called Voichița.
+0 @F13@ FAM
+1 HUSB @I20@
+1 WIFE @I19@
+1 CHIL @I21@
+1 SOUR @S1@
+2 PAGE Maria Voichița → Bogdan III of Moldavia: “Radu cel Frumos”, p. 107, scan leaf 52 names Bogdan III as Maria Voichița’s son and Radu cel Frumos’s grandson.
+1 SOUR @S1@
+2 PAGE Ștefan cel Mare → Bogdan III of Moldavia: “Radu cel Frumos”, p. 107, scan leaf 52 identifies Bogdan III as Ștefan cel Mare’s son by Maria Voichița.
+0 @F14@ FAM
+1 HUSB @I22@
+1 CHIL @I23@
+1 SOUR @S1@
+2 PAGE Dan I → Dan II: “Dan II”, p. 87, scan leaf 42 identifies him as Dan I’s son in the discussion of the Byzantine historian Doukas.
+0 @F15@ FAM
+1 HUSB @I23@
+1 CHIL @I24@
+1 SOUR @S1@
+2 PAGE Dan II → Basarab II: “Basarab II”, p. 95, scan leaf 46. Rezachevici cites the Hungarian king’s record of 17 April 1443 naming Basarab son of the late Voivode Dan, identified here as Dan II.
+1 CHIL @I27@
+1 SOUR @S1@
+2 PAGE Dan II → Dan (Danciu), son of Dan II: “Vladislav II”, p. 98, scan leaf 48, and “Basarab Laiotă”, scan leaf 53. Rezachevici identifies this elder Dan (Danciu), dead by 1440, as a son of Dan II. The question of Vladislav’s father is recorded separately.
+0 @F16@ FAM
+1 HUSB @I24@
+1 CHIL @I25@
+1 SOUR @S1@
+2 PAGE Basarab II → Basarab cel Tânăr Țepeluș: “Basarab cel Tânăr Țepeluș”, scan leaf 54, opening. Rezachevici identifies his father as Basarab II and his grandfather as Dan II.
+0 @F17@ FAM
+1 HUSB @I25@
+1 CHIL @I26@
+1 SOUR @S1@
+2 PAGE Basarab cel Tânăr Țepeluș → Danciu, son of Basarab cel Tânăr: “Mihnea cel Rău”, scan leaf 66, account of the 1510 assassination. Rezachevici identifies the rival claimant Danciu as son of Basarab cel Tânăr Țepeluș.
+0 @S1@ SOUR
+1 TITL Constantin Rezachevici, Cronologia critică a domnilor din Țara Românească și Moldova, vol. I (2001)
+1 NOTE https://archive.org/details/rezachevici-constantin-cronologia-critica-a-domnilor-din-moldova-si-tara-romaneasca-scan
+0 @S2@ SOUR
+1 TITL Charles Cawley, Medieval Lands, Hungary, “Voivodes of Wallachia”
+1 NOTE https://fmg.ac/Projects/MedLands/HUNGARY.htm
+0 @S3@ SOUR
+1 TITL Encyclopaedia Britannica, “Vlad the Impaler”
+1 NOTE https://www.britannica.com/biography/Vlad-the-Impaler
+0 @S4@ SOUR
+1 TITL Rita Emőke Szilágyi and Levente Nagy, “Câteva date noi despre genealogia familiilor Olahus, Hunyadi și Dracula (Vlad Țepeș)”
+1 NOTE https://real.mtak.hu/158964/1/x05LeventeNagy_FamiliileOlahusHuniadisiDracula.pdf
+0 @S5@ SOUR
+1 TITL Dicționar enciclopedic, “Radu cel Mare”
+1 NOTE https://dexonline.ro/definitie/Radu%20cel%20Mare
+0 @S6@ SOUR
+1 TITL Dicționar enciclopedic, “Radu de la Afumați”
+1 NOTE https://dexonline.ro/definitie/Radu%20de%20la%20Afuma%C8%9Bi
+0 @S7@ SOUR
+1 TITL Documenta Romaniae Historica, B. Țara Românească, vol. VI (1566–1570), Editura Academiei, Bucharest, 1985
+1 NOTE https://iini.ro/sites/default/files/Gabriela/DRH/documenta-romaniae-historica-b-tara-romaneasca-VI_1985_1566-1570.pdf
+0 TRLR

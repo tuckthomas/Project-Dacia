@@ -1,0 +1,657 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "assembly": "GRCh37/hg19",
+  "seed": 1476,
+  "target_id": "synthetic-vlad-iii",
+  "pedigree_sha256": "ebf74f3deb61491ce43c81305cebdf41c4546e4390ff8f8c632489ba010815ec",
+  "catalog": {
+    "path": "markers.tsv",
+    "sha256": "349c481ead3ce4616982476507c2ff57a79f6f4616c3665658490c0c5fbeaa88",
+    "marker_count": 2464,
+    "source": "UCSC dbSNP151 metadata",
+    "coordinate_convention": "one_based_reference_position",
+    "ascertainment": "Frozen demonstration panel of 112 biallelic SNPs per autosome."
+  },
+  "simulation": {
+    "model": "dacia-wallachia-gene-drop-v1",
+    "generator": "scripts/generate_wallachian_dna.py",
+    "source_edges": "Only supported biological parent edges transmit. Each unlisted second parent is an independent founder specific to that child.",
+    "founders": "Independent allele draws on two haplotypes using invented per-marker ALT frequencies uniform on [0.2, 0.8).",
+    "transmission": "Start on a random homolog per autosome and meiosis. For each adjacent pair, let d equal the bp gap / 100000000 in Morgans and switch with probability (1-exp(-2*d))/2. This illustrative constant 1 cM/Mb map is independent of sex and ancestry.",
+    "assays": "Two vendor-style reports per person use the same simulated alleles. Index modulo 20 excludes 3,4 from Ancestry-like and 0,1,2 from MyHeritage-like reports. Independent no-call rates are 0.012 and 0.018, with zero genotyping errors."
+  },
+  "observed_cohort": {
+    "person_ids": [
+      "synthetic-alexandru-ii-mircea",
+      "synthetic-basarab-cel-tanar",
+      "synthetic-basarab-ii",
+      "synthetic-bogdan-iii",
+      "synthetic-dan-i",
+      "synthetic-dan-ii",
+      "synthetic-danciu-elder",
+      "synthetic-danciu-pretender",
+      "synthetic-maria-voichita",
+      "synthetic-mihnea-cel-rau",
+      "synthetic-mihnea-turcitul",
+      "synthetic-mircea-elder",
+      "synthetic-mircea-iii",
+      "synthetic-radu-cel-frumos",
+      "synthetic-radu-cel-mare",
+      "synthetic-radu-de-la-afumati",
+      "synthetic-vlad-calugarul",
+      "synthetic-vlad-son"
+    ],
+    "input_files": [
+      "dna/ancestry/synthetic-alexandru-ii-mircea.txt",
+      "dna/myheritage/synthetic-basarab-cel-tanar.csv",
+      "dna/ancestry/synthetic-basarab-ii.txt",
+      "dna/myheritage/synthetic-bogdan-iii.csv",
+      "dna/ancestry/synthetic-dan-i.txt",
+      "dna/myheritage/synthetic-dan-ii.csv",
+      "dna/ancestry/synthetic-danciu-elder.txt",
+      "dna/myheritage/synthetic-danciu-pretender.csv",
+      "dna/ancestry/synthetic-maria-voichita.txt",
+      "dna/myheritage/synthetic-mihnea-cel-rau.csv",
+      "dna/ancestry/synthetic-mihnea-turcitul.txt",
+      "dna/myheritage/synthetic-mircea-elder.csv",
+      "dna/ancestry/synthetic-mircea-iii.txt",
+      "dna/myheritage/synthetic-radu-cel-frumos.csv",
+      "dna/ancestry/synthetic-radu-cel-mare.txt",
+      "dna/myheritage/synthetic-radu-de-la-afumati.csv",
+      "dna/ancestry/synthetic-vlad-calugarul.txt",
+      "dna/myheritage/synthetic-vlad-son.csv"
+    ],
+    "purpose": "Public masked-target demo. Use only these paths, one per relative. Target and target ancestors are excluded. The public target files are accessible comparison examples, unsuitable for blind validation."
+  },
+  "samples": [
+    {
+      "person_id": "synthetic-alexandru-ii-mircea",
+      "demo_relation": "descendant",
+      "demo_observed": true,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-alexandru-ii-mircea.txt",
+          "sha256": "83d2ddfe9d27bb5d58b823adaffa6616df66bb63797edd4ecff60a608b2af1fa",
+          "row_count": 2217,
+          "called": 2181,
+          "missing": 36
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-alexandru-ii-mircea.csv",
+          "sha256": "5c9260cd58f199a4385530f904bdf30e5e5067d2fcb9f65ea740c3933ca6060d",
+          "row_count": 2092,
+          "called": 2065,
+          "missing": 27
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-basarab-cel-tanar",
+      "demo_relation": "cousin",
+      "demo_observed": true,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-basarab-cel-tanar.txt",
+          "sha256": "b75fe3b1d920ccb2f0d52539689c251541bf323a9525dd6e64611f419ccdc83c",
+          "row_count": 2217,
+          "called": 2196,
+          "missing": 21
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-basarab-cel-tanar.csv",
+          "sha256": "b1e1bd2b43ef4887a363e94b9ea391ecbfedc292d1d5f8862d20c48ac83fc1af",
+          "row_count": 2092,
+          "called": 2056,
+          "missing": 36
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-basarab-i",
+      "demo_relation": "ancestor",
+      "demo_observed": false,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-basarab-i.txt",
+          "sha256": "76c14f35915094c447940c69c9df0a0c9c16a1b395bc363fb560ce4ca4fcbc05",
+          "row_count": 2217,
+          "called": 2189,
+          "missing": 28
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-basarab-i.csv",
+          "sha256": "4856ab8735c343c80f20eb6b9d235c1de2031edcc0d5264c7707816e29284e52",
+          "row_count": 2092,
+          "called": 2060,
+          "missing": 32
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-basarab-ii",
+      "demo_relation": "cousin",
+      "demo_observed": true,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-basarab-ii.txt",
+          "sha256": "ae58da2254b4fe998d1ad72676643d8b3b88b91ba17267189a83d3f680c5f8bf",
+          "row_count": 2217,
+          "called": 2191,
+          "missing": 26
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-basarab-ii.csv",
+          "sha256": "b318ad6c6bf9772afbd4d2dd7d959479205b5e8dc0c8c46eb2d675cec2bcf9a3",
+          "row_count": 2092,
+          "called": 2052,
+          "missing": 40
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-bogdan-iii",
+      "demo_relation": "other_collateral",
+      "demo_observed": true,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-bogdan-iii.txt",
+          "sha256": "4ab73274a40ee0eae496be0ed899f2db0a8ca9cb85ed3b386616d8c9646b7ab0",
+          "row_count": 2217,
+          "called": 2189,
+          "missing": 28
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-bogdan-iii.csv",
+          "sha256": "40a1480c88add5af46933a72ec8ff0fa80f5f88e7a8f60d3bf6c13bdf0ebdc1b",
+          "row_count": 2092,
+          "called": 2056,
+          "missing": 36
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-dan-i",
+      "demo_relation": "other_collateral",
+      "demo_observed": true,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-dan-i.txt",
+          "sha256": "406d70d5a4b6797bb1f5d55ba6ebabe4e2f29e917705669f9ef3e135e055e931",
+          "row_count": 2217,
+          "called": 2195,
+          "missing": 22
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-dan-i.csv",
+          "sha256": "60f982ef2a16a3deb5aeacba54cc286e4045715c5f038cf2761257b034737bcf",
+          "row_count": 2092,
+          "called": 2054,
+          "missing": 38
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-dan-ii",
+      "demo_relation": "cousin",
+      "demo_observed": true,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-dan-ii.txt",
+          "sha256": "c42a2fce726e12a9f0e3214d748384a84b41bce18e2fe5aebb368e047d222690",
+          "row_count": 2217,
+          "called": 2189,
+          "missing": 28
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-dan-ii.csv",
+          "sha256": "0ef4522ac82aec8647fa1d9c809b9555703aa7351df7d3f78c640c857d7a6f72",
+          "row_count": 2092,
+          "called": 2058,
+          "missing": 34
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-danciu-elder",
+      "demo_relation": "cousin",
+      "demo_observed": true,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-danciu-elder.txt",
+          "sha256": "46124808b3afe8431f2f6812e26ff3c122d035216abbebf7f5243c0f9d47a32b",
+          "row_count": 2217,
+          "called": 2193,
+          "missing": 24
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-danciu-elder.csv",
+          "sha256": "8b7e2f43d2fd2b0d88b9a085686e37e172c14d2ee665f34699a81caf9fe16c92",
+          "row_count": 2092,
+          "called": 2048,
+          "missing": 44
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-danciu-pretender",
+      "demo_relation": "cousin",
+      "demo_observed": true,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-danciu-pretender.txt",
+          "sha256": "0a4e7b63f680c843f9238da50a3c5604c8cc96080d1123c0734897e3b4c37eab",
+          "row_count": 2217,
+          "called": 2189,
+          "missing": 28
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-danciu-pretender.csv",
+          "sha256": "9f021dc66cad63a2ee6c2a8a3ec64e23c1d212e58534078aa3626259e88bd4b4",
+          "row_count": 2092,
+          "called": 2056,
+          "missing": 36
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-despina",
+      "demo_relation": "no_supported_path",
+      "demo_observed": false,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-despina.txt",
+          "sha256": "adc07fbd10193ed1f13d462f21e23af67ef220f730e21549602754fb230f28bf",
+          "row_count": 2217,
+          "called": 2191,
+          "missing": 26
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-despina.csv",
+          "sha256": "e22948ebc42437f22e14ab58bbcb43572088b9e5ee750deb2df4302480afe89a",
+          "row_count": 2092,
+          "called": 2058,
+          "missing": 34
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-maria-of-wallachia",
+      "demo_relation": "no_supported_path",
+      "demo_observed": false,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-maria-of-wallachia.txt",
+          "sha256": "a3786a68e5d303b34846398653cb870aa0c5881f3ba34a3babbd847b18d7b3f5",
+          "row_count": 2217,
+          "called": 2183,
+          "missing": 34
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-maria-of-wallachia.csv",
+          "sha256": "b2724723a7122da561bca1659467995fb224ca34ef7792964b9440d121916fe5",
+          "row_count": 2092,
+          "called": 2051,
+          "missing": 41
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-maria-voichita",
+      "demo_relation": "other_collateral",
+      "demo_observed": true,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-maria-voichita.txt",
+          "sha256": "0bc923e1774477210f8fc7eb15784f0e9b0bc53c694edcd96c242fe7ece2fa20",
+          "row_count": 2217,
+          "called": 2194,
+          "missing": 23
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-maria-voichita.csv",
+          "sha256": "0d8806de46424609f2ffcfdf50e72c42d136e37b176caed644252a1fc2d6ca22",
+          "row_count": 2092,
+          "called": 2051,
+          "missing": 41
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-mihnea-cel-rau",
+      "demo_relation": "descendant",
+      "demo_observed": true,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-mihnea-cel-rau.txt",
+          "sha256": "345bb16ca816ededd34ef021baf9e676ea1c8a1172b797ddaa168a6a815702b0",
+          "row_count": 2217,
+          "called": 2197,
+          "missing": 20
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-mihnea-cel-rau.csv",
+          "sha256": "5717cb6799168d4a550be604fbaa7737b77553e8c4518f9d919ee0b62e2bf486",
+          "row_count": 2092,
+          "called": 2056,
+          "missing": 36
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-mihnea-turcitul",
+      "demo_relation": "descendant",
+      "demo_observed": true,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-mihnea-turcitul.txt",
+          "sha256": "90d68e437c05860f679581a6673f42d3ede1b795c5c49824b7d91f320372a47b",
+          "row_count": 2217,
+          "called": 2200,
+          "missing": 17
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-mihnea-turcitul.csv",
+          "sha256": "00dc66b03933a8a0c5a6fbb605a53e0059bb1e193c1be95541c4a575ca1b6b97",
+          "row_count": 2092,
+          "called": 2058,
+          "missing": 34
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-mircea-cel-batran",
+      "demo_relation": "ancestor",
+      "demo_observed": false,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-mircea-cel-batran.txt",
+          "sha256": "cfce33df113f037382e69f08174d6cbcb7cb4f88e50a77cbc0e53c4030b2dddb",
+          "row_count": 2217,
+          "called": 2191,
+          "missing": 26
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-mircea-cel-batran.csv",
+          "sha256": "6781aeca165171d54f5a7fbc63f7ff6e65907ea9c7d45f13e1e017dc2573ee23",
+          "row_count": 2092,
+          "called": 2060,
+          "missing": 32
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-mircea-elder",
+      "demo_relation": "sibling",
+      "demo_observed": true,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-mircea-elder.txt",
+          "sha256": "73ed2e045219a6b75d608f4b83c3c7efa90ed34c8cb5cfdbfe71ae7a5f3948ad",
+          "row_count": 2217,
+          "called": 2191,
+          "missing": 26
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-mircea-elder.csv",
+          "sha256": "a37ab1e2efce8f596286fa97d28ba2f4d4dd6db7acc0ea36378208d3bb480b2d",
+          "row_count": 2092,
+          "called": 2056,
+          "missing": 36
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-mircea-iii",
+      "demo_relation": "descendant",
+      "demo_observed": true,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-mircea-iii.txt",
+          "sha256": "53392d0eb30fef7fbf26c9fcc5db6224c399b24b3bd1826384337e2f119a2138",
+          "row_count": 2217,
+          "called": 2186,
+          "missing": 31
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-mircea-iii.csv",
+          "sha256": "57fd40b70328af608d207520687397cad3e0967f4bd093eb5a00dfe53da4fcca",
+          "row_count": 2092,
+          "called": 2062,
+          "missing": 30
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-nicolae-alexandru",
+      "demo_relation": "ancestor",
+      "demo_observed": false,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-nicolae-alexandru.txt",
+          "sha256": "7a105aa0ac25390b14ec8db4419568b8d750bd0cfcef9e3f9bf4e515db393bd4",
+          "row_count": 2217,
+          "called": 2185,
+          "missing": 32
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-nicolae-alexandru.csv",
+          "sha256": "ff9af8dc9c3211750da803536f5eee6d2316cb7eb4e6cb3c5f643ad77e72a5ff",
+          "row_count": 2092,
+          "called": 2062,
+          "missing": 30
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-radu-cel-frumos",
+      "demo_relation": "sibling",
+      "demo_observed": true,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-radu-cel-frumos.txt",
+          "sha256": "5be8b3419a0e8545a1c898b01ed8e9c9f8039ce6a4233808383d07372feb1f98",
+          "row_count": 2217,
+          "called": 2183,
+          "missing": 34
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-radu-cel-frumos.csv",
+          "sha256": "398b8a84e538c95a5d2033e748371fc228d6b06b010da36f8bfdc4973eb4a7eb",
+          "row_count": 2092,
+          "called": 2053,
+          "missing": 39
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-radu-cel-mare",
+      "demo_relation": "other_collateral",
+      "demo_observed": true,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-radu-cel-mare.txt",
+          "sha256": "5e6f7d478666ab5c8b5eda93dda087ad52b7eb590aa2ce127c7fde364aff0cba",
+          "row_count": 2217,
+          "called": 2195,
+          "missing": 22
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-radu-cel-mare.csv",
+          "sha256": "ffc4958f14c9ff38ee1af4067df3c393904f49789f924eb491a700ca18d2b3b8",
+          "row_count": 2092,
+          "called": 2044,
+          "missing": 48
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-radu-de-la-afumati",
+      "demo_relation": "other_collateral",
+      "demo_observed": true,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-radu-de-la-afumati.txt",
+          "sha256": "6241a44ebde0d5eb86a772ad906d6a117d26f41ff22824caffc9d4a687b7a6ba",
+          "row_count": 2217,
+          "called": 2193,
+          "missing": 24
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-radu-de-la-afumati.csv",
+          "sha256": "ec93d3529a90717a7b824f12d726bf13a12f68e2434bb99eb56038a681af7838",
+          "row_count": 2092,
+          "called": 2061,
+          "missing": 31
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-radu-i",
+      "demo_relation": "ancestor",
+      "demo_observed": false,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-radu-i.txt",
+          "sha256": "7763619abf5bfcc4e1eb181eb627659910ee619c938e3d38fbcdab9476b799c4",
+          "row_count": 2217,
+          "called": 2187,
+          "missing": 30
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-radu-i.csv",
+          "sha256": "de51612fe3af6a37d83aae986082e1c13015b98ccd52953e693e38ce0fde9a96",
+          "row_count": 2092,
+          "called": 2057,
+          "missing": 35
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-stefan-cel-mare",
+      "demo_relation": "no_supported_path",
+      "demo_observed": false,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-stefan-cel-mare.txt",
+          "sha256": "94c31f7ac3613ab1c0f442ef9e6d9d3826a45c86a4b868bf629298b352744f01",
+          "row_count": 2217,
+          "called": 2193,
+          "missing": 24
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-stefan-cel-mare.csv",
+          "sha256": "bda3a2187afb6e535d9b606afb5203b135b95e19eb0b0fa942080912957704a7",
+          "row_count": 2092,
+          "called": 2051,
+          "missing": 41
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-vlad-calugarul",
+      "demo_relation": "sibling",
+      "demo_observed": true,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-vlad-calugarul.txt",
+          "sha256": "a5b6e6fc299678c0f417e53092add2c0b2d17cc8afb1a37669e78076488a5a8c",
+          "row_count": 2217,
+          "called": 2189,
+          "missing": 28
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-vlad-calugarul.csv",
+          "sha256": "5bddc508dc2d5b6db52b7bf21e1743a70a78409ad9f1cc8fa2133e3ca5754070",
+          "row_count": 2092,
+          "called": 2041,
+          "missing": 51
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-vlad-ii-dracul",
+      "demo_relation": "ancestor",
+      "demo_observed": false,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-vlad-ii-dracul.txt",
+          "sha256": "3185cea4ae36c76ef9e5d8f0391a9096de3f4f38d93caff78b0de351a7aa9d43",
+          "row_count": 2217,
+          "called": 2190,
+          "missing": 27
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-vlad-ii-dracul.csv",
+          "sha256": "7eb9633ea797d85576c344233e26062cee3aaae00a6da8f479bfaf601e087163",
+          "row_count": 2092,
+          "called": 2049,
+          "missing": 43
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-vlad-iii",
+      "demo_relation": "target",
+      "demo_observed": false,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-vlad-iii.txt",
+          "sha256": "357f04bd967a9244cdf20752fc2937ce50f40146df5779789ec593edc0051925",
+          "row_count": 2217,
+          "called": 2191,
+          "missing": 26
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-vlad-iii.csv",
+          "sha256": "fdc617858c18d502f40d9891da951eda71568a09b537491bbaa24511a28370f5",
+          "row_count": 2092,
+          "called": 2054,
+          "missing": 38
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-vlad-son",
+      "demo_relation": "descendant",
+      "demo_observed": true,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-vlad-son.txt",
+          "sha256": "661bc3ce4e03e7d3c90343c5c94f1f1ac4442bd4b9c53e4e26a61fb296a82cc8",
+          "row_count": 2217,
+          "called": 2186,
+          "missing": 31
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-vlad-son.csv",
+          "sha256": "cba3d476bc4fdddaf30d81e01282417af80f6dce9fcd486324df70ed62c39d73",
+          "row_count": 2092,
+          "called": 2046,
+          "missing": 46
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-vladislav-ii",
+      "demo_relation": "no_supported_path",
+      "demo_observed": false,
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-vladislav-ii.txt",
+          "sha256": "62a26978838d47746c8730574bb46eff58d6edba902ca6e041a88543f4def737",
+          "row_count": 2217,
+          "called": 2191,
+          "missing": 26
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-vladislav-ii.csv",
+          "sha256": "0af275265330cff237848751e0d7faf6e7745df7fc0d46ee63954111dcbfac63",
+          "row_count": 2092,
+          "called": 2055,
+          "missing": 37
+        }
+      }
+    }
+  ]
+}

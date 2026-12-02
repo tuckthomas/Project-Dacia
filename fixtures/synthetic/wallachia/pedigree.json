@@ -1,0 +1,488 @@
+{
+  "schema": "historical-pedigree-1",
+  "synthetic": true,
+  "target_id": "synthetic-vlad-iii",
+  "description": "Public historical genealogy of medieval Wallachian and Moldavian figures. Any associated genotype, haplotype, sample or inferred call is simulated.",
+  "persons": [
+    {
+      "id": "synthetic-basarab-i",
+      "label": "Basarab I"
+    },
+    {
+      "id": "synthetic-nicolae-alexandru",
+      "label": "Nicolae Alexandru"
+    },
+    {
+      "id": "synthetic-radu-i",
+      "label": "Radu I"
+    },
+    {
+      "id": "synthetic-mircea-cel-batran",
+      "label": "Mircea cel Bătrân"
+    },
+    {
+      "id": "synthetic-vlad-ii-dracul",
+      "label": "Vlad II Dracul"
+    },
+    {
+      "id": "synthetic-vlad-iii",
+      "label": "Vlad III Țepeș"
+    },
+    {
+      "id": "synthetic-mircea-elder",
+      "label": "Mircea, elder son of Vlad Dracul"
+    },
+    {
+      "id": "synthetic-vlad-calugarul",
+      "label": "Vlad Călugărul"
+    },
+    {
+      "id": "synthetic-radu-cel-frumos",
+      "label": "Radu cel Frumos"
+    },
+    {
+      "id": "synthetic-mihnea-cel-rau",
+      "label": "Mihnea cel Rău"
+    },
+    {
+      "id": "synthetic-vlad-son",
+      "label": "Vlad, son of Vlad Țepeș"
+    },
+    {
+      "id": "synthetic-mircea-iii",
+      "label": "Mircea, son of Mihnea cel Rău"
+    },
+    {
+      "id": "synthetic-despina",
+      "label": "Doamna Despina, mother of Alexandru II"
+    },
+    {
+      "id": "synthetic-alexandru-ii-mircea",
+      "label": "Alexandru II Mircea"
+    },
+    {
+      "id": "synthetic-mihnea-turcitul",
+      "label": "Mihnea Turcitul"
+    },
+    {
+      "id": "synthetic-radu-cel-mare",
+      "label": "Radu cel Mare"
+    },
+    {
+      "id": "synthetic-radu-de-la-afumati",
+      "label": "Radu de la Afumați"
+    },
+    {
+      "id": "synthetic-maria-of-wallachia",
+      "label": "Doamna Maria, wife of Radu cel Frumos"
+    },
+    {
+      "id": "synthetic-maria-voichita",
+      "label": "Maria Voichița"
+    },
+    {
+      "id": "synthetic-stefan-cel-mare",
+      "label": "Ștefan cel Mare"
+    },
+    {
+      "id": "synthetic-bogdan-iii",
+      "label": "Bogdan III of Moldavia"
+    },
+    {
+      "id": "synthetic-dan-i",
+      "label": "Dan I"
+    },
+    {
+      "id": "synthetic-dan-ii",
+      "label": "Dan II"
+    },
+    {
+      "id": "synthetic-basarab-ii",
+      "label": "Basarab II"
+    },
+    {
+      "id": "synthetic-basarab-cel-tanar",
+      "label": "Basarab cel Tânăr Țepeluș"
+    },
+    {
+      "id": "synthetic-danciu-pretender",
+      "label": "Danciu, son of Basarab cel Tânăr"
+    },
+    {
+      "id": "synthetic-danciu-elder",
+      "label": "Dan (Danciu), son of Dan II"
+    },
+    {
+      "id": "synthetic-vladislav-ii",
+      "label": "Vladislav II"
+    }
+  ],
+  "relationships": [
+    {
+      "parent_id": "synthetic-basarab-i",
+      "child_id": "synthetic-nicolae-alexandru",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "rez-2001",
+        "fmg-wallachia"
+      ],
+      "evidence": "Rezachevici, “Basarab I”, scan leaf 33, discusses the 1714 act identifying Nicolae Alexandru as Basarab’s son. The Medieval Lands entry for Ioan Bassaraba also lists Nicola Alexandru as his son."
+    },
+    {
+      "parent_id": "synthetic-nicolae-alexandru",
+      "child_id": "synthetic-radu-i",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "fmg-wallachia"
+      ],
+      "evidence": "In “Voivodes of Wallachia”, the entry for Radu Bassaraba explicitly calls him the son of Nicola Alexandru."
+    },
+    {
+      "parent_id": "synthetic-radu-i",
+      "child_id": "synthetic-mircea-cel-batran",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "fmg-wallachia"
+      ],
+      "evidence": "The Radu Bassaraba entry lists Mircea as Radu’s child. The fixture records only the shared paternal link with Dan I."
+    },
+    {
+      "parent_id": "synthetic-radu-i",
+      "child_id": "synthetic-dan-i",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "fmg-wallachia"
+      ],
+      "evidence": "The Radu Bassaraba entry lists Dan as another son, in a different maternal grouping from Mircea. Their mothers are omitted."
+    },
+    {
+      "parent_id": "synthetic-mircea-cel-batran",
+      "child_id": "synthetic-vlad-ii-dracul",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "fmg-wallachia",
+        "rez-2001"
+      ],
+      "evidence": "Medieval Lands lists Vlad Dracul immediately under Mircea. Rezachevici, “Vlad Călugărul”, scan leaf 61, identifies Mircea as the grandfather and Vlad Dracul as the father of Călugărul."
+    },
+    {
+      "parent_id": "synthetic-vlad-ii-dracul",
+      "child_id": "synthetic-vlad-iii",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "britannica-vlad",
+        "rez-2001"
+      ],
+      "evidence": "Britannica’s childhood section identifies Vlad III as the second son of Vlad II Dracul. Rezachevici, “Vlad Călugărul”, scan leaf 61, also discusses the paternal sibling group."
+    },
+    {
+      "parent_id": "synthetic-vlad-ii-dracul",
+      "child_id": "synthetic-mircea-elder",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "rez-2001",
+        "britannica-vlad"
+      ],
+      "evidence": "Rezachevici, discussion of the 1442 succession, scan leaf 46, identifies Mircea as Vlad Dracul’s eldest son while examining the separate question of his rulership. Britannica mentions the elder brother without naming him."
+    },
+    {
+      "parent_id": "synthetic-vlad-ii-dracul",
+      "child_id": "synthetic-vlad-calugarul",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "rez-2001"
+      ],
+      "evidence": "“Vlad Călugărul”, p. 125, scan leaf 61. In discussing the charter of 3 June 1493, Rezachevici identifies Călugărul as son of Vlad Dracul and brother of Vlad Țepeș and Radu cel Frumos."
+    },
+    {
+      "parent_id": "synthetic-vlad-ii-dracul",
+      "child_id": "synthetic-radu-cel-frumos",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "rez-2001"
+      ],
+      "evidence": "“Vlad Călugărul”, p. 125, scan leaf 61, identifies the siblings under Vlad Dracul. The discussion of Radu’s later campaigns also identifies him as the son of Dracul."
+    },
+    {
+      "parent_id": "synthetic-vlad-iii",
+      "child_id": "synthetic-mihnea-cel-rau",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "rez-2001",
+        "szilagyi-nagy-2022"
+      ],
+      "evidence": "Rezachevici, pp. 132–133, scan leaves 65–66, and Szilágyi and Nagy, pp. 154–155 and conclusion, both identify Vlad as Mihnea’s father. They interpret differently the mother’s identity, the marriage and the account naming Dracea. No maternal edge is asserted."
+    },
+    {
+      "parent_id": "synthetic-vlad-iii",
+      "child_id": "synthetic-vlad-son",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "rez-2001"
+      ],
+      "evidence": "“Mihnea cel Rău”, pp. 133–134, scan leaves 65–66. Rezachevici distinguishes Mihnea from a son named Vlad then at the Hungarian court, citing the Slavonic narratives. The fixture does not identify the latter with a particular later claimant."
+    },
+    {
+      "parent_id": "synthetic-mihnea-cel-rau",
+      "child_id": "synthetic-mircea-iii",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "drh-b-vi",
+        "rez-2001",
+        "szilagyi-nagy-2022"
+      ],
+      "evidence": "In DRH B VI, no. 234 of 8 October 1570, pp. 287–288 (PDF p. 316), Alexandru identifies himself as son of Mircea, son of Mihnea. Mircea’s own 1509 charters likewise name Mihnea as his father (Rezachevici, scan leaf 67). The 2022 study also discusses this descent."
+    },
+    {
+      "parent_id": "synthetic-mircea-iii",
+      "child_id": "synthetic-alexandru-ii-mircea",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "drh-b-vi",
+        "rez-2001"
+      ],
+      "evidence": "In the Bucharest charter of 8 October 1570, Alexandru identifies his father as Mircea and paternal grandfather as Mihnea (DRH B VI, no. 234, pp. 287–288, PDF p. 316, museum parchment no. 39 072). No. 236, p. 291, repeats the father and grandfather. Rezachevici discusses this family in “Alexandru II Mircea”, scan leaf 127."
+    },
+    {
+      "parent_id": "synthetic-despina",
+      "child_id": "synthetic-alexandru-ii-mircea",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "mother",
+      "sources": [
+        "drh-b-vi",
+        "rez-2001"
+      ],
+      "evidence": "Alexandru’s grant to St Catherine at Sinai explicitly names his mother Despina (DRH B VI, no. 235, pp. 288–290, list on p. 290 / PDF p. 318). The editors date this grant after 8 October 1570 and through 7 August 1574. See also Rezachevici, scan leaf 127."
+    },
+    {
+      "parent_id": "synthetic-alexandru-ii-mircea",
+      "child_id": "synthetic-mihnea-turcitul",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "drh-b-vi",
+        "rez-2001"
+      ],
+      "evidence": "Alexandru names his son Mihnea in the Sinai memorial list (DRH B VI, no. 235, pp. 288–290, list on p. 290 / PDF p. 318). Rezachevici, scan leaf 136, also cites the investiture of 29 July 1577 identifying its recipient as Alexandru’s son."
+    },
+    {
+      "parent_id": "synthetic-vlad-calugarul",
+      "child_id": "synthetic-radu-cel-mare",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "de-radu-cel-mare",
+        "rez-2001"
+      ],
+      "evidence": "The DE entry calls Radu the son of Vlad Călugărul. Rezachevici, “Radu cel Mare”, scan leaf 63, cites testimony that Radu succeeded his father Călugărul."
+    },
+    {
+      "parent_id": "synthetic-radu-cel-mare",
+      "child_id": "synthetic-radu-de-la-afumati",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "de-radu-afumati",
+        "rez-2001"
+      ],
+      "evidence": "The DE entry explicitly names Radu cel Mare as his father, and distinguishes his father-in-law Neagoe Basarab. Rezachevici’s “Radu de la Afumați” likewise describes this paternal link."
+    },
+    {
+      "parent_id": "synthetic-radu-cel-frumos",
+      "child_id": "synthetic-maria-voichita",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "rez-2001"
+      ],
+      "evidence": "“Radu cel Frumos”, p. 107, scan leaf 52. Rezachevici identifies Maria, later called Voichița, as the daughter of Radu and his wife Maria."
+    },
+    {
+      "parent_id": "synthetic-maria-of-wallachia",
+      "child_id": "synthetic-maria-voichita",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "mother",
+      "sources": [
+        "rez-2001"
+      ],
+      "evidence": "“Radu cel Frumos”, p. 107, scan leaf 52 distinguishes the mother Maria, buried at Putna, from her daughter of the same name, later called Voichița."
+    },
+    {
+      "parent_id": "synthetic-maria-voichita",
+      "child_id": "synthetic-bogdan-iii",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "mother",
+      "sources": [
+        "rez-2001"
+      ],
+      "evidence": "“Radu cel Frumos”, p. 107, scan leaf 52 names Bogdan III as Maria Voichița’s son and Radu cel Frumos’s grandson."
+    },
+    {
+      "parent_id": "synthetic-stefan-cel-mare",
+      "child_id": "synthetic-bogdan-iii",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "rez-2001"
+      ],
+      "evidence": "“Radu cel Frumos”, p. 107, scan leaf 52 identifies Bogdan III as Ștefan cel Mare’s son by Maria Voichița."
+    },
+    {
+      "parent_id": "synthetic-dan-i",
+      "child_id": "synthetic-dan-ii",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "rez-2001"
+      ],
+      "evidence": "“Dan II”, p. 87, scan leaf 42 identifies him as Dan I’s son in the discussion of the Byzantine historian Doukas."
+    },
+    {
+      "parent_id": "synthetic-dan-ii",
+      "child_id": "synthetic-basarab-ii",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "rez-2001"
+      ],
+      "evidence": "“Basarab II”, p. 95, scan leaf 46. Rezachevici cites the Hungarian king’s record of 17 April 1443 naming Basarab son of the late Voivode Dan, identified here as Dan II."
+    },
+    {
+      "parent_id": "synthetic-basarab-ii",
+      "child_id": "synthetic-basarab-cel-tanar",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "rez-2001"
+      ],
+      "evidence": "“Basarab cel Tânăr Țepeluș”, scan leaf 54, opening. Rezachevici identifies his father as Basarab II and his grandfather as Dan II."
+    },
+    {
+      "parent_id": "synthetic-basarab-cel-tanar",
+      "child_id": "synthetic-danciu-pretender",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "rez-2001"
+      ],
+      "evidence": "“Mihnea cel Rău”, scan leaf 66, account of the 1510 assassination. Rezachevici identifies the rival claimant Danciu as son of Basarab cel Tânăr Țepeluș."
+    },
+    {
+      "parent_id": "synthetic-dan-ii",
+      "child_id": "synthetic-danciu-elder",
+      "kind": "biological",
+      "status": "supported",
+      "parent_role": "father",
+      "sources": [
+        "rez-2001"
+      ],
+      "evidence": "“Vladislav II”, p. 98, scan leaf 48, and “Basarab Laiotă”, scan leaf 53. Rezachevici identifies this elder Dan (Danciu), dead by 1440, as a son of Dan II. The question of Vladislav’s father is recorded separately."
+    },
+    {
+      "parent_id": "synthetic-dan-ii",
+      "child_id": "synthetic-vladislav-ii",
+      "kind": "biological",
+      "status": "uncertain",
+      "parent_role": "father",
+      "sources": [
+        "rez-2001"
+      ],
+      "evidence": "“Vladislav II”, p. 98, scan leaf 48. Rezachevici records the common older attribution of direct fatherhood to Dan II and explicitly rejects it. Under this reading Vladislav II and Vlad III are second cousins through Radu I.",
+      "alternative_group": "vladislav-ii-parentage"
+    },
+    {
+      "parent_id": "synthetic-danciu-elder",
+      "child_id": "synthetic-vladislav-ii",
+      "kind": "biological",
+      "status": "uncertain",
+      "parent_role": "father",
+      "sources": [
+        "rez-2001"
+      ],
+      "evidence": "“Vladislav II”, p. 98, scan leaf 48, and “Basarab Laiotă”, scan leaf 53. Rezachevici favors Danciu as the father, making Dan II the paternal grandfather. Vladislav II would be a second cousin once removed of Vlad III.",
+      "alternative_group": "vladislav-ii-parentage"
+    }
+  ],
+  "sources": [
+    {
+      "id": "rez-2001",
+      "title": "Constantin Rezachevici, Cronologia critică a domnilor din Țara Românească și Moldova, vol. I (2001)",
+      "url": "https://archive.org/details/rezachevici-constantin-cronologia-critica-a-domnilor-din-moldova-si-tara-romaneasca-scan",
+      "locator": "Editura Enciclopedică, ISBN 973-45-0387-1. Entry headings and zero-based scan leaf numbers are given with the claims."
+    },
+    {
+      "id": "fmg-wallachia",
+      "title": "Charles Cawley, Medieval Lands, Hungary, “Voivodes of Wallachia”",
+      "url": "https://fmg.ac/Projects/MedLands/HUNGARY.htm",
+      "locator": "Subsection “Voivodes of Wallachia”, entries for Ioan Bassaraba, Nicola Alexandru and Radu Bassaraba. The compiler identifies this as an outline reconstruction."
+    },
+    {
+      "id": "britannica-vlad",
+      "title": "Encyclopaedia Britannica, “Vlad the Impaler”",
+      "url": "https://www.britannica.com/biography/Vlad-the-Impaler",
+      "locator": "“What was Vlad the Impaler’s childhood like?” and opening biographical paragraphs."
+    },
+    {
+      "id": "szilagyi-nagy-2022",
+      "title": "Rita Emőke Szilágyi and Levente Nagy, “Câteva date noi despre genealogia familiilor Olahus, Hunyadi și Dracula (Vlad Țepeș)”",
+      "url": "https://real.mtak.hu/158964/1/x05LeventeNagy_FamiliileOlahusHuniadisiDracula.pdf",
+      "locator": "Studii și Materiale de Istorie Medie 40 (2022), pp. 125–164. The authors compare records and competing interpretations of ancestry."
+    },
+    {
+      "id": "de-radu-cel-mare",
+      "title": "Dicționar enciclopedic, “Radu cel Mare”",
+      "url": "https://dexonline.ro/definitie/Radu%20cel%20Mare",
+      "locator": "Biographical definition attributed to DE, first two sentences."
+    },
+    {
+      "id": "de-radu-afumati",
+      "title": "Dicționar enciclopedic, “Radu de la Afumați”",
+      "url": "https://dexonline.ro/definitie/Radu%20de%20la%20Afuma%C8%9Bi",
+      "locator": "Biographical definition attributed to DE, entry opening."
+    },
+    {
+      "id": "drh-b-vi",
+      "title": "Documenta Romaniae Historica, B. Țara Românească, vol. VI (1566–1570), Editura Academiei, Bucharest, 1985",
+      "url": "https://iini.ro/sites/default/files/Gabriela/DRH/documenta-romaniae-historica-b-tara-romaneasca-VI_1985_1566-1570.pdf",
+      "locator": "Nos. 234–236, printed pp. 287–291. No. 234 is dated 8 October 1570. The editors date nos. 235–236 within the interval after 8 October 1570 to 7 August 1574. Romanian translations on PDF pp. 316, 318 and 319."
+    }
+  ]
+}
