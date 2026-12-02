@@ -1,0 +1,213 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Project Dacia synthetic demo API",
+    "version": "0.1.0",
+    "description": "Provisional PRO-6 / WP-01 contract for the local read-only synthetic demo."
+  },
+  "servers": [
+    { "url": "http://127.0.0.1:8100", "description": "Default Docker Compose API address" },
+    { "url": "http://127.0.0.1:8080", "description": "Default native API address" }
+  ],
+  "paths": {
+    "/healthz": {
+      "get": {
+        "operationId": "getLiveness",
+        "summary": "Check API process liveness",
+        "responses": {
+          "200": { "$ref": "#/components/responses/Live" }
+        }
+      },
+      "head": {
+        "operationId": "headLiveness",
+        "summary": "Check API process liveness without a response body",
+        "responses": {
+          "200": { "$ref": "#/components/responses/HeadOk" }
+        }
+      }
+    },
+    "/api/healthz": {
+      "get": {
+        "operationId": "getApiLiveness",
+        "summary": "Check API process liveness via the API prefix",
+        "responses": {
+          "200": { "$ref": "#/components/responses/Live" }
+        }
+      },
+      "head": {
+        "operationId": "headApiLiveness",
+        "summary": "Check API process liveness via the API prefix without a response body",
+        "responses": {
+          "200": { "$ref": "#/components/responses/HeadOk" }
+        }
+      }
+    },
+    "/readyz": {
+      "get": {
+        "operationId": "getReadiness",
+        "summary": "Check PostgreSQL-backed demo readiness",
+        "responses": {
+          "200": { "$ref": "#/components/responses/Ready" },
+          "503": { "$ref": "#/components/responses/Unready" }
+        }
+      },
+      "head": {
+        "operationId": "headReadiness",
+        "summary": "Check PostgreSQL-backed demo readiness without a response body",
+        "responses": {
+          "200": { "$ref": "#/components/responses/HeadOk" },
+          "503": { "$ref": "#/components/responses/HeadUnavailable" }
+        }
+      }
+    },
+    "/api/readyz": {
+      "get": {
+        "operationId": "getApiReadiness",
+        "summary": "Check PostgreSQL-backed demo readiness via the API prefix",
+        "responses": {
+          "200": { "$ref": "#/components/responses/Ready" },
+          "503": { "$ref": "#/components/responses/Unready" }
+        }
+      },
+      "head": {
+        "operationId": "headApiReadiness",
+        "summary": "Check PostgreSQL-backed demo readiness via the API prefix without a response body",
+        "responses": {
+          "200": { "$ref": "#/components/responses/HeadOk" },
+          "503": { "$ref": "#/components/responses/HeadUnavailable" }
+        }
+      }
+    },
+    "/api/v1/demo/pedigree": {
+      "get": {
+        "operationId": "getDemoPedigree",
+        "summary": "Read the generated synthetic pedigree from PostgreSQL",
+        "responses": {
+          "200": { "$ref": "#/components/responses/Pedigree" },
+          "503": { "$ref": "#/components/responses/PedigreeUnavailable" }
+        }
+      },
+      "head": {
+        "operationId": "headDemoPedigree",
+        "summary": "Check whether the synthetic pedigree is available without a response body",
+        "responses": {
+          "200": { "$ref": "#/components/responses/HeadOk" },
+          "503": { "$ref": "#/components/responses/HeadUnavailable" }
+        }
+      }
+    }
+  },
+  "components": {
+    "responses": {
+      "Live": {
+        "description": "The API process responds to requests.",
+        "content": {
+          "application/json": { "schema": { "$ref": "#/components/schemas/HealthyStatus" } }
+        }
+      },
+      "Ready": {
+        "description": "PostgreSQL returned the canonical synthetic pedigree.",
+        "content": {
+          "application/json": { "schema": { "$ref": "#/components/schemas/HealthyStatus" } }
+        }
+      },
+      "Unready": {
+        "description": "PostgreSQL could not supply the canonical synthetic pedigree.",
+        "content": {
+          "application/json": { "schema": { "$ref": "#/components/schemas/UnavailableStatus" } }
+        }
+      },
+      "Pedigree": {
+        "description": "The generated demo pedigree persisted in PostgreSQL.",
+        "content": {
+          "application/json": { "schema": { "$ref": "#/components/schemas/SyntheticPedigree" } }
+        }
+      },
+      "PedigreeUnavailable": {
+        "description": "PostgreSQL could not supply the canonical synthetic pedigree.",
+        "content": {
+          "application/json": { "schema": { "$ref": "#/components/schemas/DemoPedigreeUnavailable" } }
+        }
+      },
+      "HeadOk": {
+        "description": "The corresponding GET would succeed. The body is empty."
+      },
+      "HeadUnavailable": {
+        "description": "The corresponding GET would return HTTP 503. The body is empty."
+      }
+    },
+    "schemas": {
+      "HealthyStatus": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["service", "status", "mode"],
+        "properties": {
+          "service": { "const": "project-dacia-api" },
+          "status": { "const": "ok" },
+          "mode": { "const": "synthetic-development" }
+        }
+      },
+      "UnavailableStatus": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["service", "status", "mode"],
+        "properties": {
+          "service": { "const": "project-dacia-api" },
+          "status": { "const": "unavailable" },
+          "mode": { "const": "synthetic-development" }
+        }
+      },
+      "DemoPedigreeUnavailable": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["code", "message"],
+        "properties": {
+          "code": { "const": "demo_pedigree_unavailable" },
+          "message": { "const": "The synthetic pedigree is unavailable." }
+        }
+      },
+      "SyntheticPedigree": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["synthetic", "schema", "persons", "relationships"],
+        "properties": {
+          "synthetic": { "const": true },
+          "schema": { "const": "draft-fixture-1" },
+          "persons": {
+            "type": "array",
+            "minItems": 1,
+            "items": { "$ref": "#/components/schemas/Person" }
+          },
+          "relationships": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": { "$ref": "#/components/schemas/Relationship" }
+          }
+        }
+      },
+      "PersonId": {
+        "type": "string",
+        "pattern": "^synthetic-[a-z0-9-]+$"
+      },
+      "Person": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "$ref": "#/components/schemas/PersonId" },
+          "label": { "type": "string", "pattern": "\\S" }
+        }
+      },
+      "Relationship": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["parent_id", "child_id", "kind"],
+        "properties": {
+          "parent_id": { "$ref": "#/components/schemas/PersonId" },
+          "child_id": { "$ref": "#/components/schemas/PersonId" },
+          "kind": { "const": "biological" }
+        }
+      }
+    }
+  }
+}

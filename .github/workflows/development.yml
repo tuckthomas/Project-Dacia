@@ -38,12 +38,13 @@ jobs:
         run: |
           python3 -m venv "$RUNNER_TEMP/browser-tests"
           source "$RUNNER_TEMP/browser-tests/bin/activate"
-          pip install -r tests/web/requirements.txt
+          pip install -r tests/web/requirements.txt -r tests/api_contract/requirements.txt
           playwright install --with-deps chromium
           cargo build --workspace --locked
           target/debug/dacia-api &
           npm --prefix apps/web run dev -- --host 127.0.0.1 --strictPort &
           curl --fail --retry 20 --retry-delay 1 --retry-all-errors http://127.0.0.1:5173/api/readyz
+          python3 tests/api_contract/verify.py --base-url http://127.0.0.1:8101
           python3 -m unittest discover -s tests/web -v
       - name: Generate a source dependency inventory
         run: bash scripts/sbom.sh > "$RUNNER_TEMP/project-dacia.spdx.json"

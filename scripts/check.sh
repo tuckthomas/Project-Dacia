@@ -16,3 +16,5 @@ npm --prefix apps/web test
 python3 -B -m unittest discover -s tests/science -v
 python3 -B -m unittest discover -s prototypes/markers -v
 python3 -B -m unittest discover -s prototypes/consent -v
+python3 -B -m unittest discover -s engines/adapters -p 'test_discover.py' -v
+python3 -B -m unittest discover -s tests/distribution -v
