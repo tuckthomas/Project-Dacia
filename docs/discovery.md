@@ -7,7 +7,7 @@
 - [x] Standalone platform, not an extension of existing genealogy software.
 - [x] Private repository now; owner intends public release no earlier than early beta, with explicit release approval.
 - [x] Initial genealogy reconstruction objective and pilot outlined in the master plan. Do not introduce actual family data into this repo.
-- [x] Work package backlog and agent operating instructions initialized.
+- [x] Work package backlog and agent operating instructions initialized; [Linear project](https://linear.app/project-dacia/project/project-dacia-4915ffa890e9) is authoritative for issue status, dependencies and milestones. WP-00: [PRO-5](https://linear.app/project-dacia/issue/PRO-5/wp-00-discovery-and-architecture-approval).
 - [ ] Approve architecture and interface contracts (ADR-001–015).
 - [ ] Approve canonical build/coordinate maps, initial marker policy and reference licenses.
 - [ ] Approve deployment/network model, hardware budget, privacy/key/retention strategy, license and independent validation protocol.
