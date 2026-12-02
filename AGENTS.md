@@ -9,10 +9,17 @@ Build an independent, self-hosted genetic genealogy and ancestral genome reconst
 - **No real genetic data, pedigree identifiers, family records, secrets or private test files in Git, hosted CI, model prompts, external services or logs.** Use generated synthetic fixtures only. Do not enable actual uploads until G2, sample-specific authorization and private deployment approval.
 - No medical, forensic identity, or paternity determinations; do not submit reconstructed genotypes as measured commercial tests.
 
+## Work tracking and source of truth
+- [Linear Project Dacia](https://linear.app/project-dacia/project/project-dacia-4915ffa890e9) is authoritative for issue status, dependencies, milestones, priorities, assignments and agent handoffs. GitHub is authoritative for code, PRs, test evidence and versioned specs.
+- Consult [docs/backlog.md](docs/backlog.md) for the WP-to-PRO mapping. Before work, read the corresponding Linear issue, its blockers and milestone. Create subtasks in Linear, not duplicate GitHub issues. Existing GitHub issues are historical cross-references.
+- Include the Linear identifier and stable WP ID in new branch names, commits and PR descriptions (e.g. `PRO-6/wp-01-bootstrap`, `PRO-6 WP-01: ...`). Use a non-closing reference such as `Refs PRO-6` until independent acceptance; do not use automatic closure before gate evidence.
+- Record actual progress, PR links, test results and blockers in Linear. Review and reconcile manually until native GitHub synchronization is installed and verified. Do not assume merging a PR passes a scientific or security gate.
+- No real genetic data, family identifiers, credentials or private samples in Linear. Do not change workspace or repository access without approval.
+
 ## Start here
 1. Read [master plan](docs/plan.md), [issue backlog](docs/backlog.md), [discovery register](docs/discovery.md), and [ADR register](docs/adr/README.md).
 2. Inspect the linked work package, requirements, owner role, prerequisites, acceptance tests and relevant gates. Do not treat a checkbox or proposal as evidence of completion.
-3. Use branch `wp-XX/short-description`, small reviewable changes and a PR referencing the work-package issue. Work in parallel only on non-conflicting paths or documented interfaces; coordinate shared contracts/migrations with the lead.
+3. Use branch `PRO-N/wp-XX-short-description`, small reviewable changes and a PR referencing the Linear and work-package identifiers. Work in parallel only on non-conflicting paths or documented interfaces; coordinate shared contracts/migrations with the lead.
 4. Follow the plan §7 assignment and handoff templates. Include allowed paths, inputs, outputs, security restrictions, review role, stop conditions and dependencies.
 5. Record commands actually executed, pass/fail results, exact dependency revisions, reproducible seeds, limitations and artifacts. If tests cannot run, say so. Never self-certify scientific or security acceptance.
 6. Lead agent integrates changes only after applicable prerequisites and independent review. Do not close issues or tick gates based solely on code being present.
