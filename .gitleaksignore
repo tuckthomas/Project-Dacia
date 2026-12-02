@@ -1,0 +1,5 @@
+# Public HAPI2 revision and verified SHA-256 digests from the Olt simulation.
+a338636708073344d8be07d4de8e62bb94511eec:experiments/linked-family-comparison/olt/recap/ibd/summary.json:generic-api-key:8
+a338636708073344d8be07d4de8e62bb94511eec:experiments/linked-family-comparison/olt/recap/receipts.json:generic-api-key:4
+a338636708073344d8be07d4de8e62bb94511eec:experiments/linked-family-comparison/olt/recap/receipts.json:generic-api-key:521
+a338636708073344d8be07d4de8e62bb94511eec:experiments/linked-family-comparison/olt/recap/receipts.json:generic-api-key:537
