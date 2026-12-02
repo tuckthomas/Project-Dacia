@@ -45,6 +45,15 @@ services:
     environment:
       DACIA_API_TARGET: http://api:8080
     ports: ["127.0.0.1:5173:5173"]
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:5173/api/readyz').then(async r => process.exit(r.ok && (await r.json()).status === 'ok' ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 3s
+      timeout: 3s
+      retries: 15
     depends_on:
       api:
         condition: service_healthy

@@ -1,6 +1,7 @@
 name: Synthetic development
 on:
   push:
+    branches: [main]
   pull_request:
 permissions:
   contents: read
@@ -28,6 +29,21 @@ jobs:
         env:
           DATABASE_URL: postgresql://postgres@127.0.0.1:5432/postgres
         run: bash scripts/check.sh
+      - name: Test the isolated pedigree schema
+        env:
+          PGUSER: postgres
+          PGHOST: 127.0.0.1
+          PGDATABASE: postgres
+        run: |
+          createdb pedigree_trial
+          export PGDATABASE=pedigree_trial
+          psql -X -v ON_ERROR_STOP=1 -f prototypes/pedigree/apply.sql
+          psql -X -v ON_ERROR_STOP=1 -f prototypes/pedigree/test.sql
+          python3 prototypes/pedigree/test_concurrency.py
+          psql -X -v ON_ERROR_STOP=1 -f prototypes/pedigree/rollback.sql
+          test "$(psql -X -Atc "SELECT to_regnamespace('pedigree_draft') IS NULL")" = t
+          psql -X -v ON_ERROR_STOP=1 -f prototypes/pedigree/apply.sql
+          psql -X -v ON_ERROR_STOP=1 -f prototypes/pedigree/test.sql
       - name: Audit locked dependencies and scan commits
         run: bash scripts/audit.sh
       - name: Exercise the desktop and mobile workflows

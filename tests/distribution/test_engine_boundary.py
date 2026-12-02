@@ -22,6 +22,12 @@ RECAP_BLOBS = {
     16937: "85af80107611faecacc940362f8fc1777329b70ad29dc184bcf4b64de36d4a1d",
     34055: "78f27ffee49b740445eae0f3a9ce29d6d4fab42fcc9ceb866bf0ef2bdacb068b",
 }
+# Git tree IDs cover all indexed paths without opening scientific data files.
+RECAP_GIT_BLOBS = {
+    b"7bd4ee2d490af9867b666ebad920c7d07a569a06",
+    b"cfdc0c2af0e4fa6947cbe49bfb43df63eb696c69",
+    b"74668b9af96754329a3e7d6ee33c59b5339425aa",
+}
 
 
 def bundled_engine(path):
@@ -53,7 +59,7 @@ def forbidden_declaration(path, content):
         if build_or_dependency_file(path):
             return True
         if re.search(r"\b(curl|wget|git\s+clone|pip3?\s+install|cargo\s+add|npm\s+install|"
-                     r"apt(?:-get)?\s+install|urlopen|urlretrieve|requests\.get)\b", line, re.I):
+                     r"apt(?:-get)?\s+install|urlopen|urlretrieve|requests\.get|fetch)\b", line, re.I):
             return True
         if re.search(r"rustc-link|#\[link\(|-l(?:genetio|hapi2)|#include\s|^\s*import\s|^\s*from\s", line, re.I):
             return True
@@ -97,6 +103,11 @@ class DistributionBoundaryTests(unittest.TestCase):
         self.assertEqual(entries["hapi-recap"]["licenses"][0]["license_id"], "LicenseRef-23andMe-HAPI-RECAP")
 
     def test_project_files_and_packaging(self):
+        indexed = subprocess.check_output(["git", "ls-files", "--stage", "-z"], cwd=ROOT)
+        for record in indexed.split(b"\0"):
+            if record:
+                header = record.split(b"\t", 1)[0]
+                self.assertNotIn(header.split()[1], RECAP_GIT_BLOBS)
         listed = subprocess.check_output(
             ["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"], cwd=ROOT)
         violations = []
@@ -121,7 +132,8 @@ class DistributionBoundaryTests(unittest.TestCase):
                 if digest and hashlib.sha256(file.read_bytes()).hexdigest() == digest:
                     violations.append(f"verbatim upstream asset: {path}")
             if (len(path.parts) == 1 or path.parts[0] in SHIP_DIRS) and (
-                build_or_dependency_file(path) or path.suffix in {".sh", ".rs", ".cc", ".c", ".py", ".yml", ".yaml"}
+                build_or_dependency_file(path) or path.suffix in {
+                    ".sh", ".rs", ".cc", ".c", ".py", ".yml", ".yaml", ".js", ".ts", ".tsx", ".jsx"}
             ):
                 if forbidden_declaration(path, file.read_text(encoding="utf-8", errors="replace")):
                     violations.append(f"engine dependency, link or acquisition: {path}")
@@ -134,6 +146,7 @@ class DistributionBoundaryTests(unittest.TestCase):
         for name, contents in (("Dockerfile", "RUN pip install AlphaPeel"),
                                ("build.rs", 'println!("cargo:rustc-link-lib=static=genetio")'),
                                ("script.sh", "git clone https://github.com/williamslab/hapi-recap"),
+                               ("page.ts", 'fetch("https://example.invalid/hapi2")'),
                                ("main.rs", '#[link(name="genetio")]')):
             self.assertTrue(forbidden_declaration(Path(name), contents))
         self.assertFalse(forbidden_declaration(Path("source.py"), '# Read HAPI2 notices.'))
