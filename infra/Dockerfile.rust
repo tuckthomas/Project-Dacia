@@ -2,6 +2,7 @@
 FROM rust:1.90-bookworm
 RUN useradd --create-home --uid 10001 dacia
 WORKDIR /app
+RUN chown dacia:dacia /app
 COPY --chown=dacia:dacia Cargo.toml ./
 COPY --chown=dacia:dacia apps/api ./apps/api
 COPY --chown=dacia:dacia apps/worker ./apps/worker
