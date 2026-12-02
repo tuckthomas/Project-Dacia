@@ -1,24 +1,64 @@
-# WP-01 candidate development environment
+# Local development
 
-**Draft / synthetic-only. G0 and G1 remain blocked.** These files establish the initial topology, not a validated release. The API exposes a liveness endpoint only; the worker is intentionally idle; PostgreSQL is not yet connected to application code. There is no authentication, queue, upload, inference or genotype storage implementation. Do not expose the stack beyond local development.
+This is a synthetic-only development stack. Docker Compose runs PostgreSQL, the API, Vite, and an idle worker. The API uses the checked-in generated synthetic pedigree JSON (also compiled into the API binary) and persists its demo copy in PostgreSQL. The worker does not consume jobs or perform genetic processing. There is no authentication or real-data workflow; do not expose this stack beyond local development.
 
-## Candidate tools
-Rust 1.90, Node 22, PostgreSQL 17, Docker Compose v2. Versions/image tags are proposals, not verified pins. WP-00/01 must confirm compatible exact versions, generate and review lockfiles, audit licenses and vulnerabilities, and pin image digests.
+## Compose quickstart
 
-## Local launch (pending clean-host verification)
-1. Check out the WP-01 branch.
-2. Copy .env.example to .env and set a unique local-only POSTGRES_PASSWORD; never commit it.
-3. Run `docker compose config --quiet`, then `docker compose up --build`.
-4. Open http://127.0.0.1:5173; request http://127.0.0.1:8080/healthz.
-5. Stop with `docker compose down`. Do not use volume deletion against anything except a verified disposable synthetic environment.
+Requirements: Docker with Compose v2 and Python 3.
 
-Without Docker: install candidate toolchains; run `cargo run -p dacia-api`; in another shell run `cd apps/web && npm install && npm run dev`. Install dependencies locally, review the resulting lockfiles before committing. Run `bash scripts/check.sh` after dependencies are installed. The synthetic pedigree generator emits fictional labels only to stdout: `python3 scripts/generate_synthetic_pedigree.py`.
+From the repository root:
 
-## Pending evidence / tasks
-- [ ] Run formatter, Clippy, Rust tests, frontend typecheck and production build.
-- [ ] Generate reviewed Cargo.lock and package-lock.json; enforce locked installs and reproducible CI.
-- [ ] Add SQLx persistence/migration harness, DB readiness, durable queue and worker isolation after contracts are approved.
-- [ ] Verify Compose build, API and web smoke tests, restart, failed migration and rollback.
-- [ ] Add dependency audit, secret scanning, CI and SBOM. Do not configure secrets or hosted real-data tests.
-- [ ] Verify production security (G2) separately: TLS, access, encryption, consent, backup/restore, isolated workers.
-- [ ] Independent reviewer confirms acceptance before merging; no gate is passed by scaffold alone.
+```sh
+bash scripts/dev.sh
+```
+
+On first run, the script creates a mode-0600 local `.env` with a random password if `.env` does not exist, validates Compose configuration, builds and starts the services, then checks the UI and API through Vite's `/api` proxy with `scripts/check_demo.py`. It does not print the password. Keep `.env` untracked and do not copy its contents into logs or messages.
+
+For Codex Cloud or another HTTPS-inspecting Linux build environment with the system CA bundle at `/etc/ssl/certs/ca-certificates.crt`, use:
+
+```sh
+DACIA_BUILD_CA_FILE=/etc/ssl/certs/ca-certificates.crt bash scripts/dev.sh
+```
+
+The bundle is passed to image build steps as a BuildKit secret; it is not copied into the images. For local verification, `scripts/dev.sh` runs `scripts/check_demo.py` through the Vite proxy; `bash scripts/check.sh` runs the repository's Rust and web checks.
+
+Open <http://127.0.0.1:5173>. The API is published on <http://127.0.0.1:8100> by default; for example, <http://127.0.0.1:8100/readyz> reports database-backed readiness. The Vite proxy forwards `/api/*` to the API. Set `DACIA_API_PORT` in `.env` to change the host API port.
+
+Stop the stack with:
+
+```sh
+docker compose down
+```
+
+This preserves the disposable local database volume for the next run. Do not use `docker compose down -v` unless intentionally deleting that local development database.
+
+## Native API and web
+
+Requirements: Rust 1.90.0, Node.js 22, npm, and a local PostgreSQL database. Create a local development database and a role that can apply the demo migration. The ignored SQLx migration rollback test creates a disposable database, so its test role needs `CREATEDB`; use only a disposable development instance for that test.
+
+In one shell, set `DATABASE_URL` to the local database URL and start the API on port 8101:
+
+```sh
+DATABASE_URL='postgresql://<local-role>:<local-password>@127.0.0.1:5432/<local-database>' DACIA_BIND=127.0.0.1:8101 cargo run --locked -p dacia-api
+```
+
+Without `DACIA_BIND`, the native API defaults to `127.0.0.1:8080`. In another shell, install the locked web dependencies and start Vite with its proxy target set to the API address:
+
+```sh
+npm --prefix apps/web ci
+DACIA_API_TARGET=http://127.0.0.1:8101 npm --prefix apps/web run dev -- --host 127.0.0.1
+```
+
+The web app listens on port 5173 and proxies `/api` to the `DACIA_API_TARGET` value. Check it with:
+
+```sh
+python3 scripts/check_demo.py
+```
+
+`check_demo.py` validates the Vite page, readiness endpoint, and exact synthetic pedigree response through the proxy. Its default base URL is `http://127.0.0.1:5173`.
+
+## Checks and current limits
+
+Run `bash scripts/check.sh` for the fixture consistency check, Rust format/Clippy/tests, and web production build. The SQLx migration rollback integration test is ignored unless a `DATABASE_URL` is supplied; it needs `CREATEDB` and must target a disposable PostgreSQL instance.
+
+The current demo is not a completed application foundation: there is no authentication, uploads, genotype storage, inference, durable queue, or worker execution. A healthy API and successful demo check do not pass G0, G1, G2, or scientific validation gates. Production deployment and real-data use remain out of scope pending the required architecture, security, privacy, and validation reviews.
