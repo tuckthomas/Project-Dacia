@@ -1,0 +1,83 @@
+{
+  "n_seeds": 12,
+  "loci_per_seed": 112,
+  "n_evaluated": 1344,
+  "arms": {
+    "sparse": {
+      "complete": 67,
+      "complete_correct": 58,
+      "partial": 1209,
+      "partial_correct": 1185,
+      "unresolved": 68,
+      "complete_conditional_accuracy": 0.8656716417910447,
+      "partial_conditional_accuracy": 0.9801488833746899,
+      "complete_fraction": 0.04985119047619048,
+      "joint_correct_complete_fraction": 0.043154761904761904,
+      "posterior_accepted_allele_slots": 1343
+    },
+    "dense": {
+      "complete": 94,
+      "complete_correct": 63,
+      "partial": 1174,
+      "partial_correct": 1141,
+      "unresolved": 76,
+      "complete_conditional_accuracy": 0.6702127659574468,
+      "partial_conditional_accuracy": 0.9718909710391823,
+      "complete_fraction": 0.06994047619047619,
+      "joint_correct_complete_fraction": 0.046875,
+      "posterior_accepted_allele_slots": 1362
+    }
+  },
+  "paired_seed_delta": {
+    "complete": {
+      "min": -15,
+      "median": -1.0,
+      "mean": 2.25,
+      "max": 60,
+      "positive": 2,
+      "negative": 8,
+      "unchanged": 2
+    },
+    "complete_correct": {
+      "min": -10,
+      "median": -1.5,
+      "mean": 0.4166666666666667,
+      "max": 32,
+      "positive": 2,
+      "negative": 8,
+      "unchanged": 2
+    },
+    "partial": {
+      "min": -56,
+      "median": 1.5,
+      "mean": -2.9166666666666665,
+      "max": 13,
+      "positive": 7,
+      "negative": 5,
+      "unchanged": 0
+    },
+    "partial_correct": {
+      "min": -62,
+      "median": 0.5,
+      "mean": -3.6666666666666665,
+      "max": 15,
+      "positive": 6,
+      "negative": 5,
+      "unchanged": 1
+    },
+    "unresolved": {
+      "min": -4,
+      "median": 1.0,
+      "mean": 0.6666666666666666,
+      "max": 5,
+      "positive": 6,
+      "negative": 4,
+      "unchanged": 2
+    }
+  },
+  "complete_switches": {
+    "complete_gained": 69,
+    "complete_lost": 42,
+    "common_complete_disagree": 0
+  }
+}

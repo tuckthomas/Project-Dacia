@@ -1,0 +1,21 @@
+{
+  "independent_fresh_process": true,
+  "separately_regenerated_inputs": true,
+  "matching_arm_replicates": 24,
+  "matching_fields": [
+    "genotypes_sha256",
+    "map_sha256",
+    "pedigree_sha256",
+    "target_truth_sha256",
+    "raw_output_sha256",
+    "target_prediction_sha256"
+  ],
+  "byte_identical_result_sha256": {
+    "summary.json": "ff10b4d0ebee25581e18aabcaa801a4fd307badb7e0650e402d5c59935dccb21",
+    "per_seed.csv": "ecb427475d0db49e6fc8103ad0516b023de2d9cc3a9845b825ceb46e98d93977"
+  },
+  "replay_seconds": 23.93,
+  "replay_peak_rss_kib": 243928,
+  "sensitivity_input_and_truth_hash_checks": 96,
+  "primary_shared_observer_anchor_values_checked": 24192
+}

@@ -35,3 +35,5 @@ python3 -B -m unittest discover -s tests/wallachia -v
 ```
 
 Omit `--check` to regenerate the DNA reports and GEDCOM from the frozen inputs. To independently refresh the marker source, run `python3 fixtures/synthetic/wallachia/panel_source.py > /tmp/wallachia-markers.tsv` and compare the result with the committed catalog. [Test coverage](../../../tests/wallachia/README.md)
+
+The masked-target experiment traces what the 18 observed relatives establish about Vlad, then tests the effects of observing a third child, a mother or additional markers. [Experiment and reproducible results](../../../experiments/wallachia-evidence/README.md)

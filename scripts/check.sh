@@ -19,3 +19,4 @@ python3 -B -m unittest discover -s prototypes/consent -v
 python3 -B -m unittest discover -s engines/adapters -p 'test_discover.py' -v
 python3 -B -m unittest discover -s tests/distribution -v
 python3 -B -m unittest discover -s tests/wallachia -v
+python3 -B -m unittest discover -s experiments/wallachia-evidence/qa -v

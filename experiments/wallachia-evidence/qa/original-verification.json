@@ -1,0 +1,51 @@
+{
+  "controls": {
+    "all_no_anchor": {
+      "called": 70,
+      "correct": 70
+    },
+    "rotated": {
+      "called": 70,
+      "correct": 70
+    },
+    "rotated_no_anchor": {
+      "called": 70,
+      "correct": 70
+    },
+    "sons_no_anchor": {
+      "called": 70,
+      "correct": 70
+    },
+    "sons_only": {
+      "called": 71,
+      "correct": 70
+    },
+    "sons_removed": {
+      "called": 0,
+      "correct": 0
+    }
+  },
+  "model_errors": [
+    {
+      "logical_candidates": [
+        0,
+        1
+      ],
+      "marker": "rs73303335",
+      "model_alt_dosage": 1,
+      "model_probability": "0.999596",
+      "truth_alt_dosage": 0
+    }
+  ],
+  "states": {
+    "accepted_diploid": 70,
+    "accepted_partial": 1,
+    "catalog_diploid": 70,
+    "catalog_partial": 1563,
+    "catalog_unresolved": 831,
+    "comparable_diploid": 70,
+    "comparable_partial": 1559,
+    "comparable_unresolved": 823
+  },
+  "trace_rows_verified": 2464
+}

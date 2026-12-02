@@ -1,0 +1,4313 @@
+{
+  "cases": {
+    "1476": {
+      "arms": {
+        "baseline": {
+          "diploid_completeness": {
+            "denominator": 2452,
+            "numerator": 70,
+            "value": 0.028548123980424143
+          },
+          "diploid_concordance": {
+            "denominator": 70,
+            "numerator": 70,
+            "value": 1.0
+          },
+          "eligible_loci": 2452,
+          "full_panel_states": {
+            "diploid": 70,
+            "partial": 1563,
+            "unresolved": 831
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2452,
+            "numerator": 70,
+            "value": 0.028548123980424143
+          },
+          "partial_compatibility": {
+            "denominator": 1559,
+            "numerator": 1559,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 71,
+            "compared": 2452,
+            "correct": 70,
+            "correct_max": 1547,
+            "display_states": {
+              "direct_complete": 70,
+              "direct_partial": 1558,
+              "model_complete": 1,
+              "unresolved": 823
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 70,
+            "partial": 1559,
+            "unresolved": 823
+          },
+          "supported_copy_coverage": {
+            "denominator": 4904,
+            "numerator": 1699,
+            "value": 0.34645187601957583
+          },
+          "truth_loci": 2452
+        },
+        "child3": {
+          "diploid_completeness": {
+            "denominator": 2452,
+            "numerator": 212,
+            "value": 0.0864600326264274
+          },
+          "diploid_concordance": {
+            "denominator": 212,
+            "numerator": 212,
+            "value": 1.0
+          },
+          "eligible_loci": 2452,
+          "full_panel_states": {
+            "diploid": 213,
+            "partial": 1632,
+            "unresolved": 619
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2452,
+            "numerator": 212,
+            "value": 0.0864600326264274
+          },
+          "partial_compatibility": {
+            "denominator": 1629,
+            "numerator": 1629,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 214,
+            "compared": 2452,
+            "correct": 213,
+            "correct_max": 1672,
+            "display_states": {
+              "direct_complete": 212,
+              "direct_partial": 1627,
+              "model_complete": 2,
+              "unresolved": 611
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 212,
+            "partial": 1629,
+            "unresolved": 611
+          },
+          "supported_copy_coverage": {
+            "denominator": 4904,
+            "numerator": 2053,
+            "value": 0.4186378466557912
+          },
+          "truth_loci": 2452
+        },
+        "mother1": {
+          "diploid_completeness": {
+            "denominator": 2452,
+            "numerator": 127,
+            "value": 0.051794453507340944
+          },
+          "diploid_concordance": {
+            "denominator": 127,
+            "numerator": 127,
+            "value": 1.0
+          },
+          "eligible_loci": 2452,
+          "full_panel_states": {
+            "diploid": 127,
+            "partial": 1733,
+            "unresolved": 604
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2452,
+            "numerator": 127,
+            "value": 0.051794453507340944
+          },
+          "partial_compatibility": {
+            "denominator": 1729,
+            "numerator": 1729,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 127,
+            "compared": 2452,
+            "correct": 127,
+            "correct_max": 1627,
+            "display_states": {
+              "direct_complete": 127,
+              "direct_partial": 1729,
+              "model_complete": 0,
+              "unresolved": 596
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 127,
+            "partial": 1729,
+            "unresolved": 596
+          },
+          "supported_copy_coverage": {
+            "denominator": 4904,
+            "numerator": 1983,
+            "value": 0.4043637846655791
+          },
+          "truth_loci": 2452
+        },
+        "mother1_child3": {
+          "diploid_completeness": {
+            "denominator": 2452,
+            "numerator": 299,
+            "value": 0.12194127243066884
+          },
+          "diploid_concordance": {
+            "denominator": 299,
+            "numerator": 299,
+            "value": 1.0
+          },
+          "eligible_loci": 2452,
+          "full_panel_states": {
+            "diploid": 300,
+            "partial": 1675,
+            "unresolved": 489
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2452,
+            "numerator": 299,
+            "value": 0.12194127243066884
+          },
+          "partial_compatibility": {
+            "denominator": 1672,
+            "numerator": 1672,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 300,
+            "compared": 2452,
+            "correct": 299,
+            "correct_max": 1765,
+            "display_states": {
+              "direct_complete": 299,
+              "direct_partial": 1671,
+              "model_complete": 1,
+              "unresolved": 481
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 299,
+            "partial": 1672,
+            "unresolved": 481
+          },
+          "supported_copy_coverage": {
+            "denominator": 4904,
+            "numerator": 2270,
+            "value": 0.46288743882544864
+          },
+          "truth_loci": 2452
+        },
+        "mother2": {
+          "diploid_completeness": {
+            "denominator": 2452,
+            "numerator": 133,
+            "value": 0.054241435562805876
+          },
+          "diploid_concordance": {
+            "denominator": 133,
+            "numerator": 133,
+            "value": 1.0
+          },
+          "eligible_loci": 2452,
+          "full_panel_states": {
+            "diploid": 133,
+            "partial": 1739,
+            "unresolved": 592
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2452,
+            "numerator": 133,
+            "value": 0.054241435562805876
+          },
+          "partial_compatibility": {
+            "denominator": 1735,
+            "numerator": 1735,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 135,
+            "compared": 2452,
+            "correct": 134,
+            "correct_max": 1621,
+            "display_states": {
+              "direct_complete": 133,
+              "direct_partial": 1733,
+              "model_complete": 2,
+              "unresolved": 584
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 133,
+            "partial": 1735,
+            "unresolved": 584
+          },
+          "supported_copy_coverage": {
+            "denominator": 4904,
+            "numerator": 2001,
+            "value": 0.4080342577487765
+          },
+          "truth_loci": 2452
+        },
+        "mothers": {
+          "diploid_completeness": {
+            "denominator": 2452,
+            "numerator": 203,
+            "value": 0.08278955954323002
+          },
+          "diploid_concordance": {
+            "denominator": 203,
+            "numerator": 203,
+            "value": 1.0
+          },
+          "eligible_loci": 2452,
+          "full_panel_states": {
+            "diploid": 203,
+            "partial": 1773,
+            "unresolved": 488
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2452,
+            "numerator": 203,
+            "value": 0.08278955954323002
+          },
+          "partial_compatibility": {
+            "denominator": 1769,
+            "numerator": 1769,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 203,
+            "compared": 2452,
+            "correct": 203,
+            "correct_max": 1698,
+            "display_states": {
+              "direct_complete": 203,
+              "direct_partial": 1769,
+              "model_complete": 0,
+              "unresolved": 480
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 203,
+            "partial": 1769,
+            "unresolved": 480
+          },
+          "supported_copy_coverage": {
+            "denominator": 4904,
+            "numerator": 2175,
+            "value": 0.44351549755301795
+          },
+          "truth_loci": 2452
+        }
+      },
+      "comparison_mask_sha256": "c0b38eb640c56b28e67baadea93f8449cd9a5bff95f636e6782ad3fa88299e1d"
+    },
+    "22001": {
+      "arms": {
+        "baseline": {
+          "diploid_completeness": {
+            "denominator": 2455,
+            "numerator": 115,
+            "value": 0.04684317718940937
+          },
+          "diploid_concordance": {
+            "denominator": 115,
+            "numerator": 115,
+            "value": 1.0
+          },
+          "eligible_loci": 2455,
+          "full_panel_states": {
+            "diploid": 115,
+            "partial": 1537,
+            "unresolved": 812
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2455,
+            "numerator": 115,
+            "value": 0.04684317718940937
+          },
+          "partial_compatibility": {
+            "denominator": 1533,
+            "numerator": 1533,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 116,
+            "compared": 2455,
+            "correct": 115,
+            "correct_max": 1674,
+            "display_states": {
+              "direct_complete": 115,
+              "direct_partial": 1532,
+              "model_complete": 1,
+              "unresolved": 807
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 115,
+            "partial": 1533,
+            "unresolved": 807
+          },
+          "supported_copy_coverage": {
+            "denominator": 4910,
+            "numerator": 1763,
+            "value": 0.3590631364562118
+          },
+          "truth_loci": 2455
+        },
+        "child3": {
+          "diploid_completeness": {
+            "denominator": 2455,
+            "numerator": 244,
+            "value": 0.09938900203665987
+          },
+          "diploid_concordance": {
+            "denominator": 244,
+            "numerator": 244,
+            "value": 1.0
+          },
+          "eligible_loci": 2455,
+          "full_panel_states": {
+            "diploid": 244,
+            "partial": 1615,
+            "unresolved": 605
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2455,
+            "numerator": 244,
+            "value": 0.09938900203665987
+          },
+          "partial_compatibility": {
+            "denominator": 1611,
+            "numerator": 1611,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 245,
+            "compared": 2455,
+            "correct": 244,
+            "correct_max": 1765,
+            "display_states": {
+              "direct_complete": 244,
+              "direct_partial": 1610,
+              "model_complete": 1,
+              "unresolved": 600
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 244,
+            "partial": 1611,
+            "unresolved": 600
+          },
+          "supported_copy_coverage": {
+            "denominator": 4910,
+            "numerator": 2099,
+            "value": 0.4274949083503055
+          },
+          "truth_loci": 2455
+        },
+        "mother1": {
+          "diploid_completeness": {
+            "denominator": 2455,
+            "numerator": 185,
+            "value": 0.07535641547861507
+          },
+          "diploid_concordance": {
+            "denominator": 185,
+            "numerator": 185,
+            "value": 1.0
+          },
+          "eligible_loci": 2455,
+          "full_panel_states": {
+            "diploid": 185,
+            "partial": 1701,
+            "unresolved": 578
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2455,
+            "numerator": 185,
+            "value": 0.07535641547861507
+          },
+          "partial_compatibility": {
+            "denominator": 1697,
+            "numerator": 1697,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 186,
+            "compared": 2455,
+            "correct": 185,
+            "correct_max": 1739,
+            "display_states": {
+              "direct_complete": 185,
+              "direct_partial": 1696,
+              "model_complete": 1,
+              "unresolved": 573
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 185,
+            "partial": 1697,
+            "unresolved": 573
+          },
+          "supported_copy_coverage": {
+            "denominator": 4910,
+            "numerator": 2067,
+            "value": 0.4209775967413442
+          },
+          "truth_loci": 2455
+        },
+        "mother1_child3": {
+          "diploid_completeness": {
+            "denominator": 2455,
+            "numerator": 348,
+            "value": 0.14175152749490835
+          },
+          "diploid_concordance": {
+            "denominator": 348,
+            "numerator": 348,
+            "value": 1.0
+          },
+          "eligible_loci": 2455,
+          "full_panel_states": {
+            "diploid": 348,
+            "partial": 1640,
+            "unresolved": 476
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2455,
+            "numerator": 348,
+            "value": 0.14175152749490835
+          },
+          "partial_compatibility": {
+            "denominator": 1636,
+            "numerator": 1636,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 349,
+            "compared": 2455,
+            "correct": 348,
+            "correct_max": 1848,
+            "display_states": {
+              "direct_complete": 348,
+              "direct_partial": 1635,
+              "model_complete": 1,
+              "unresolved": 471
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 348,
+            "partial": 1636,
+            "unresolved": 471
+          },
+          "supported_copy_coverage": {
+            "denominator": 4910,
+            "numerator": 2332,
+            "value": 0.474949083503055
+          },
+          "truth_loci": 2455
+        },
+        "mother2": {
+          "diploid_completeness": {
+            "denominator": 2455,
+            "numerator": 192,
+            "value": 0.07820773930753565
+          },
+          "diploid_concordance": {
+            "denominator": 192,
+            "numerator": 192,
+            "value": 1.0
+          },
+          "eligible_loci": 2455,
+          "full_panel_states": {
+            "diploid": 192,
+            "partial": 1672,
+            "unresolved": 600
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2455,
+            "numerator": 192,
+            "value": 0.07820773930753565
+          },
+          "partial_compatibility": {
+            "denominator": 1668,
+            "numerator": 1668,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 192,
+            "compared": 2455,
+            "correct": 192,
+            "correct_max": 1729,
+            "display_states": {
+              "direct_complete": 192,
+              "direct_partial": 1668,
+              "model_complete": 0,
+              "unresolved": 595
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 192,
+            "partial": 1668,
+            "unresolved": 595
+          },
+          "supported_copy_coverage": {
+            "denominator": 4910,
+            "numerator": 2052,
+            "value": 0.41792260692464356
+          },
+          "truth_loci": 2455
+        },
+        "mothers": {
+          "diploid_completeness": {
+            "denominator": 2455,
+            "numerator": 286,
+            "value": 0.1164969450101833
+          },
+          "diploid_concordance": {
+            "denominator": 286,
+            "numerator": 286,
+            "value": 1.0
+          },
+          "eligible_loci": 2455,
+          "full_panel_states": {
+            "diploid": 286,
+            "partial": 1693,
+            "unresolved": 485
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2455,
+            "numerator": 286,
+            "value": 0.1164969450101833
+          },
+          "partial_compatibility": {
+            "denominator": 1689,
+            "numerator": 1689,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 287,
+            "compared": 2455,
+            "correct": 287,
+            "correct_max": 1810,
+            "display_states": {
+              "direct_complete": 286,
+              "direct_partial": 1688,
+              "model_complete": 1,
+              "unresolved": 480
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 286,
+            "partial": 1689,
+            "unresolved": 480
+          },
+          "supported_copy_coverage": {
+            "denominator": 4910,
+            "numerator": 2261,
+            "value": 0.4604887983706721
+          },
+          "truth_loci": 2455
+        }
+      },
+      "comparison_mask_sha256": "3d0e8319805a5de819219215c8458199d40d07f4d6e255e7bfc19f64cd1ca7d7"
+    },
+    "22002": {
+      "arms": {
+        "baseline": {
+          "diploid_completeness": {
+            "denominator": 2451,
+            "numerator": 119,
+            "value": 0.0485516115871073
+          },
+          "diploid_concordance": {
+            "denominator": 119,
+            "numerator": 119,
+            "value": 1.0
+          },
+          "eligible_loci": 2451,
+          "full_panel_states": {
+            "diploid": 119,
+            "partial": 1556,
+            "unresolved": 789
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2451,
+            "numerator": 119,
+            "value": 0.0485516115871073
+          },
+          "partial_compatibility": {
+            "denominator": 1556,
+            "numerator": 1556,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 121,
+            "compared": 2451,
+            "correct": 121,
+            "correct_max": 1554,
+            "display_states": {
+              "direct_complete": 119,
+              "direct_partial": 1554,
+              "model_complete": 2,
+              "unresolved": 776
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 119,
+            "partial": 1556,
+            "unresolved": 776
+          },
+          "supported_copy_coverage": {
+            "denominator": 4902,
+            "numerator": 1794,
+            "value": 0.3659730722154223
+          },
+          "truth_loci": 2451
+        },
+        "child3": {
+          "diploid_completeness": {
+            "denominator": 2451,
+            "numerator": 251,
+            "value": 0.10240718074255406
+          },
+          "diploid_concordance": {
+            "denominator": 251,
+            "numerator": 251,
+            "value": 1.0
+          },
+          "eligible_loci": 2451,
+          "full_panel_states": {
+            "diploid": 251,
+            "partial": 1616,
+            "unresolved": 597
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2451,
+            "numerator": 251,
+            "value": 0.10240718074255406
+          },
+          "partial_compatibility": {
+            "denominator": 1613,
+            "numerator": 1613,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 252,
+            "compared": 2451,
+            "correct": 252,
+            "correct_max": 1669,
+            "display_states": {
+              "direct_complete": 251,
+              "direct_partial": 1612,
+              "model_complete": 1,
+              "unresolved": 587
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 251,
+            "partial": 1613,
+            "unresolved": 587
+          },
+          "supported_copy_coverage": {
+            "denominator": 4902,
+            "numerator": 2115,
+            "value": 0.4314565483476132
+          },
+          "truth_loci": 2451
+        },
+        "mother1": {
+          "diploid_completeness": {
+            "denominator": 2451,
+            "numerator": 197,
+            "value": 0.08037535699714403
+          },
+          "diploid_concordance": {
+            "denominator": 197,
+            "numerator": 197,
+            "value": 1.0
+          },
+          "eligible_loci": 2451,
+          "full_panel_states": {
+            "diploid": 197,
+            "partial": 1693,
+            "unresolved": 574
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2451,
+            "numerator": 197,
+            "value": 0.08037535699714403
+          },
+          "partial_compatibility": {
+            "denominator": 1690,
+            "numerator": 1690,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 198,
+            "compared": 2451,
+            "correct": 198,
+            "correct_max": 1643,
+            "display_states": {
+              "direct_complete": 197,
+              "direct_partial": 1689,
+              "model_complete": 1,
+              "unresolved": 564
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 197,
+            "partial": 1690,
+            "unresolved": 564
+          },
+          "supported_copy_coverage": {
+            "denominator": 4902,
+            "numerator": 2084,
+            "value": 0.42513259893920846
+          },
+          "truth_loci": 2451
+        },
+        "mother1_child3": {
+          "diploid_completeness": {
+            "denominator": 2451,
+            "numerator": 342,
+            "value": 0.13953488372093023
+          },
+          "diploid_concordance": {
+            "denominator": 342,
+            "numerator": 342,
+            "value": 1.0
+          },
+          "eligible_loci": 2451,
+          "full_panel_states": {
+            "diploid": 342,
+            "partial": 1646,
+            "unresolved": 476
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2451,
+            "numerator": 342,
+            "value": 0.13953488372093023
+          },
+          "partial_compatibility": {
+            "denominator": 1642,
+            "numerator": 1642,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 343,
+            "compared": 2451,
+            "correct": 343,
+            "correct_max": 1755,
+            "display_states": {
+              "direct_complete": 342,
+              "direct_partial": 1641,
+              "model_complete": 1,
+              "unresolved": 467
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 342,
+            "partial": 1642,
+            "unresolved": 467
+          },
+          "supported_copy_coverage": {
+            "denominator": 4902,
+            "numerator": 2326,
+            "value": 0.474500203998368
+          },
+          "truth_loci": 2451
+        },
+        "mother2": {
+          "diploid_completeness": {
+            "denominator": 2451,
+            "numerator": 197,
+            "value": 0.08037535699714403
+          },
+          "diploid_concordance": {
+            "denominator": 197,
+            "numerator": 197,
+            "value": 1.0
+          },
+          "eligible_loci": 2451,
+          "full_panel_states": {
+            "diploid": 197,
+            "partial": 1677,
+            "unresolved": 590
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2451,
+            "numerator": 197,
+            "value": 0.08037535699714403
+          },
+          "partial_compatibility": {
+            "denominator": 1675,
+            "numerator": 1675,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 198,
+            "compared": 2451,
+            "correct": 198,
+            "correct_max": 1629,
+            "display_states": {
+              "direct_complete": 197,
+              "direct_partial": 1674,
+              "model_complete": 1,
+              "unresolved": 579
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 197,
+            "partial": 1675,
+            "unresolved": 579
+          },
+          "supported_copy_coverage": {
+            "denominator": 4902,
+            "numerator": 2069,
+            "value": 0.42207262341901264
+          },
+          "truth_loci": 2451
+        },
+        "mothers": {
+          "diploid_completeness": {
+            "denominator": 2451,
+            "numerator": 298,
+            "value": 0.12158302733578132
+          },
+          "diploid_concordance": {
+            "denominator": 298,
+            "numerator": 298,
+            "value": 1.0
+          },
+          "eligible_loci": 2451,
+          "full_panel_states": {
+            "diploid": 298,
+            "partial": 1682,
+            "unresolved": 484
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2451,
+            "numerator": 298,
+            "value": 0.12158302733578132
+          },
+          "partial_compatibility": {
+            "denominator": 1678,
+            "numerator": 1678,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 299,
+            "compared": 2451,
+            "correct": 299,
+            "correct_max": 1722,
+            "display_states": {
+              "direct_complete": 298,
+              "direct_partial": 1677,
+              "model_complete": 1,
+              "unresolved": 475
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 298,
+            "partial": 1678,
+            "unresolved": 475
+          },
+          "supported_copy_coverage": {
+            "denominator": 4902,
+            "numerator": 2274,
+            "value": 0.4638922888616891
+          },
+          "truth_loci": 2451
+        }
+      },
+      "comparison_mask_sha256": "9c41a1fdd57be58ff8d26cd8e975e32040a6260dbda31656a4b08a7abe0a6f44"
+    },
+    "22003": {
+      "arms": {
+        "baseline": {
+          "diploid_completeness": {
+            "denominator": 2453,
+            "numerator": 92,
+            "value": 0.03750509580105993
+          },
+          "diploid_concordance": {
+            "denominator": 92,
+            "numerator": 92,
+            "value": 1.0
+          },
+          "eligible_loci": 2453,
+          "full_panel_states": {
+            "diploid": 92,
+            "partial": 1532,
+            "unresolved": 840
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2453,
+            "numerator": 92,
+            "value": 0.03750509580105993
+          },
+          "partial_compatibility": {
+            "denominator": 1528,
+            "numerator": 1528,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 94,
+            "compared": 2453,
+            "correct": 93,
+            "correct_max": 1644,
+            "display_states": {
+              "direct_complete": 92,
+              "direct_partial": 1526,
+              "model_complete": 2,
+              "unresolved": 833
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 92,
+            "partial": 1528,
+            "unresolved": 833
+          },
+          "supported_copy_coverage": {
+            "denominator": 4906,
+            "numerator": 1712,
+            "value": 0.34896045658377495
+          },
+          "truth_loci": 2453
+        },
+        "child3": {
+          "diploid_completeness": {
+            "denominator": 2453,
+            "numerator": 231,
+            "value": 0.09417040358744394
+          },
+          "diploid_concordance": {
+            "denominator": 231,
+            "numerator": 231,
+            "value": 1.0
+          },
+          "eligible_loci": 2453,
+          "full_panel_states": {
+            "diploid": 231,
+            "partial": 1604,
+            "unresolved": 629
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2453,
+            "numerator": 231,
+            "value": 0.09417040358744394
+          },
+          "partial_compatibility": {
+            "denominator": 1600,
+            "numerator": 1600,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 233,
+            "compared": 2453,
+            "correct": 232,
+            "correct_max": 1727,
+            "display_states": {
+              "direct_complete": 231,
+              "direct_partial": 1598,
+              "model_complete": 2,
+              "unresolved": 622
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 231,
+            "partial": 1600,
+            "unresolved": 622
+          },
+          "supported_copy_coverage": {
+            "denominator": 4906,
+            "numerator": 2062,
+            "value": 0.42030167142274766
+          },
+          "truth_loci": 2453
+        },
+        "mother1": {
+          "diploid_completeness": {
+            "denominator": 2453,
+            "numerator": 177,
+            "value": 0.07215654300856095
+          },
+          "diploid_concordance": {
+            "denominator": 177,
+            "numerator": 177,
+            "value": 1.0
+          },
+          "eligible_loci": 2453,
+          "full_panel_states": {
+            "diploid": 177,
+            "partial": 1665,
+            "unresolved": 622
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2453,
+            "numerator": 177,
+            "value": 0.07215654300856095
+          },
+          "partial_compatibility": {
+            "denominator": 1661,
+            "numerator": 1661,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 178,
+            "compared": 2453,
+            "correct": 177,
+            "correct_max": 1711,
+            "display_states": {
+              "direct_complete": 177,
+              "direct_partial": 1660,
+              "model_complete": 1,
+              "unresolved": 615
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 177,
+            "partial": 1661,
+            "unresolved": 615
+          },
+          "supported_copy_coverage": {
+            "denominator": 4906,
+            "numerator": 2015,
+            "value": 0.4107215654300856
+          },
+          "truth_loci": 2453
+        },
+        "mother1_child3": {
+          "diploid_completeness": {
+            "denominator": 2453,
+            "numerator": 345,
+            "value": 0.14064410925397472
+          },
+          "diploid_concordance": {
+            "denominator": 345,
+            "numerator": 345,
+            "value": 1.0
+          },
+          "eligible_loci": 2453,
+          "full_panel_states": {
+            "diploid": 345,
+            "partial": 1613,
+            "unresolved": 506
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2453,
+            "numerator": 345,
+            "value": 0.14064410925397472
+          },
+          "partial_compatibility": {
+            "denominator": 1609,
+            "numerator": 1609,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 347,
+            "compared": 2453,
+            "correct": 346,
+            "correct_max": 1814,
+            "display_states": {
+              "direct_complete": 345,
+              "direct_partial": 1607,
+              "model_complete": 2,
+              "unresolved": 499
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 345,
+            "partial": 1609,
+            "unresolved": 499
+          },
+          "supported_copy_coverage": {
+            "denominator": 4906,
+            "numerator": 2299,
+            "value": 0.46860986547085204
+          },
+          "truth_loci": 2453
+        },
+        "mother2": {
+          "diploid_completeness": {
+            "denominator": 2453,
+            "numerator": 175,
+            "value": 0.07134121483897268
+          },
+          "diploid_concordance": {
+            "denominator": 175,
+            "numerator": 175,
+            "value": 1.0
+          },
+          "eligible_loci": 2453,
+          "full_panel_states": {
+            "diploid": 175,
+            "partial": 1677,
+            "unresolved": 612
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2453,
+            "numerator": 175,
+            "value": 0.07134121483897268
+          },
+          "partial_compatibility": {
+            "denominator": 1672,
+            "numerator": 1672,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 176,
+            "compared": 2453,
+            "correct": 176,
+            "correct_max": 1715,
+            "display_states": {
+              "direct_complete": 175,
+              "direct_partial": 1671,
+              "model_complete": 1,
+              "unresolved": 606
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 175,
+            "partial": 1672,
+            "unresolved": 606
+          },
+          "supported_copy_coverage": {
+            "denominator": 4906,
+            "numerator": 2022,
+            "value": 0.41214838972686507
+          },
+          "truth_loci": 2453
+        },
+        "mothers": {
+          "diploid_completeness": {
+            "denominator": 2453,
+            "numerator": 282,
+            "value": 0.11496127191194455
+          },
+          "diploid_concordance": {
+            "denominator": 282,
+            "numerator": 282,
+            "value": 1.0
+          },
+          "eligible_loci": 2453,
+          "full_panel_states": {
+            "diploid": 282,
+            "partial": 1679,
+            "unresolved": 503
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2453,
+            "numerator": 282,
+            "value": 0.11496127191194455
+          },
+          "partial_compatibility": {
+            "denominator": 1674,
+            "numerator": 1674,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 283,
+            "compared": 2453,
+            "correct": 283,
+            "correct_max": 1785,
+            "display_states": {
+              "direct_complete": 282,
+              "direct_partial": 1673,
+              "model_complete": 1,
+              "unresolved": 497
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 282,
+            "partial": 1674,
+            "unresolved": 497
+          },
+          "supported_copy_coverage": {
+            "denominator": 4906,
+            "numerator": 2238,
+            "value": 0.45617611088463106
+          },
+          "truth_loci": 2453
+        }
+      },
+      "comparison_mask_sha256": "fc336a45328008925824b6f255e156db718cdcdbd2e14ee91aacd8de7fcaab23"
+    },
+    "22004": {
+      "arms": {
+        "baseline": {
+          "diploid_completeness": {
+            "denominator": 2455,
+            "numerator": 118,
+            "value": 0.04806517311608961
+          },
+          "diploid_concordance": {
+            "denominator": 118,
+            "numerator": 118,
+            "value": 1.0
+          },
+          "eligible_loci": 2455,
+          "full_panel_states": {
+            "diploid": 118,
+            "partial": 1531,
+            "unresolved": 815
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2455,
+            "numerator": 118,
+            "value": 0.04806517311608961
+          },
+          "partial_compatibility": {
+            "denominator": 1525,
+            "numerator": 1525,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 119,
+            "compared": 2455,
+            "correct": 118,
+            "correct_max": 1557,
+            "display_states": {
+              "direct_complete": 118,
+              "direct_partial": 1524,
+              "model_complete": 1,
+              "unresolved": 812
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 118,
+            "partial": 1525,
+            "unresolved": 812
+          },
+          "supported_copy_coverage": {
+            "denominator": 4910,
+            "numerator": 1761,
+            "value": 0.3586558044806517
+          },
+          "truth_loci": 2455
+        },
+        "child3": {
+          "diploid_completeness": {
+            "denominator": 2455,
+            "numerator": 238,
+            "value": 0.09694501018329939
+          },
+          "diploid_concordance": {
+            "denominator": 238,
+            "numerator": 238,
+            "value": 1.0
+          },
+          "eligible_loci": 2455,
+          "full_panel_states": {
+            "diploid": 238,
+            "partial": 1613,
+            "unresolved": 613
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2455,
+            "numerator": 238,
+            "value": 0.09694501018329939
+          },
+          "partial_compatibility": {
+            "denominator": 1607,
+            "numerator": 1607,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 239,
+            "compared": 2455,
+            "correct": 238,
+            "correct_max": 1653,
+            "display_states": {
+              "direct_complete": 238,
+              "direct_partial": 1606,
+              "model_complete": 1,
+              "unresolved": 610
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 238,
+            "partial": 1607,
+            "unresolved": 610
+          },
+          "supported_copy_coverage": {
+            "denominator": 4910,
+            "numerator": 2083,
+            "value": 0.42423625254582487
+          },
+          "truth_loci": 2455
+        },
+        "mother1": {
+          "diploid_completeness": {
+            "denominator": 2455,
+            "numerator": 197,
+            "value": 0.08024439918533605
+          },
+          "diploid_concordance": {
+            "denominator": 197,
+            "numerator": 197,
+            "value": 1.0
+          },
+          "eligible_loci": 2455,
+          "full_panel_states": {
+            "diploid": 197,
+            "partial": 1680,
+            "unresolved": 587
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2455,
+            "numerator": 197,
+            "value": 0.08024439918533605
+          },
+          "partial_compatibility": {
+            "denominator": 1674,
+            "numerator": 1674,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 198,
+            "compared": 2455,
+            "correct": 197,
+            "correct_max": 1634,
+            "display_states": {
+              "direct_complete": 197,
+              "direct_partial": 1673,
+              "model_complete": 1,
+              "unresolved": 584
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 197,
+            "partial": 1674,
+            "unresolved": 584
+          },
+          "supported_copy_coverage": {
+            "denominator": 4910,
+            "numerator": 2068,
+            "value": 0.42118126272912426
+          },
+          "truth_loci": 2455
+        },
+        "mother1_child3": {
+          "diploid_completeness": {
+            "denominator": 2455,
+            "numerator": 339,
+            "value": 0.13808553971486762
+          },
+          "diploid_concordance": {
+            "denominator": 339,
+            "numerator": 339,
+            "value": 1.0
+          },
+          "eligible_loci": 2455,
+          "full_panel_states": {
+            "diploid": 339,
+            "partial": 1645,
+            "unresolved": 480
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2455,
+            "numerator": 339,
+            "value": 0.13808553971486762
+          },
+          "partial_compatibility": {
+            "denominator": 1639,
+            "numerator": 1639,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 340,
+            "compared": 2455,
+            "correct": 339,
+            "correct_max": 1751,
+            "display_states": {
+              "direct_complete": 339,
+              "direct_partial": 1638,
+              "model_complete": 1,
+              "unresolved": 477
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 339,
+            "partial": 1639,
+            "unresolved": 477
+          },
+          "supported_copy_coverage": {
+            "denominator": 4910,
+            "numerator": 2317,
+            "value": 0.4718940936863544
+          },
+          "truth_loci": 2455
+        },
+        "mother2": {
+          "diploid_completeness": {
+            "denominator": 2455,
+            "numerator": 207,
+            "value": 0.08431771894093687
+          },
+          "diploid_concordance": {
+            "denominator": 207,
+            "numerator": 207,
+            "value": 1.0
+          },
+          "eligible_loci": 2455,
+          "full_panel_states": {
+            "diploid": 207,
+            "partial": 1648,
+            "unresolved": 609
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2455,
+            "numerator": 207,
+            "value": 0.08431771894093687
+          },
+          "partial_compatibility": {
+            "denominator": 1642,
+            "numerator": 1642,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 207,
+            "compared": 2455,
+            "correct": 207,
+            "correct_max": 1636,
+            "display_states": {
+              "direct_complete": 207,
+              "direct_partial": 1642,
+              "model_complete": 0,
+              "unresolved": 606
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 207,
+            "partial": 1642,
+            "unresolved": 606
+          },
+          "supported_copy_coverage": {
+            "denominator": 4910,
+            "numerator": 2056,
+            "value": 0.41873727087576373
+          },
+          "truth_loci": 2455
+        },
+        "mothers": {
+          "diploid_completeness": {
+            "denominator": 2455,
+            "numerator": 314,
+            "value": 0.12790224032586558
+          },
+          "diploid_concordance": {
+            "denominator": 314,
+            "numerator": 314,
+            "value": 1.0
+          },
+          "eligible_loci": 2455,
+          "full_panel_states": {
+            "diploid": 314,
+            "partial": 1650,
+            "unresolved": 500
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2455,
+            "numerator": 314,
+            "value": 0.12790224032586558
+          },
+          "partial_compatibility": {
+            "denominator": 1644,
+            "numerator": 1644,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 314,
+            "compared": 2455,
+            "correct": 314,
+            "correct_max": 1727,
+            "display_states": {
+              "direct_complete": 314,
+              "direct_partial": 1644,
+              "model_complete": 0,
+              "unresolved": 497
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 314,
+            "partial": 1644,
+            "unresolved": 497
+          },
+          "supported_copy_coverage": {
+            "denominator": 4910,
+            "numerator": 2272,
+            "value": 0.46272912423625256
+          },
+          "truth_loci": 2455
+        }
+      },
+      "comparison_mask_sha256": "4e3fdf8eb46e4dcb6acc0fa654bf085fb05efcee0091b7a7577f2590c914a59d"
+    },
+    "22005": {
+      "arms": {
+        "baseline": {
+          "diploid_completeness": {
+            "denominator": 2455,
+            "numerator": 91,
+            "value": 0.03706720977596741
+          },
+          "diploid_concordance": {
+            "denominator": 91,
+            "numerator": 91,
+            "value": 1.0
+          },
+          "eligible_loci": 2455,
+          "full_panel_states": {
+            "diploid": 92,
+            "partial": 1583,
+            "unresolved": 789
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2455,
+            "numerator": 91,
+            "value": 0.03706720977596741
+          },
+          "partial_compatibility": {
+            "denominator": 1580,
+            "numerator": 1580,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 92,
+            "compared": 2455,
+            "correct": 92,
+            "correct_max": 1598,
+            "display_states": {
+              "direct_complete": 91,
+              "direct_partial": 1579,
+              "model_complete": 1,
+              "unresolved": 784
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 91,
+            "partial": 1580,
+            "unresolved": 784
+          },
+          "supported_copy_coverage": {
+            "denominator": 4910,
+            "numerator": 1762,
+            "value": 0.35885947046843175
+          },
+          "truth_loci": 2455
+        },
+        "child3": {
+          "diploid_completeness": {
+            "denominator": 2455,
+            "numerator": 208,
+            "value": 0.08472505091649694
+          },
+          "diploid_concordance": {
+            "denominator": 208,
+            "numerator": 208,
+            "value": 1.0
+          },
+          "eligible_loci": 2455,
+          "full_panel_states": {
+            "diploid": 210,
+            "partial": 1655,
+            "unresolved": 599
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2455,
+            "numerator": 208,
+            "value": 0.08472505091649694
+          },
+          "partial_compatibility": {
+            "denominator": 1651,
+            "numerator": 1651,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 209,
+            "compared": 2455,
+            "correct": 209,
+            "correct_max": 1680,
+            "display_states": {
+              "direct_complete": 208,
+              "direct_partial": 1650,
+              "model_complete": 1,
+              "unresolved": 596
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 208,
+            "partial": 1651,
+            "unresolved": 596
+          },
+          "supported_copy_coverage": {
+            "denominator": 4910,
+            "numerator": 2067,
+            "value": 0.4209775967413442
+          },
+          "truth_loci": 2455
+        },
+        "mother1": {
+          "diploid_completeness": {
+            "denominator": 2455,
+            "numerator": 175,
+            "value": 0.07128309572301425
+          },
+          "diploid_concordance": {
+            "denominator": 175,
+            "numerator": 175,
+            "value": 1.0
+          },
+          "eligible_loci": 2455,
+          "full_panel_states": {
+            "diploid": 176,
+            "partial": 1715,
+            "unresolved": 573
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2455,
+            "numerator": 175,
+            "value": 0.07128309572301425
+          },
+          "partial_compatibility": {
+            "denominator": 1710,
+            "numerator": 1710,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 175,
+            "compared": 2455,
+            "correct": 175,
+            "correct_max": 1658,
+            "display_states": {
+              "direct_complete": 175,
+              "direct_partial": 1710,
+              "model_complete": 0,
+              "unresolved": 570
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 175,
+            "partial": 1710,
+            "unresolved": 570
+          },
+          "supported_copy_coverage": {
+            "denominator": 4910,
+            "numerator": 2060,
+            "value": 0.4195519348268839
+          },
+          "truth_loci": 2455
+        },
+        "mother1_child3": {
+          "diploid_completeness": {
+            "denominator": 2455,
+            "numerator": 308,
+            "value": 0.12545824847250509
+          },
+          "diploid_concordance": {
+            "denominator": 308,
+            "numerator": 308,
+            "value": 1.0
+          },
+          "eligible_loci": 2455,
+          "full_panel_states": {
+            "diploid": 310,
+            "partial": 1678,
+            "unresolved": 476
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2455,
+            "numerator": 308,
+            "value": 0.12545824847250509
+          },
+          "partial_compatibility": {
+            "denominator": 1673,
+            "numerator": 1673,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 309,
+            "compared": 2455,
+            "correct": 309,
+            "correct_max": 1745,
+            "display_states": {
+              "direct_complete": 308,
+              "direct_partial": 1672,
+              "model_complete": 1,
+              "unresolved": 474
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 308,
+            "partial": 1673,
+            "unresolved": 474
+          },
+          "supported_copy_coverage": {
+            "denominator": 4910,
+            "numerator": 2289,
+            "value": 0.46619144602851326
+          },
+          "truth_loci": 2455
+        },
+        "mother2": {
+          "diploid_completeness": {
+            "denominator": 2455,
+            "numerator": 174,
+            "value": 0.07087576374745418
+          },
+          "diploid_concordance": {
+            "denominator": 174,
+            "numerator": 174,
+            "value": 1.0
+          },
+          "eligible_loci": 2455,
+          "full_panel_states": {
+            "diploid": 175,
+            "partial": 1708,
+            "unresolved": 581
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2455,
+            "numerator": 174,
+            "value": 0.07087576374745418
+          },
+          "partial_compatibility": {
+            "denominator": 1703,
+            "numerator": 1703,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 175,
+            "compared": 2455,
+            "correct": 175,
+            "correct_max": 1676,
+            "display_states": {
+              "direct_complete": 174,
+              "direct_partial": 1702,
+              "model_complete": 1,
+              "unresolved": 578
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 174,
+            "partial": 1703,
+            "unresolved": 578
+          },
+          "supported_copy_coverage": {
+            "denominator": 4910,
+            "numerator": 2051,
+            "value": 0.41771894093686357
+          },
+          "truth_loci": 2455
+        },
+        "mothers": {
+          "diploid_completeness": {
+            "denominator": 2455,
+            "numerator": 281,
+            "value": 0.11446028513238289
+          },
+          "diploid_concordance": {
+            "denominator": 281,
+            "numerator": 281,
+            "value": 1.0
+          },
+          "eligible_loci": 2455,
+          "full_panel_states": {
+            "diploid": 282,
+            "partial": 1700,
+            "unresolved": 482
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2455,
+            "numerator": 281,
+            "value": 0.11446028513238289
+          },
+          "partial_compatibility": {
+            "denominator": 1695,
+            "numerator": 1695,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 281,
+            "compared": 2455,
+            "correct": 281,
+            "correct_max": 1757,
+            "display_states": {
+              "direct_complete": 281,
+              "direct_partial": 1695,
+              "model_complete": 0,
+              "unresolved": 479
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 281,
+            "partial": 1695,
+            "unresolved": 479
+          },
+          "supported_copy_coverage": {
+            "denominator": 4910,
+            "numerator": 2257,
+            "value": 0.45967413441955196
+          },
+          "truth_loci": 2455
+        }
+      },
+      "comparison_mask_sha256": "1cc99df65ffdf17096ad74ec9051690e945a41897a96bc463af125cc2939f410"
+    },
+    "22006": {
+      "arms": {
+        "baseline": {
+          "diploid_completeness": {
+            "denominator": 2460,
+            "numerator": 134,
+            "value": 0.05447154471544716
+          },
+          "diploid_concordance": {
+            "denominator": 134,
+            "numerator": 134,
+            "value": 1.0
+          },
+          "eligible_loci": 2460,
+          "full_panel_states": {
+            "diploid": 134,
+            "partial": 1508,
+            "unresolved": 822
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2460,
+            "numerator": 134,
+            "value": 0.05447154471544716
+          },
+          "partial_compatibility": {
+            "denominator": 1504,
+            "numerator": 1504,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 134,
+            "compared": 2460,
+            "correct": 134,
+            "correct_max": 1613,
+            "display_states": {
+              "direct_complete": 134,
+              "direct_partial": 1504,
+              "model_complete": 0,
+              "unresolved": 822
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 134,
+            "partial": 1504,
+            "unresolved": 822
+          },
+          "supported_copy_coverage": {
+            "denominator": 4920,
+            "numerator": 1772,
+            "value": 0.36016260162601627
+          },
+          "truth_loci": 2460
+        },
+        "child3": {
+          "diploid_completeness": {
+            "denominator": 2460,
+            "numerator": 230,
+            "value": 0.09349593495934959
+          },
+          "diploid_concordance": {
+            "denominator": 230,
+            "numerator": 230,
+            "value": 1.0
+          },
+          "eligible_loci": 2460,
+          "full_panel_states": {
+            "diploid": 230,
+            "partial": 1655,
+            "unresolved": 579
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2460,
+            "numerator": 230,
+            "value": 0.09349593495934959
+          },
+          "partial_compatibility": {
+            "denominator": 1651,
+            "numerator": 1651,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 232,
+            "compared": 2460,
+            "correct": 231,
+            "correct_max": 1698,
+            "display_states": {
+              "direct_complete": 230,
+              "direct_partial": 1649,
+              "model_complete": 2,
+              "unresolved": 579
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 230,
+            "partial": 1651,
+            "unresolved": 579
+          },
+          "supported_copy_coverage": {
+            "denominator": 4920,
+            "numerator": 2111,
+            "value": 0.4290650406504065
+          },
+          "truth_loci": 2460
+        },
+        "mother1": {
+          "diploid_completeness": {
+            "denominator": 2460,
+            "numerator": 208,
+            "value": 0.08455284552845528
+          },
+          "diploid_concordance": {
+            "denominator": 208,
+            "numerator": 208,
+            "value": 1.0
+          },
+          "eligible_loci": 2460,
+          "full_panel_states": {
+            "diploid": 208,
+            "partial": 1656,
+            "unresolved": 600
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2460,
+            "numerator": 208,
+            "value": 0.08455284552845528
+          },
+          "partial_compatibility": {
+            "denominator": 1652,
+            "numerator": 1652,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 209,
+            "compared": 2460,
+            "correct": 209,
+            "correct_max": 1693,
+            "display_states": {
+              "direct_complete": 208,
+              "direct_partial": 1651,
+              "model_complete": 1,
+              "unresolved": 600
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 208,
+            "partial": 1652,
+            "unresolved": 600
+          },
+          "supported_copy_coverage": {
+            "denominator": 4920,
+            "numerator": 2068,
+            "value": 0.42032520325203254
+          },
+          "truth_loci": 2460
+        },
+        "mother1_child3": {
+          "diploid_completeness": {
+            "denominator": 2460,
+            "numerator": 325,
+            "value": 0.13211382113821138
+          },
+          "diploid_concordance": {
+            "denominator": 325,
+            "numerator": 325,
+            "value": 1.0
+          },
+          "eligible_loci": 2460,
+          "full_panel_states": {
+            "diploid": 325,
+            "partial": 1665,
+            "unresolved": 474
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2460,
+            "numerator": 325,
+            "value": 0.13211382113821138
+          },
+          "partial_compatibility": {
+            "denominator": 1661,
+            "numerator": 1661,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 327,
+            "compared": 2460,
+            "correct": 326,
+            "correct_max": 1787,
+            "display_states": {
+              "direct_complete": 325,
+              "direct_partial": 1659,
+              "model_complete": 2,
+              "unresolved": 474
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 325,
+            "partial": 1661,
+            "unresolved": 474
+          },
+          "supported_copy_coverage": {
+            "denominator": 4920,
+            "numerator": 2311,
+            "value": 0.46971544715447155
+          },
+          "truth_loci": 2460
+        },
+        "mother2": {
+          "diploid_completeness": {
+            "denominator": 2460,
+            "numerator": 203,
+            "value": 0.08252032520325203
+          },
+          "diploid_concordance": {
+            "denominator": 203,
+            "numerator": 203,
+            "value": 1.0
+          },
+          "eligible_loci": 2460,
+          "full_panel_states": {
+            "diploid": 203,
+            "partial": 1670,
+            "unresolved": 591
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2460,
+            "numerator": 203,
+            "value": 0.08252032520325203
+          },
+          "partial_compatibility": {
+            "denominator": 1666,
+            "numerator": 1666,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 203,
+            "compared": 2460,
+            "correct": 203,
+            "correct_max": 1678,
+            "display_states": {
+              "direct_complete": 203,
+              "direct_partial": 1666,
+              "model_complete": 0,
+              "unresolved": 591
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 203,
+            "partial": 1666,
+            "unresolved": 591
+          },
+          "supported_copy_coverage": {
+            "denominator": 4920,
+            "numerator": 2072,
+            "value": 0.4211382113821138
+          },
+          "truth_loci": 2460
+        },
+        "mothers": {
+          "diploid_completeness": {
+            "denominator": 2460,
+            "numerator": 301,
+            "value": 0.12235772357723577
+          },
+          "diploid_concordance": {
+            "denominator": 301,
+            "numerator": 301,
+            "value": 1.0
+          },
+          "eligible_loci": 2460,
+          "full_panel_states": {
+            "diploid": 301,
+            "partial": 1677,
+            "unresolved": 486
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2460,
+            "numerator": 301,
+            "value": 0.12235772357723577
+          },
+          "partial_compatibility": {
+            "denominator": 1673,
+            "numerator": 1673,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 302,
+            "compared": 2460,
+            "correct": 302,
+            "correct_max": 1767,
+            "display_states": {
+              "direct_complete": 301,
+              "direct_partial": 1672,
+              "model_complete": 1,
+              "unresolved": 486
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 301,
+            "partial": 1673,
+            "unresolved": 486
+          },
+          "supported_copy_coverage": {
+            "denominator": 4920,
+            "numerator": 2275,
+            "value": 0.46239837398373984
+          },
+          "truth_loci": 2460
+        }
+      },
+      "comparison_mask_sha256": "a59194b720d57a7b4fe9701ded20135d770f8ccbdff4477cd3f4a8645354141a"
+    },
+    "22007": {
+      "arms": {
+        "baseline": {
+          "diploid_completeness": {
+            "denominator": 2450,
+            "numerator": 115,
+            "value": 0.04693877551020408
+          },
+          "diploid_concordance": {
+            "denominator": 115,
+            "numerator": 115,
+            "value": 1.0
+          },
+          "eligible_loci": 2450,
+          "full_panel_states": {
+            "diploid": 115,
+            "partial": 1500,
+            "unresolved": 849
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2450,
+            "numerator": 115,
+            "value": 0.04693877551020408
+          },
+          "partial_compatibility": {
+            "denominator": 1497,
+            "numerator": 1497,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 116,
+            "compared": 2450,
+            "correct": 116,
+            "correct_max": 1638,
+            "display_states": {
+              "direct_complete": 115,
+              "direct_partial": 1496,
+              "model_complete": 1,
+              "unresolved": 838
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 115,
+            "partial": 1497,
+            "unresolved": 838
+          },
+          "supported_copy_coverage": {
+            "denominator": 4900,
+            "numerator": 1727,
+            "value": 0.35244897959183674
+          },
+          "truth_loci": 2450
+        },
+        "child3": {
+          "diploid_completeness": {
+            "denominator": 2450,
+            "numerator": 219,
+            "value": 0.08938775510204082
+          },
+          "diploid_concordance": {
+            "denominator": 219,
+            "numerator": 219,
+            "value": 1.0
+          },
+          "eligible_loci": 2450,
+          "full_panel_states": {
+            "diploid": 219,
+            "partial": 1627,
+            "unresolved": 618
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2450,
+            "numerator": 219,
+            "value": 0.08938775510204082
+          },
+          "partial_compatibility": {
+            "denominator": 1622,
+            "numerator": 1622,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 220,
+            "compared": 2450,
+            "correct": 220,
+            "correct_max": 1700,
+            "display_states": {
+              "direct_complete": 219,
+              "direct_partial": 1621,
+              "model_complete": 1,
+              "unresolved": 609
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 219,
+            "partial": 1622,
+            "unresolved": 609
+          },
+          "supported_copy_coverage": {
+            "denominator": 4900,
+            "numerator": 2060,
+            "value": 0.4204081632653061
+          },
+          "truth_loci": 2450
+        },
+        "mother1": {
+          "diploid_completeness": {
+            "denominator": 2450,
+            "numerator": 190,
+            "value": 0.07755102040816327
+          },
+          "diploid_concordance": {
+            "denominator": 190,
+            "numerator": 190,
+            "value": 1.0
+          },
+          "eligible_loci": 2450,
+          "full_panel_states": {
+            "diploid": 190,
+            "partial": 1666,
+            "unresolved": 608
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2450,
+            "numerator": 190,
+            "value": 0.07755102040816327
+          },
+          "partial_compatibility": {
+            "denominator": 1662,
+            "numerator": 1662,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 193,
+            "compared": 2450,
+            "correct": 193,
+            "correct_max": 1693,
+            "display_states": {
+              "direct_complete": 190,
+              "direct_partial": 1659,
+              "model_complete": 3,
+              "unresolved": 598
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 190,
+            "partial": 1662,
+            "unresolved": 598
+          },
+          "supported_copy_coverage": {
+            "denominator": 4900,
+            "numerator": 2042,
+            "value": 0.416734693877551
+          },
+          "truth_loci": 2450
+        },
+        "mother1_child3": {
+          "diploid_completeness": {
+            "denominator": 2450,
+            "numerator": 325,
+            "value": 0.1326530612244898
+          },
+          "diploid_concordance": {
+            "denominator": 325,
+            "numerator": 325,
+            "value": 1.0
+          },
+          "eligible_loci": 2450,
+          "full_panel_states": {
+            "diploid": 325,
+            "partial": 1648,
+            "unresolved": 491
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2450,
+            "numerator": 325,
+            "value": 0.1326530612244898
+          },
+          "partial_compatibility": {
+            "denominator": 1643,
+            "numerator": 1643,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 327,
+            "compared": 2450,
+            "correct": 327,
+            "correct_max": 1788,
+            "display_states": {
+              "direct_complete": 325,
+              "direct_partial": 1641,
+              "model_complete": 2,
+              "unresolved": 482
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 325,
+            "partial": 1643,
+            "unresolved": 482
+          },
+          "supported_copy_coverage": {
+            "denominator": 4900,
+            "numerator": 2293,
+            "value": 0.4679591836734694
+          },
+          "truth_loci": 2450
+        },
+        "mother2": {
+          "diploid_completeness": {
+            "denominator": 2450,
+            "numerator": 189,
+            "value": 0.07714285714285714
+          },
+          "diploid_concordance": {
+            "denominator": 189,
+            "numerator": 189,
+            "value": 1.0
+          },
+          "eligible_loci": 2450,
+          "full_panel_states": {
+            "diploid": 189,
+            "partial": 1658,
+            "unresolved": 617
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2450,
+            "numerator": 189,
+            "value": 0.07714285714285714
+          },
+          "partial_compatibility": {
+            "denominator": 1653,
+            "numerator": 1653,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 189,
+            "compared": 2450,
+            "correct": 189,
+            "correct_max": 1704,
+            "display_states": {
+              "direct_complete": 189,
+              "direct_partial": 1653,
+              "model_complete": 0,
+              "unresolved": 608
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 189,
+            "partial": 1653,
+            "unresolved": 608
+          },
+          "supported_copy_coverage": {
+            "denominator": 4900,
+            "numerator": 2031,
+            "value": 0.4144897959183673
+          },
+          "truth_loci": 2450
+        },
+        "mothers": {
+          "diploid_completeness": {
+            "denominator": 2450,
+            "numerator": 281,
+            "value": 0.11469387755102041
+          },
+          "diploid_concordance": {
+            "denominator": 281,
+            "numerator": 281,
+            "value": 1.0
+          },
+          "eligible_loci": 2450,
+          "full_panel_states": {
+            "diploid": 281,
+            "partial": 1692,
+            "unresolved": 491
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2450,
+            "numerator": 281,
+            "value": 0.11469387755102041
+          },
+          "partial_compatibility": {
+            "denominator": 1687,
+            "numerator": 1687,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 283,
+            "compared": 2450,
+            "correct": 283,
+            "correct_max": 1764,
+            "display_states": {
+              "direct_complete": 281,
+              "direct_partial": 1685,
+              "model_complete": 2,
+              "unresolved": 482
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 281,
+            "partial": 1687,
+            "unresolved": 482
+          },
+          "supported_copy_coverage": {
+            "denominator": 4900,
+            "numerator": 2249,
+            "value": 0.4589795918367347
+          },
+          "truth_loci": 2450
+        }
+      },
+      "comparison_mask_sha256": "32ee32f699b69df5cd626d538a542b02387f7a792470a4585813d6b569d3181a"
+    },
+    "22008": {
+      "arms": {
+        "baseline": {
+          "diploid_completeness": {
+            "denominator": 2454,
+            "numerator": 107,
+            "value": 0.04360228198859006
+          },
+          "diploid_concordance": {
+            "denominator": 107,
+            "numerator": 107,
+            "value": 1.0
+          },
+          "eligible_loci": 2454,
+          "full_panel_states": {
+            "diploid": 107,
+            "partial": 1553,
+            "unresolved": 804
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2454,
+            "numerator": 107,
+            "value": 0.04360228198859006
+          },
+          "partial_compatibility": {
+            "denominator": 1548,
+            "numerator": 1548,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 107,
+            "compared": 2454,
+            "correct": 107,
+            "correct_max": 1631,
+            "display_states": {
+              "direct_complete": 107,
+              "direct_partial": 1548,
+              "model_complete": 0,
+              "unresolved": 799
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 107,
+            "partial": 1548,
+            "unresolved": 799
+          },
+          "supported_copy_coverage": {
+            "denominator": 4908,
+            "numerator": 1762,
+            "value": 0.35900570497147516
+          },
+          "truth_loci": 2454
+        },
+        "child3": {
+          "diploid_completeness": {
+            "denominator": 2454,
+            "numerator": 210,
+            "value": 0.08557457212713937
+          },
+          "diploid_concordance": {
+            "denominator": 210,
+            "numerator": 210,
+            "value": 1.0
+          },
+          "eligible_loci": 2454,
+          "full_panel_states": {
+            "diploid": 211,
+            "partial": 1676,
+            "unresolved": 577
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2454,
+            "numerator": 210,
+            "value": 0.08557457212713937
+          },
+          "partial_compatibility": {
+            "denominator": 1671,
+            "numerator": 1671,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 210,
+            "compared": 2454,
+            "correct": 210,
+            "correct_max": 1712,
+            "display_states": {
+              "direct_complete": 210,
+              "direct_partial": 1671,
+              "model_complete": 0,
+              "unresolved": 573
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 210,
+            "partial": 1671,
+            "unresolved": 573
+          },
+          "supported_copy_coverage": {
+            "denominator": 4908,
+            "numerator": 2091,
+            "value": 0.42603911980440096
+          },
+          "truth_loci": 2454
+        },
+        "mother1": {
+          "diploid_completeness": {
+            "denominator": 2454,
+            "numerator": 193,
+            "value": 0.07864710676446618
+          },
+          "diploid_concordance": {
+            "denominator": 193,
+            "numerator": 193,
+            "value": 1.0
+          },
+          "eligible_loci": 2454,
+          "full_panel_states": {
+            "diploid": 193,
+            "partial": 1678,
+            "unresolved": 593
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2454,
+            "numerator": 193,
+            "value": 0.07864710676446618
+          },
+          "partial_compatibility": {
+            "denominator": 1672,
+            "numerator": 1672,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 193,
+            "compared": 2454,
+            "correct": 193,
+            "correct_max": 1699,
+            "display_states": {
+              "direct_complete": 193,
+              "direct_partial": 1672,
+              "model_complete": 0,
+              "unresolved": 589
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 193,
+            "partial": 1672,
+            "unresolved": 589
+          },
+          "supported_copy_coverage": {
+            "denominator": 4908,
+            "numerator": 2058,
+            "value": 0.4193154034229829
+          },
+          "truth_loci": 2454
+        },
+        "mother1_child3": {
+          "diploid_completeness": {
+            "denominator": 2454,
+            "numerator": 318,
+            "value": 0.1295843520782396
+          },
+          "diploid_concordance": {
+            "denominator": 318,
+            "numerator": 318,
+            "value": 1.0
+          },
+          "eligible_loci": 2454,
+          "full_panel_states": {
+            "diploid": 320,
+            "partial": 1668,
+            "unresolved": 476
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2454,
+            "numerator": 318,
+            "value": 0.1295843520782396
+          },
+          "partial_compatibility": {
+            "denominator": 1664,
+            "numerator": 1664,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 318,
+            "compared": 2454,
+            "correct": 318,
+            "correct_max": 1809,
+            "display_states": {
+              "direct_complete": 318,
+              "direct_partial": 1664,
+              "model_complete": 0,
+              "unresolved": 472
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 318,
+            "partial": 1664,
+            "unresolved": 472
+          },
+          "supported_copy_coverage": {
+            "denominator": 4908,
+            "numerator": 2300,
+            "value": 0.46862265688671556
+          },
+          "truth_loci": 2454
+        },
+        "mother2": {
+          "diploid_completeness": {
+            "denominator": 2454,
+            "numerator": 204,
+            "value": 0.08312958435207823
+          },
+          "diploid_concordance": {
+            "denominator": 204,
+            "numerator": 204,
+            "value": 1.0
+          },
+          "eligible_loci": 2454,
+          "full_panel_states": {
+            "diploid": 204,
+            "partial": 1670,
+            "unresolved": 590
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2454,
+            "numerator": 204,
+            "value": 0.08312958435207823
+          },
+          "partial_compatibility": {
+            "denominator": 1665,
+            "numerator": 1665,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 204,
+            "compared": 2454,
+            "correct": 204,
+            "correct_max": 1712,
+            "display_states": {
+              "direct_complete": 204,
+              "direct_partial": 1665,
+              "model_complete": 0,
+              "unresolved": 585
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 204,
+            "partial": 1665,
+            "unresolved": 585
+          },
+          "supported_copy_coverage": {
+            "denominator": 4908,
+            "numerator": 2073,
+            "value": 0.4223716381418093
+          },
+          "truth_loci": 2454
+        },
+        "mothers": {
+          "diploid_completeness": {
+            "denominator": 2454,
+            "numerator": 316,
+            "value": 0.12876935615321924
+          },
+          "diploid_concordance": {
+            "denominator": 316,
+            "numerator": 316,
+            "value": 1.0
+          },
+          "eligible_loci": 2454,
+          "full_panel_states": {
+            "diploid": 316,
+            "partial": 1663,
+            "unresolved": 485
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2454,
+            "numerator": 316,
+            "value": 0.12876935615321924
+          },
+          "partial_compatibility": {
+            "denominator": 1657,
+            "numerator": 1657,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 316,
+            "compared": 2454,
+            "correct": 316,
+            "correct_max": 1806,
+            "display_states": {
+              "direct_complete": 316,
+              "direct_partial": 1657,
+              "model_complete": 0,
+              "unresolved": 481
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 316,
+            "partial": 1657,
+            "unresolved": 481
+          },
+          "supported_copy_coverage": {
+            "denominator": 4908,
+            "numerator": 2289,
+            "value": 0.46638141809290956
+          },
+          "truth_loci": 2454
+        }
+      },
+      "comparison_mask_sha256": "75c4ebca20b26e18a588890f71a5167c6b9ea1483fb5d6ba50cce3b1564ed34a"
+    },
+    "22009": {
+      "arms": {
+        "baseline": {
+          "diploid_completeness": {
+            "denominator": 2456,
+            "numerator": 89,
+            "value": 0.03623778501628665
+          },
+          "diploid_concordance": {
+            "denominator": 89,
+            "numerator": 89,
+            "value": 1.0
+          },
+          "eligible_loci": 2456,
+          "full_panel_states": {
+            "diploid": 91,
+            "partial": 1576,
+            "unresolved": 797
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2456,
+            "numerator": 89,
+            "value": 0.03623778501628665
+          },
+          "partial_compatibility": {
+            "denominator": 1575,
+            "numerator": 1575,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 90,
+            "compared": 2456,
+            "correct": 89,
+            "correct_max": 1604,
+            "display_states": {
+              "direct_complete": 89,
+              "direct_partial": 1574,
+              "model_complete": 1,
+              "unresolved": 792
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 89,
+            "partial": 1575,
+            "unresolved": 792
+          },
+          "supported_copy_coverage": {
+            "denominator": 4912,
+            "numerator": 1753,
+            "value": 0.3568811074918567
+          },
+          "truth_loci": 2456
+        },
+        "child3": {
+          "diploid_completeness": {
+            "denominator": 2456,
+            "numerator": 228,
+            "value": 0.09283387622149837
+          },
+          "diploid_concordance": {
+            "denominator": 228,
+            "numerator": 228,
+            "value": 1.0
+          },
+          "eligible_loci": 2456,
+          "full_panel_states": {
+            "diploid": 230,
+            "partial": 1646,
+            "unresolved": 588
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2456,
+            "numerator": 228,
+            "value": 0.09283387622149837
+          },
+          "partial_compatibility": {
+            "denominator": 1645,
+            "numerator": 1645,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 229,
+            "compared": 2456,
+            "correct": 228,
+            "correct_max": 1705,
+            "display_states": {
+              "direct_complete": 228,
+              "direct_partial": 1644,
+              "model_complete": 1,
+              "unresolved": 583
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 228,
+            "partial": 1645,
+            "unresolved": 583
+          },
+          "supported_copy_coverage": {
+            "denominator": 4912,
+            "numerator": 2101,
+            "value": 0.42772801302931596
+          },
+          "truth_loci": 2456
+        },
+        "mother1": {
+          "diploid_completeness": {
+            "denominator": 2456,
+            "numerator": 153,
+            "value": 0.06229641693811075
+          },
+          "diploid_concordance": {
+            "denominator": 153,
+            "numerator": 153,
+            "value": 1.0
+          },
+          "eligible_loci": 2456,
+          "full_panel_states": {
+            "diploid": 155,
+            "partial": 1723,
+            "unresolved": 586
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2456,
+            "numerator": 153,
+            "value": 0.06229641693811075
+          },
+          "partial_compatibility": {
+            "denominator": 1722,
+            "numerator": 1722,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 153,
+            "compared": 2456,
+            "correct": 153,
+            "correct_max": 1665,
+            "display_states": {
+              "direct_complete": 153,
+              "direct_partial": 1722,
+              "model_complete": 0,
+              "unresolved": 581
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 153,
+            "partial": 1722,
+            "unresolved": 581
+          },
+          "supported_copy_coverage": {
+            "denominator": 4912,
+            "numerator": 2028,
+            "value": 0.41286644951140067
+          },
+          "truth_loci": 2456
+        },
+        "mother1_child3": {
+          "diploid_completeness": {
+            "denominator": 2456,
+            "numerator": 301,
+            "value": 0.12255700325732899
+          },
+          "diploid_concordance": {
+            "denominator": 301,
+            "numerator": 301,
+            "value": 1.0
+          },
+          "eligible_loci": 2456,
+          "full_panel_states": {
+            "diploid": 303,
+            "partial": 1691,
+            "unresolved": 470
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2456,
+            "numerator": 301,
+            "value": 0.12255700325732899
+          },
+          "partial_compatibility": {
+            "denominator": 1690,
+            "numerator": 1690,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 302,
+            "compared": 2456,
+            "correct": 301,
+            "correct_max": 1767,
+            "display_states": {
+              "direct_complete": 301,
+              "direct_partial": 1689,
+              "model_complete": 1,
+              "unresolved": 465
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 301,
+            "partial": 1690,
+            "unresolved": 465
+          },
+          "supported_copy_coverage": {
+            "denominator": 4912,
+            "numerator": 2292,
+            "value": 0.46661237785016285
+          },
+          "truth_loci": 2456
+        },
+        "mother2": {
+          "diploid_completeness": {
+            "denominator": 2456,
+            "numerator": 141,
+            "value": 0.05741042345276873
+          },
+          "diploid_concordance": {
+            "denominator": 141,
+            "numerator": 141,
+            "value": 1.0
+          },
+          "eligible_loci": 2456,
+          "full_panel_states": {
+            "diploid": 143,
+            "partial": 1754,
+            "unresolved": 567
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2456,
+            "numerator": 141,
+            "value": 0.05741042345276873
+          },
+          "partial_compatibility": {
+            "denominator": 1753,
+            "numerator": 1753,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 142,
+            "compared": 2456,
+            "correct": 141,
+            "correct_max": 1659,
+            "display_states": {
+              "direct_complete": 141,
+              "direct_partial": 1752,
+              "model_complete": 1,
+              "unresolved": 562
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 141,
+            "partial": 1753,
+            "unresolved": 562
+          },
+          "supported_copy_coverage": {
+            "denominator": 4912,
+            "numerator": 2035,
+            "value": 0.4142915309446254
+          },
+          "truth_loci": 2456
+        },
+        "mothers": {
+          "diploid_completeness": {
+            "denominator": 2456,
+            "numerator": 224,
+            "value": 0.09120521172638436
+          },
+          "diploid_concordance": {
+            "denominator": 224,
+            "numerator": 224,
+            "value": 1.0
+          },
+          "eligible_loci": 2456,
+          "full_panel_states": {
+            "diploid": 226,
+            "partial": 1757,
+            "unresolved": 481
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2456,
+            "numerator": 224,
+            "value": 0.09120521172638436
+          },
+          "partial_compatibility": {
+            "denominator": 1756,
+            "numerator": 1756,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 224,
+            "compared": 2456,
+            "correct": 224,
+            "correct_max": 1724,
+            "display_states": {
+              "direct_complete": 224,
+              "direct_partial": 1756,
+              "model_complete": 0,
+              "unresolved": 476
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 224,
+            "partial": 1756,
+            "unresolved": 476
+          },
+          "supported_copy_coverage": {
+            "denominator": 4912,
+            "numerator": 2204,
+            "value": 0.44869706840390877
+          },
+          "truth_loci": 2456
+        }
+      },
+      "comparison_mask_sha256": "f46e02543cdd1c96056699a45d684f93cbdb34fdd868cfa3cb355c1b66edc35a"
+    },
+    "22010": {
+      "arms": {
+        "baseline": {
+          "diploid_completeness": {
+            "denominator": 2454,
+            "numerator": 102,
+            "value": 0.04156479217603912
+          },
+          "diploid_concordance": {
+            "denominator": 102,
+            "numerator": 102,
+            "value": 1.0
+          },
+          "eligible_loci": 2454,
+          "full_panel_states": {
+            "diploid": 104,
+            "partial": 1496,
+            "unresolved": 864
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2454,
+            "numerator": 102,
+            "value": 0.04156479217603912
+          },
+          "partial_compatibility": {
+            "denominator": 1493,
+            "numerator": 1493,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 102,
+            "compared": 2454,
+            "correct": 102,
+            "correct_max": 1617,
+            "display_states": {
+              "direct_complete": 102,
+              "direct_partial": 1493,
+              "model_complete": 0,
+              "unresolved": 859
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 102,
+            "partial": 1493,
+            "unresolved": 859
+          },
+          "supported_copy_coverage": {
+            "denominator": 4908,
+            "numerator": 1697,
+            "value": 0.3457620211898941
+          },
+          "truth_loci": 2454
+        },
+        "child3": {
+          "diploid_completeness": {
+            "denominator": 2454,
+            "numerator": 210,
+            "value": 0.08557457212713937
+          },
+          "diploid_concordance": {
+            "denominator": 210,
+            "numerator": 210,
+            "value": 1.0
+          },
+          "eligible_loci": 2454,
+          "full_panel_states": {
+            "diploid": 212,
+            "partial": 1641,
+            "unresolved": 611
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2454,
+            "numerator": 210,
+            "value": 0.08557457212713937
+          },
+          "partial_compatibility": {
+            "denominator": 1638,
+            "numerator": 1638,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 210,
+            "compared": 2454,
+            "correct": 210,
+            "correct_max": 1698,
+            "display_states": {
+              "direct_complete": 210,
+              "direct_partial": 1638,
+              "model_complete": 0,
+              "unresolved": 606
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 210,
+            "partial": 1638,
+            "unresolved": 606
+          },
+          "supported_copy_coverage": {
+            "denominator": 4908,
+            "numerator": 2058,
+            "value": 0.4193154034229829
+          },
+          "truth_loci": 2454
+        },
+        "mother1": {
+          "diploid_completeness": {
+            "denominator": 2454,
+            "numerator": 184,
+            "value": 0.07497962510187449
+          },
+          "diploid_concordance": {
+            "denominator": 184,
+            "numerator": 184,
+            "value": 1.0
+          },
+          "eligible_loci": 2454,
+          "full_panel_states": {
+            "diploid": 186,
+            "partial": 1668,
+            "unresolved": 610
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2454,
+            "numerator": 184,
+            "value": 0.07497962510187449
+          },
+          "partial_compatibility": {
+            "denominator": 1664,
+            "numerator": 1664,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 185,
+            "compared": 2454,
+            "correct": 184,
+            "correct_max": 1702,
+            "display_states": {
+              "direct_complete": 184,
+              "direct_partial": 1663,
+              "model_complete": 1,
+              "unresolved": 606
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 184,
+            "partial": 1664,
+            "unresolved": 606
+          },
+          "supported_copy_coverage": {
+            "denominator": 4908,
+            "numerator": 2032,
+            "value": 0.41401792991035047
+          },
+          "truth_loci": 2454
+        },
+        "mother1_child3": {
+          "diploid_completeness": {
+            "denominator": 2454,
+            "numerator": 318,
+            "value": 0.1295843520782396
+          },
+          "diploid_concordance": {
+            "denominator": 318,
+            "numerator": 318,
+            "value": 1.0
+          },
+          "eligible_loci": 2454,
+          "full_panel_states": {
+            "diploid": 320,
+            "partial": 1663,
+            "unresolved": 481
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2454,
+            "numerator": 318,
+            "value": 0.1295843520782396
+          },
+          "partial_compatibility": {
+            "denominator": 1659,
+            "numerator": 1659,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 319,
+            "compared": 2454,
+            "correct": 318,
+            "correct_max": 1786,
+            "display_states": {
+              "direct_complete": 318,
+              "direct_partial": 1658,
+              "model_complete": 1,
+              "unresolved": 477
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 318,
+            "partial": 1659,
+            "unresolved": 477
+          },
+          "supported_copy_coverage": {
+            "denominator": 4908,
+            "numerator": 2295,
+            "value": 0.4676039119804401
+          },
+          "truth_loci": 2454
+        },
+        "mother2": {
+          "diploid_completeness": {
+            "denominator": 2454,
+            "numerator": 184,
+            "value": 0.07497962510187449
+          },
+          "diploid_concordance": {
+            "denominator": 184,
+            "numerator": 184,
+            "value": 1.0
+          },
+          "eligible_loci": 2454,
+          "full_panel_states": {
+            "diploid": 187,
+            "partial": 1662,
+            "unresolved": 615
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2454,
+            "numerator": 184,
+            "value": 0.07497962510187449
+          },
+          "partial_compatibility": {
+            "denominator": 1659,
+            "numerator": 1659,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 184,
+            "compared": 2454,
+            "correct": 184,
+            "correct_max": 1697,
+            "display_states": {
+              "direct_complete": 184,
+              "direct_partial": 1659,
+              "model_complete": 0,
+              "unresolved": 611
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 184,
+            "partial": 1659,
+            "unresolved": 611
+          },
+          "supported_copy_coverage": {
+            "denominator": 4908,
+            "numerator": 2027,
+            "value": 0.41299918500407495
+          },
+          "truth_loci": 2454
+        },
+        "mothers": {
+          "diploid_completeness": {
+            "denominator": 2454,
+            "numerator": 301,
+            "value": 0.12265688671556642
+          },
+          "diploid_concordance": {
+            "denominator": 301,
+            "numerator": 301,
+            "value": 1.0
+          },
+          "eligible_loci": 2454,
+          "full_panel_states": {
+            "diploid": 305,
+            "partial": 1656,
+            "unresolved": 503
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2454,
+            "numerator": 301,
+            "value": 0.12265688671556642
+          },
+          "partial_compatibility": {
+            "denominator": 1654,
+            "numerator": 1654,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 301,
+            "compared": 2454,
+            "correct": 301,
+            "correct_max": 1791,
+            "display_states": {
+              "direct_complete": 301,
+              "direct_partial": 1654,
+              "model_complete": 0,
+              "unresolved": 499
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 301,
+            "partial": 1654,
+            "unresolved": 499
+          },
+          "supported_copy_coverage": {
+            "denominator": 4908,
+            "numerator": 2256,
+            "value": 0.45965770171149145
+          },
+          "truth_loci": 2454
+        }
+      },
+      "comparison_mask_sha256": "f2a757a8cc6f956119a9abc25f7604835068d1d637b4c6fbcb3c35a9d18dd4d4"
+    },
+    "22011": {
+      "arms": {
+        "baseline": {
+          "diploid_completeness": {
+            "denominator": 2457,
+            "numerator": 98,
+            "value": 0.039886039886039885
+          },
+          "diploid_concordance": {
+            "denominator": 98,
+            "numerator": 98,
+            "value": 1.0
+          },
+          "eligible_loci": 2457,
+          "full_panel_states": {
+            "diploid": 98,
+            "partial": 1560,
+            "unresolved": 806
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2457,
+            "numerator": 98,
+            "value": 0.039886039886039885
+          },
+          "partial_compatibility": {
+            "denominator": 1558,
+            "numerator": 1558,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 99,
+            "compared": 2457,
+            "correct": 98,
+            "correct_max": 1626,
+            "display_states": {
+              "direct_complete": 98,
+              "direct_partial": 1557,
+              "model_complete": 1,
+              "unresolved": 801
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 98,
+            "partial": 1558,
+            "unresolved": 801
+          },
+          "supported_copy_coverage": {
+            "denominator": 4914,
+            "numerator": 1754,
+            "value": 0.35693935693935697
+          },
+          "truth_loci": 2457
+        },
+        "child3": {
+          "diploid_completeness": {
+            "denominator": 2457,
+            "numerator": 213,
+            "value": 0.08669108669108669
+          },
+          "diploid_concordance": {
+            "denominator": 213,
+            "numerator": 213,
+            "value": 1.0
+          },
+          "eligible_loci": 2457,
+          "full_panel_states": {
+            "diploid": 213,
+            "partial": 1649,
+            "unresolved": 602
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2457,
+            "numerator": 213,
+            "value": 0.08669108669108669
+          },
+          "partial_compatibility": {
+            "denominator": 1647,
+            "numerator": 1647,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 215,
+            "compared": 2457,
+            "correct": 213,
+            "correct_max": 1704,
+            "display_states": {
+              "direct_complete": 213,
+              "direct_partial": 1645,
+              "model_complete": 2,
+              "unresolved": 597
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 213,
+            "partial": 1647,
+            "unresolved": 597
+          },
+          "supported_copy_coverage": {
+            "denominator": 4914,
+            "numerator": 2073,
+            "value": 0.42185592185592186
+          },
+          "truth_loci": 2457
+        },
+        "mother1": {
+          "diploid_completeness": {
+            "denominator": 2457,
+            "numerator": 174,
+            "value": 0.07081807081807082
+          },
+          "diploid_concordance": {
+            "denominator": 174,
+            "numerator": 174,
+            "value": 1.0
+          },
+          "eligible_loci": 2457,
+          "full_panel_states": {
+            "diploid": 174,
+            "partial": 1707,
+            "unresolved": 583
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2457,
+            "numerator": 174,
+            "value": 0.07081807081807082
+          },
+          "partial_compatibility": {
+            "denominator": 1705,
+            "numerator": 1705,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 176,
+            "compared": 2457,
+            "correct": 175,
+            "correct_max": 1695,
+            "display_states": {
+              "direct_complete": 174,
+              "direct_partial": 1703,
+              "model_complete": 2,
+              "unresolved": 578
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 174,
+            "partial": 1705,
+            "unresolved": 578
+          },
+          "supported_copy_coverage": {
+            "denominator": 4914,
+            "numerator": 2053,
+            "value": 0.4177859177859178
+          },
+          "truth_loci": 2457
+        },
+        "mother1_child3": {
+          "diploid_completeness": {
+            "denominator": 2457,
+            "numerator": 303,
+            "value": 0.12332112332112333
+          },
+          "diploid_concordance": {
+            "denominator": 303,
+            "numerator": 303,
+            "value": 1.0
+          },
+          "eligible_loci": 2457,
+          "full_panel_states": {
+            "diploid": 303,
+            "partial": 1680,
+            "unresolved": 481
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2457,
+            "numerator": 303,
+            "value": 0.12332112332112333
+          },
+          "partial_compatibility": {
+            "denominator": 1678,
+            "numerator": 1678,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 305,
+            "compared": 2457,
+            "correct": 303,
+            "correct_max": 1782,
+            "display_states": {
+              "direct_complete": 303,
+              "direct_partial": 1676,
+              "model_complete": 2,
+              "unresolved": 476
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 303,
+            "partial": 1678,
+            "unresolved": 476
+          },
+          "supported_copy_coverage": {
+            "denominator": 4914,
+            "numerator": 2284,
+            "value": 0.4647944647944648
+          },
+          "truth_loci": 2457
+        },
+        "mother2": {
+          "diploid_completeness": {
+            "denominator": 2457,
+            "numerator": 172,
+            "value": 0.07000407000407001
+          },
+          "diploid_concordance": {
+            "denominator": 172,
+            "numerator": 172,
+            "value": 1.0
+          },
+          "eligible_loci": 2457,
+          "full_panel_states": {
+            "diploid": 172,
+            "partial": 1702,
+            "unresolved": 590
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2457,
+            "numerator": 172,
+            "value": 0.07000407000407001
+          },
+          "partial_compatibility": {
+            "denominator": 1700,
+            "numerator": 1700,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 172,
+            "compared": 2457,
+            "correct": 172,
+            "correct_max": 1700,
+            "display_states": {
+              "direct_complete": 172,
+              "direct_partial": 1700,
+              "model_complete": 0,
+              "unresolved": 585
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 172,
+            "partial": 1700,
+            "unresolved": 585
+          },
+          "supported_copy_coverage": {
+            "denominator": 4914,
+            "numerator": 2044,
+            "value": 0.41595441595441596
+          },
+          "truth_loci": 2457
+        },
+        "mothers": {
+          "diploid_completeness": {
+            "denominator": 2457,
+            "numerator": 265,
+            "value": 0.10785510785510785
+          },
+          "diploid_concordance": {
+            "denominator": 265,
+            "numerator": 265,
+            "value": 1.0
+          },
+          "eligible_loci": 2457,
+          "full_panel_states": {
+            "diploid": 265,
+            "partial": 1724,
+            "unresolved": 475
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2457,
+            "numerator": 265,
+            "value": 0.10785510785510785
+          },
+          "partial_compatibility": {
+            "denominator": 1722,
+            "numerator": 1722,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 266,
+            "compared": 2457,
+            "correct": 266,
+            "correct_max": 1772,
+            "display_states": {
+              "direct_complete": 265,
+              "direct_partial": 1721,
+              "model_complete": 1,
+              "unresolved": 470
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 265,
+            "partial": 1722,
+            "unresolved": 470
+          },
+          "supported_copy_coverage": {
+            "denominator": 4914,
+            "numerator": 2252,
+            "value": 0.4582824582824583
+          },
+          "truth_loci": 2457
+        }
+      },
+      "comparison_mask_sha256": "358b4bed46c86abbfde51d0f91faae61d857cb99278d358d8f1d11f0040961d1"
+    },
+    "22012": {
+      "arms": {
+        "baseline": {
+          "diploid_completeness": {
+            "denominator": 2456,
+            "numerator": 110,
+            "value": 0.04478827361563518
+          },
+          "diploid_concordance": {
+            "denominator": 110,
+            "numerator": 110,
+            "value": 1.0
+          },
+          "eligible_loci": 2456,
+          "full_panel_states": {
+            "diploid": 111,
+            "partial": 1519,
+            "unresolved": 834
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2456,
+            "numerator": 110,
+            "value": 0.04478827361563518
+          },
+          "partial_compatibility": {
+            "denominator": 1517,
+            "numerator": 1517,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 112,
+            "compared": 2456,
+            "correct": 112,
+            "correct_max": 1546,
+            "display_states": {
+              "direct_complete": 110,
+              "direct_partial": 1515,
+              "model_complete": 2,
+              "unresolved": 829
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 110,
+            "partial": 1517,
+            "unresolved": 829
+          },
+          "supported_copy_coverage": {
+            "denominator": 4912,
+            "numerator": 1737,
+            "value": 0.3536237785016287
+          },
+          "truth_loci": 2456
+        },
+        "child3": {
+          "diploid_completeness": {
+            "denominator": 2456,
+            "numerator": 204,
+            "value": 0.08306188925081433
+          },
+          "diploid_concordance": {
+            "denominator": 204,
+            "numerator": 204,
+            "value": 1.0
+          },
+          "eligible_loci": 2456,
+          "full_panel_states": {
+            "diploid": 205,
+            "partial": 1639,
+            "unresolved": 620
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2456,
+            "numerator": 204,
+            "value": 0.08306188925081433
+          },
+          "partial_compatibility": {
+            "denominator": 1637,
+            "numerator": 1637,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 205,
+            "compared": 2456,
+            "correct": 205,
+            "correct_max": 1620,
+            "display_states": {
+              "direct_complete": 204,
+              "direct_partial": 1636,
+              "model_complete": 1,
+              "unresolved": 615
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 204,
+            "partial": 1637,
+            "unresolved": 615
+          },
+          "supported_copy_coverage": {
+            "denominator": 4912,
+            "numerator": 2045,
+            "value": 0.4163273615635179
+          },
+          "truth_loci": 2456
+        },
+        "mother1": {
+          "diploid_completeness": {
+            "denominator": 2456,
+            "numerator": 182,
+            "value": 0.0741042345276873
+          },
+          "diploid_concordance": {
+            "denominator": 182,
+            "numerator": 182,
+            "value": 1.0
+          },
+          "eligible_loci": 2456,
+          "full_panel_states": {
+            "diploid": 184,
+            "partial": 1661,
+            "unresolved": 619
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2456,
+            "numerator": 182,
+            "value": 0.0741042345276873
+          },
+          "partial_compatibility": {
+            "denominator": 1659,
+            "numerator": 1659,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 183,
+            "compared": 2456,
+            "correct": 183,
+            "correct_max": 1624,
+            "display_states": {
+              "direct_complete": 182,
+              "direct_partial": 1658,
+              "model_complete": 1,
+              "unresolved": 615
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 182,
+            "partial": 1659,
+            "unresolved": 615
+          },
+          "supported_copy_coverage": {
+            "denominator": 4912,
+            "numerator": 2023,
+            "value": 0.4118485342019544
+          },
+          "truth_loci": 2456
+        },
+        "mother1_child3": {
+          "diploid_completeness": {
+            "denominator": 2456,
+            "numerator": 297,
+            "value": 0.12092833876221498
+          },
+          "diploid_concordance": {
+            "denominator": 297,
+            "numerator": 297,
+            "value": 1.0
+          },
+          "eligible_loci": 2456,
+          "full_panel_states": {
+            "diploid": 299,
+            "partial": 1662,
+            "unresolved": 503
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2456,
+            "numerator": 297,
+            "value": 0.12092833876221498
+          },
+          "partial_compatibility": {
+            "denominator": 1660,
+            "numerator": 1660,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 299,
+            "compared": 2456,
+            "correct": 299,
+            "correct_max": 1718,
+            "display_states": {
+              "direct_complete": 297,
+              "direct_partial": 1658,
+              "model_complete": 2,
+              "unresolved": 499
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 297,
+            "partial": 1660,
+            "unresolved": 499
+          },
+          "supported_copy_coverage": {
+            "denominator": 4912,
+            "numerator": 2254,
+            "value": 0.4588762214983713
+          },
+          "truth_loci": 2456
+        },
+        "mother2": {
+          "diploid_completeness": {
+            "denominator": 2456,
+            "numerator": 208,
+            "value": 0.08469055374592833
+          },
+          "diploid_concordance": {
+            "denominator": 208,
+            "numerator": 208,
+            "value": 1.0
+          },
+          "eligible_loci": 2456,
+          "full_panel_states": {
+            "diploid": 209,
+            "partial": 1658,
+            "unresolved": 597
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2456,
+            "numerator": 208,
+            "value": 0.08469055374592833
+          },
+          "partial_compatibility": {
+            "denominator": 1656,
+            "numerator": 1656,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 210,
+            "compared": 2456,
+            "correct": 210,
+            "correct_max": 1638,
+            "display_states": {
+              "direct_complete": 208,
+              "direct_partial": 1654,
+              "model_complete": 2,
+              "unresolved": 592
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 208,
+            "partial": 1656,
+            "unresolved": 592
+          },
+          "supported_copy_coverage": {
+            "denominator": 4912,
+            "numerator": 2072,
+            "value": 0.4218241042345277
+          },
+          "truth_loci": 2456
+        },
+        "mothers": {
+          "diploid_completeness": {
+            "denominator": 2456,
+            "numerator": 312,
+            "value": 0.1270358306188925
+          },
+          "diploid_concordance": {
+            "denominator": 312,
+            "numerator": 312,
+            "value": 1.0
+          },
+          "eligible_loci": 2456,
+          "full_panel_states": {
+            "diploid": 314,
+            "partial": 1652,
+            "unresolved": 498
+          },
+          "incompatible_truth": 0,
+          "joint_correct_diploid": {
+            "denominator": 2456,
+            "numerator": 312,
+            "value": 0.1270358306188925
+          },
+          "partial_compatibility": {
+            "denominator": 1650,
+            "numerator": 1650,
+            "value": 1.0
+          },
+          "probability_calls": {
+            "called": 313,
+            "compared": 2456,
+            "correct": 313,
+            "correct_max": 1734,
+            "display_states": {
+              "direct_complete": 312,
+              "direct_partial": 1649,
+              "model_complete": 1,
+              "unresolved": 494
+            },
+            "incompatible_with_guarantees": 0
+          },
+          "states": {
+            "conflict": 0,
+            "diploid": 312,
+            "partial": 1650,
+            "unresolved": 494
+          },
+          "supported_copy_coverage": {
+            "denominator": 4912,
+            "numerator": 2274,
+            "value": 0.46294788273615634
+          },
+          "truth_loci": 2456
+        }
+      },
+      "comparison_mask_sha256": "753feb244d6791a41f149a4e9017c9b45f9cfbacac443a41d3a18a09f080fc4f"
+    }
+  },
+  "catalog_sha256": "349c481ead3ce4616982476507c2ff57a79f6f4616c3665658490c0c5fbeaa88",
+  "co_parents": {
+    "hypothetical-third-child": "unlisted-mother-of-hypothetical-third-child",
+    "synthetic-mihnea-cel-rau": "unlisted-mother-of-synthetic-mihnea-cel-rau",
+    "synthetic-vlad-son": "unlisted-mother-of-synthetic-vlad-son"
+  },
+  "comparison_policy": "Count only observed target comparison genotypes. The same mask is used for all arms of a seed.",
+  "input_observers": [
+    "synthetic-alexandru-ii-mircea",
+    "synthetic-basarab-cel-tanar",
+    "synthetic-basarab-ii",
+    "synthetic-bogdan-iii",
+    "synthetic-dan-i",
+    "synthetic-dan-ii",
+    "synthetic-danciu-elder",
+    "synthetic-danciu-pretender",
+    "synthetic-maria-voichita",
+    "synthetic-mihnea-cel-rau",
+    "synthetic-mihnea-turcitul",
+    "synthetic-mircea-elder",
+    "synthetic-mircea-iii",
+    "synthetic-radu-cel-frumos",
+    "synthetic-radu-cel-mare",
+    "synthetic-radu-de-la-afumati",
+    "synthetic-vlad-calugarul",
+    "synthetic-vlad-son"
+  ],
+  "marker_count": 2464,
+  "model_cutoff": "0.90",
+  "pedigree_sha256": "35b168f883be265f29950c1534a92c8b343dea7d3a2039f81ddbafdadeefca2c",
+  "published_site_rows_verified": 191448,
+  "target": "synthetic-vlad-iii"
+}

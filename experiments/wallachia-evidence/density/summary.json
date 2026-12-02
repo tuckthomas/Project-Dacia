@@ -1,0 +1,83 @@
+{
+  "n_seeds": 12,
+  "loci_per_seed": 112,
+  "n_evaluated": 1344,
+  "arms": {
+    "sparse": {
+      "complete": 145,
+      "complete_correct": 115,
+      "partial": 1119,
+      "partial_correct": 1099,
+      "unresolved": 80,
+      "complete_conditional_accuracy": 0.7931034482758621,
+      "partial_conditional_accuracy": 0.9821268990169795,
+      "complete_fraction": 0.10788690476190477,
+      "joint_correct_complete_fraction": 0.08556547619047619,
+      "posterior_accepted_allele_slots": 1409
+    },
+    "dense": {
+      "complete": 96,
+      "complete_correct": 61,
+      "partial": 1172,
+      "partial_correct": 1132,
+      "unresolved": 76,
+      "complete_conditional_accuracy": 0.6354166666666666,
+      "partial_conditional_accuracy": 0.9658703071672355,
+      "complete_fraction": 0.07142857142857142,
+      "joint_correct_complete_fraction": 0.04538690476190476,
+      "posterior_accepted_allele_slots": 1364
+    }
+  },
+  "paired_seed_delta": {
+    "complete": {
+      "min": -26,
+      "median": -1.0,
+      "mean": -4.083333333333333,
+      "max": 4,
+      "positive": 3,
+      "negative": 6,
+      "unchanged": 3
+    },
+    "complete_correct": {
+      "min": -26,
+      "median": -1.5,
+      "mean": -4.5,
+      "max": 2,
+      "positive": 2,
+      "negative": 7,
+      "unchanged": 3
+    },
+    "partial": {
+      "min": -10,
+      "median": 2.0,
+      "mean": 4.416666666666667,
+      "max": 28,
+      "positive": 8,
+      "negative": 2,
+      "unchanged": 2
+    },
+    "partial_correct": {
+      "min": -9,
+      "median": -0.5,
+      "mean": 2.75,
+      "max": 26,
+      "positive": 5,
+      "negative": 6,
+      "unchanged": 1
+    },
+    "unresolved": {
+      "min": -7,
+      "median": -1.5,
+      "mean": -0.3333333333333333,
+      "max": 10,
+      "positive": 4,
+      "negative": 7,
+      "unchanged": 1
+    }
+  },
+  "complete_switches": {
+    "complete_gained": 25,
+    "complete_lost": 74,
+    "common_complete_disagree": 11
+  }
+}

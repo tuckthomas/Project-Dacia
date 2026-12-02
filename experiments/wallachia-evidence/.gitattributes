@@ -1,0 +1,4 @@
+# Preserve the byte-for-byte research replays, including each CSV writer's line endings.
+*.csv -text whitespace=cr-at-eol
+*.csv linguist-generated=true
+*.json linguist-generated=true

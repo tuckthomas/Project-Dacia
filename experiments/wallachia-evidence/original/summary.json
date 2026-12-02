@@ -1,0 +1,340 @@
+{
+  "original_sha256": {
+    "input/all.geno": "8f7e003281d42a688b0dd97ff51db18e347936083ce9087620d3ff70f2f48008",
+    "input/all.map": "99bd246075e8f947979f39bca0477bc6ccdba7de47f3d24885cacf27f6e9ae68",
+    "input/family.ped": "1146d674d2bfb2013fce0185c314bb73ebc1b00959fd3d9e69a85445bcbe9dd7",
+    "alpha-single.geno_prob.txt": "2fce7bac91cb5514c86637036964f1cd245d6c0f96061251d72a3860bb506508"
+  },
+  "rerun_hashes": {
+    "sons_only": {
+      "sha256_probability_file": "5b19d73881ebc2493b455d79a75570d9cafede2b5d493dc1649c04efd0bccd44",
+      "sha256_log": "3c3450be56a3cd66903248a98ccc311d7870781c8dbdc885cab14af3f4bba338"
+    },
+    "sons_removed": {
+      "sha256_probability_file": "9df5f0d7e2ce774d925698aeb739e3dc2ebb9e5b4fff915b0fbc614cfd9ff56a",
+      "sha256_log": "3c3450be56a3cd66903248a98ccc311d7870781c8dbdc885cab14af3f4bba338"
+    },
+    "all_no_anchor": {
+      "sha256_probability_file": "7cc464b055634796fbbf825217d39da51b746710f603a01eac38d8d697f3994b",
+      "sha256_log": "3dec63ac8d2e288540f7aaafb14304027356f663d612d8b1023b05728edd6b9b"
+    },
+    "sons_no_anchor": {
+      "sha256_probability_file": "849a916d8f69a6a8c1e42ba48a5623e19c6b3b4e51fb58f29e0b69bc870ec2d4",
+      "sha256_log": "02c9df9bd2d1ba2df2d4b367df874ef8b8076ce40c7c1ebc0e07147dc3e0dce2"
+    },
+    "rotated": {
+      "sha256_probability_file": "be0f6135a65589d228fb7c6474c7edd45688d6e77d0c5480b38fd8fa674ecb54",
+      "sha256_log": "7915988684c878728b4d726b7070439f5babdef3fec07b7efc8c52e65108fdcb"
+    },
+    "rotated_no_anchor": {
+      "sha256_probability_file": "fdc7a03e5b8da54c1eee7e50d03426857ebc1fdfd028971fe7bad8a1d4833dc3",
+      "sha256_log": "7915988684c878728b4d726b7070439f5babdef3fec07b7efc8c52e65108fdcb"
+    }
+  },
+  "scores": {
+    "all": {
+      "scorable": 2452,
+      "argmax_correct": 1547,
+      "tied_argmax": 8,
+      "high": 71,
+      "high_correct": 70,
+      "high_without_truth": 0
+    },
+    "sons_only": {
+      "scorable": 2452,
+      "argmax_correct": 1334,
+      "tied_argmax": 0,
+      "high": 71,
+      "high_correct": 70,
+      "high_without_truth": 0
+    },
+    "sons_removed": {
+      "scorable": 2452,
+      "argmax_correct": 1285,
+      "tied_argmax": 0,
+      "high": 0,
+      "high_correct": 0,
+      "high_without_truth": 0
+    },
+    "all_no_anchor": {
+      "scorable": 2452,
+      "argmax_correct": 1548,
+      "tied_argmax": 8,
+      "high": 70,
+      "high_correct": 70,
+      "high_without_truth": 0
+    },
+    "sons_no_anchor": {
+      "scorable": 2452,
+      "argmax_correct": 1334,
+      "tied_argmax": 0,
+      "high": 70,
+      "high_correct": 70,
+      "high_without_truth": 0
+    },
+    "rotated": {
+      "scorable": 2452,
+      "argmax_correct": 1547,
+      "tied_argmax": 8,
+      "high": 70,
+      "high_correct": 70,
+      "high_without_truth": 0
+    },
+    "rotated_no_anchor": {
+      "scorable": 2452,
+      "argmax_correct": 1548,
+      "tied_argmax": 8,
+      "high": 70,
+      "high_correct": 70,
+      "high_without_truth": 0
+    }
+  },
+  "son_status": {
+    "synthetic-mihnea-cel-rau": {
+      "not_assayed": 372,
+      "called": 2056,
+      "no_call": 36
+    },
+    "synthetic-vlad-son": {
+      "not_assayed": 372,
+      "called": 2046,
+      "no_call": 46
+    }
+  },
+  "son_classes": {
+    "neither_homozygous": {
+      "catalog": 831,
+      "scorable": 823,
+      "accepted": 0
+    },
+    "same_homozygotes": {
+      "catalog": 585,
+      "scorable": 584,
+      "accepted": 0
+    },
+    "homozygote_plus_heterozygote": {
+      "catalog": 932,
+      "scorable": 929,
+      "accepted": 1
+    },
+    "opposite_homozygotes": {
+      "catalog": 70,
+      "scorable": 70,
+      "accepted": 70
+    },
+    "homozygote_plus_missing": {
+      "catalog": 46,
+      "scorable": 46,
+      "accepted": 0
+    }
+  },
+  "all18_hard_support": {
+    "0|1|2": {
+      "catalog": 831,
+      "scorable": 823,
+      "accepted": 0
+    },
+    "0|1": {
+      "catalog": 773,
+      "scorable": 769,
+      "accepted": 1
+    },
+    "1|2": {
+      "catalog": 790,
+      "scorable": 790,
+      "accepted": 0
+    },
+    "1": {
+      "catalog": 70,
+      "scorable": 70,
+      "accepted": 70
+    }
+  },
+  "bins": {
+    "[0.000,0.500)": {
+      "catalog": 278,
+      "scorable": 275,
+      "correct": 124
+    },
+    "[0.500,0.600)": {
+      "catalog": 963,
+      "scorable": 957,
+      "correct": 496
+    },
+    "[0.600,0.700)": {
+      "catalog": 664,
+      "scorable": 662,
+      "correct": 448
+    },
+    "[0.700,0.800)": {
+      "catalog": 468,
+      "scorable": 467,
+      "correct": 392
+    },
+    "[0.800,0.900)": {
+      "catalog": 20,
+      "scorable": 20,
+      "correct": 17
+    },
+    "[0.900,0.990)": {
+      "catalog": 0,
+      "scorable": 0,
+      "correct": 0
+    },
+    "[0.990,0.999)": {
+      "catalog": 0,
+      "scorable": 0,
+      "correct": 0
+    },
+    "[0.999,1.000]": {
+      "catalog": 71,
+      "scorable": 71,
+      "correct": 70
+    }
+  },
+  "comparison": {
+    "all": {
+      "overlap_original_high": 71,
+      "extra": [],
+      "lost": []
+    },
+    "sons_only": {
+      "overlap_original_high": 71,
+      "extra": [],
+      "lost": []
+    },
+    "sons_removed": {
+      "overlap_original_high": 0,
+      "extra": [],
+      "lost": [
+        "rs112855002",
+        "rs10782539",
+        "rs137922397",
+        "rs114434528",
+        "rs111255283",
+        "rs6730727",
+        "rs35277487",
+        "rs114238776",
+        "rs115162262",
+        "rs117564145",
+        "rs76545891",
+        "rs73842895",
+        "rs1396534",
+        "rs111826356",
+        "rs17052668",
+        "rs537808906",
+        "rs185962743",
+        "rs112133146",
+        "rs6865728",
+        "rs10076087",
+        "rs60514704",
+        "rs2546486",
+        "rs60689680",
+        "rs73311643",
+        "rs12188576",
+        "rs12215519",
+        "rs74419321",
+        "rs4712554",
+        "rs9453748",
+        "rs4588700",
+        "rs17125283",
+        "rs150735293",
+        "rs111353309",
+        "rs6474100",
+        "rs12005838",
+        "rs77561304",
+        "rs78181876",
+        "rs76752539",
+        "rs7112529",
+        "rs73303335",
+        "rs7136359",
+        "rs189648",
+        "rs78695577",
+        "rs79936616",
+        "rs73409541",
+        "rs28621001",
+        "rs7166482",
+        "rs6496857",
+        "rs80229207",
+        "rs113608042",
+        "rs12597450",
+        "rs78766526",
+        "rs115605806",
+        "rs112089125",
+        "rs9907444",
+        "rs9895055",
+        "rs75257527",
+        "rs34203697",
+        "rs139529488",
+        "rs148418325",
+        "rs28375314",
+        "rs8106913",
+        "rs4808643",
+        "rs61111394",
+        "rs80265203",
+        "rs7268843",
+        "rs2896930",
+        "rs9305254",
+        "rs2834373",
+        "rs5000990",
+        "rs113927162"
+      ]
+    },
+    "all_no_anchor": {
+      "overlap_original_high": 70,
+      "extra": [],
+      "lost": [
+        "rs73303335"
+      ]
+    },
+    "sons_no_anchor": {
+      "overlap_original_high": 70,
+      "extra": [],
+      "lost": [
+        "rs73303335"
+      ]
+    },
+    "rotated": {
+      "overlap_original_high": 70,
+      "extra": [],
+      "lost": [
+        "rs73303335"
+      ]
+    },
+    "rotated_no_anchor": {
+      "overlap_original_high": 70,
+      "extra": [],
+      "lost": [
+        "rs73303335"
+      ]
+    }
+  },
+  "rotation": {
+    "all": {
+      "changed_six_decimal_vectors": [
+        "rs77731159",
+        "rs73303335",
+        "rs116363576",
+        "rs74109839",
+        "rs57705220",
+        "rs55989115"
+      ]
+    },
+    "all_no_anchor": {
+      "changed_six_decimal_vectors": []
+    }
+  },
+  "son_phase_anchors": {
+    "synthetic-mihnea-cel-rau": {
+      "original": "rs73303335",
+      "rotated": "rs57705220"
+    },
+    "synthetic-vlad-son": {
+      "original": "rs77731159",
+      "rotated": "rs57705220"
+    }
+  },
+  "incorrect_high": [
+    "rs73303335"
+  ]
+}
