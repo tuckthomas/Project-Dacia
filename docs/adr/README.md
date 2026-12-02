@@ -1,24 +1,27 @@
 # Architecture decision register
 
-Source: [plan §3.3](../plan.md). Initial register, not approved ADRs. Owner confirmed the product name, private repository and standalone direction; all implementation choices remain proposed pending G0 review.
+All fifteen records are proposed for WP-00 / PRO-5. G0 is **BLOCKED** pending owner decisions, independent reviews, dependency rights and the validation protocol. The owner has confirmed the standalone product, private repository and engine distribution direction for evaluation in ADR-011. Apache-2.0 remains a candidate. Review of this register does not authorize a deployment or a sample.
 
-- [ ] **PROPOSED** — **ADR-001:** Standalone product; no existing genealogy platform dependency. Confirm workspace/tenant model.
-- [ ] **PROPOSED** — **ADR-002:** Modular monolith + separate worker processes. Record measured reasons before splitting services.
-- [ ] **PROPOSED** — **ADR-003:** PostgreSQL for graph metadata and job state; binary artifact store for genotypes. Validate recursive queries and indexing against representative graph sizes.
-- [ ] **PROPOSED** — **ADR-004:** Select canonical reference assembly (proposed GRCh38) and reference resource manifests. Preserve source-build coordinates, normalize with allele-aware mapping, quarantine ambiguous liftover.
-- [ ] **PROPOSED** — **ADR-005:** Use autosomal biallelic SNPs initially; genotype storage schema supports explicit ploidy and extensibility without interpreting other chromosomes as diploid autosomes.
-- [ ] **PROPOSED** — **ADR-006:** Engine adapters behind a stable manifest/protocol; upstream implementations retained as baselines; no in-process Python by default.
-- [ ] **PROPOSED** — **ADR-007:** Confidence and provenance as first-class data, with separate conservative and research profiles.
-- [ ] **PROPOSED** — **ADR-008:** Durable PostgreSQL job orchestration initially, cache keys scoped to workspace and permissions; no distributed job bus until needed.
-- [ ] **PROPOSED** — **ADR-009:** Threat model, authentication and encryption; choose key management and retention policy before real data.
-- [ ] **PROPOSED** — **ADR-010:** Human-specific inference validation plan and acceptance thresholds; explicitly approve population panels and licenses.
-- [ ] **PROPOSED** — **ADR-011:** Source code license, dependency redistribution policy, reference panel terms and private-repository default; owner approval required.
-- [ ] **PROPOSED** — **ADR-012:** Export identity and data-use policy. Reconstructed output never represented as a measured commercial test.
-- [ ] **PROPOSED** — **ADR-013:** Select graph and chromosome visualization after synthetic prototype and accessibility review.
-- [ ] **PROPOSED** — **ADR-014:** Benchmark workload, target hardware, SLOs and performance budget; all targets in §4 are provisional until measured.
-- [ ] **PROPOSED** — **ADR-015:** Establish source-of-truth rules for observation sets and dependency invalidation; use immutable data versions, not silent overwrites.
+| Record | Proposed decision | Required reviewers |
+|---|---|---|
+| [ADR-001](ADR-001-workspace-boundary.md) | Workspace and identity boundary | Owner and security |
+| [ADR-002](ADR-002-module-boundaries.md) | Backend modules and worker processes | Platform and security |
+| [ADR-003](ADR-003-relational-metadata.md) | Relational pedigree and genomic artifact storage | Architecture, storage and QA |
+| [ADR-004](ADR-004-assembly-coordinates.md) | Reference assembly and coordinate conventions | Owner and independent science |
+| [ADR-005](ADR-005-marker-scope.md) | Marker scope and ploidy | Independent science and backend |
+| [ADR-006](ADR-006-engine-protocol.md) | Versioned engine adapter protocol | Independent science and security |
+| [ADR-007](ADR-007-confidence-provenance.md) | Confidence, unresolved copies and provenance | Independent science validation |
+| [ADR-008](ADR-008-job-orchestration.md) | Durable scheduling and permission-scoped cache | Security and integration QA |
+| [ADR-009](ADR-009-privacy-controls.md) | Deployment trust boundary, keys and retention | Owner and independent security reviewer |
+| [ADR-010](ADR-010-validation.md) | Blinded human validation and calibration | Owner and independent scientific reviewer |
+| [ADR-011](ADR-011-distribution.md) | Source, tool and reference distribution | Owner and license reviewer |
+| [ADR-012](ADR-012-research-exports.md) | Research export identity and permissions | Owner and independent science |
+| [ADR-013](ADR-013-visualization.md) | Pedigree and chromosome rendering | Accessibility reviewer and backend |
+| [ADR-014](ADR-014-benchmark-budget.md) | Reference workloads, hardware and service targets | Owner and independent QA |
+| [ADR-015](ADR-015-lineage-invalidation.md) | Immutable observations and dependency invalidation | Security, science and QA |
 
-## Decision template
-For each ADR create `ADR-NNN-short-name.md` with context, options, evidence, decision, consequences, migration/rollback, status (proposed/accepted/rejected/superseded), date, owner and independent reviewer. Include applicable work packages, test evidence and any dependencies. Do not mark accepted without documented approval.
+## Decision procedure
 
-**G0: BLOCKED** — architecture, license, deployment, validation and privacy reviews outstanding.
+For each acceptance, record the deciding person or role, date, specific evidence, agreed constraints and any owner decision. Retain superseded decisions and link replacements. An implementation or a passing fixture does not confer approval. Identify the independent reviewer by name or confirmed role when review occurs.
+
+[Master plan §3.3 and §18](../plan.md) · [Discovery register](../discovery.md) · [WP-00 / PRO-5](https://linear.app/project-dacia/issue/PRO-5/wp-00-discovery-and-architecture-approval)
