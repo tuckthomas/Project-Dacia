@@ -14,7 +14,7 @@
       "selection": "baseline_candidate",
       "source_revision": "9571f3e7b7d8a8245cac7f53c8231e63132d377b",
       "source_url": "https://github.com/williamslab/hapi2/tree/9571f3e7b7d8a8245cac7f53c8231e63132d377b",
-      "nominal_version": null,
+      "nominal_version": "1.97",
       "executable": "hapi2",
       "distribution": "operator_supplied",
       "authorization": "operator_license_required",
