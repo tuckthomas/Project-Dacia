@@ -6,6 +6,7 @@ import subprocess
 import sys
 import tempfile
 import time
+from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
 
@@ -194,6 +195,32 @@ class DiscoveryTests(unittest.TestCase):
         self.executable.unlink()
         os.mkfifo(self.executable)
         self.assert_state(self.report(), "invalid", "executable_unreadable")
+
+    def test_denied_effective_execute_access_prevents_probe(self):
+        def deny_execute(path, mode, *, effective_ids):
+            self.assertTrue(effective_ids)
+            self.assertEqual(mode, os.X_OK)
+            self.assertTrue(path.startswith("/proc/self/fd/"))
+            self.assertTrue(os.path.samestat(os.stat(path), self.executable.stat()))
+            return False
+
+        with patch.object(discover.os, "access", side_effect=deny_execute):
+            self.assert_state(self.report(), "invalid", "executable_access_denied")
+        self.assertFalse(self.marker.exists())
+
+    def test_noexec_mount_prevents_probe(self):
+        def noexec_mount(source_fd):
+            self.assertTrue(os.path.samestat(os.fstat(source_fd), self.executable.stat()))
+            return SimpleNamespace(f_flag=os.ST_NOEXEC)
+
+        with patch.object(discover.os, "fstatvfs", side_effect=noexec_mount):
+            self.assert_state(self.report(), "invalid", "executable_noexec_mount")
+        self.assertFalse(self.marker.exists())
+
+    def test_missing_effective_access_check_prevents_probe(self):
+        with patch.object(discover.os, "access", side_effect=NotImplementedError):
+            self.assert_state(self.report(), "unverified", "executable_access_check_unavailable")
+        self.assertFalse(self.marker.exists())
 
     def test_probe_timeout_includes_descendants_holding_pipes(self):
         late_marker = self.directory / "late-write"

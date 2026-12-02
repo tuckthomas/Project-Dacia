@@ -162,6 +162,17 @@ def valid_config(config):
     )
 
 
+def check_executable_access(source_fd):
+    try:
+        if os.fstatvfs(source_fd).f_flag & os.ST_NOEXEC:
+            raise DiscoveryFailure("invalid", "executable_noexec_mount")
+        can_execute = os.access(f"/proc/self/fd/{source_fd}", os.X_OK, effective_ids=True)
+    except (AttributeError, NotImplementedError, OSError):
+        raise DiscoveryFailure("unverified", "executable_access_check_unavailable") from None
+    if not can_execute:
+        raise DiscoveryFailure("invalid", "executable_access_denied")
+
+
 def copy_executable(path, fd):
     """Hash the same bytes copied for launch, even if the source is replaced."""
     digest = hashlib.sha256()
@@ -170,6 +181,7 @@ def copy_executable(path, fd):
         with open_regular_file(path) as (source, info):
             if info.st_mode & 0o111 == 0 or info.st_mode & (stat.S_ISUID | stat.S_ISGID):
                 raise DiscoveryFailure("invalid", "invalid_executable_mode")
+            check_executable_access(source.fileno())
             if not 0 < info.st_size <= MAX_EXECUTABLE_BYTES:
                 raise DiscoveryFailure("invalid", "invalid_executable_size")
             with os.fdopen(os.dup(fd), "wb") as snapshot:

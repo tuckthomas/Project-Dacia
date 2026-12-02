@@ -25,7 +25,7 @@ Each key in `engines` identifies a candidate in the [engine registry](../registr
 
 | Field | Required value |
 |---|---|
-| `path` | Absolute path to a local, regular file with execute bits set. Configure the file directly when a launcher is installed through a symlink. |
+| `path` | Absolute path to a local, regular file that the current effective user can execute from its source mount. Configure the file directly when a launcher is installed through a symlink. |
 | `sha256` | 64 hexadecimal characters. Record the digest of the trusted local artifact from its installation or build provenance. |
 | `expected_version` | Exact nominal version expected for this installation. It must equal the registry’s reviewed version. |
 | `acknowledge_local_rights` | JSON boolean. `true` acknowledges that the operator has permission to run the local version probe for this artifact. Project-level approval is a separate requirement. |
@@ -39,8 +39,8 @@ The command writes UTF-8 JSON to stdout. A completed report exits with code `0` 
 | Status | Meaning and reason codes |
 |---|---|
 | `absent` | No entry was configured (`not_configured`), or a configured and eligible executable was missing (`executable_missing`). |
-| `invalid` | The entry is malformed (`invalid_engine_config`), or the executable has an invalid type, access, mode, or size (`executable_unreadable`, `invalid_executable_mode`, `invalid_executable_size`). |
-| `unverified` | Operator acknowledgment or registry review is pending (`operator_acknowledgment_required`, `license_review_required`), the artifact could not be verified (`sha256_mismatch`, `executable_snapshot_unavailable`), or the probe failed or exceeded its limits (`probe_failed`, `probe_timeout`, `probe_output_limit`). |
+| `invalid` | The entry is malformed (`invalid_engine_config`), or its executable fails a type, access, mount, mode, or size check (`executable_unreadable`, `executable_access_denied`, `executable_noexec_mount`, `invalid_executable_mode`, `invalid_executable_size`). |
+| `unverified` | Operator acknowledgment or registry review is pending (`operator_acknowledgment_required`, `license_review_required`), the artifact could not be verified (`executable_access_check_unavailable`, `sha256_mismatch`, `executable_snapshot_unavailable`), or the probe failed or exceeded its limits (`probe_failed`, `probe_timeout`, `probe_output_limit`). |
 | `incompatible` | The configured version differs from the registry (`configured_version_mismatch`) or the successful probe returned different version text (`probe_version_mismatch`). |
 | `compatible` | The reviewed local probe completed successfully and both digest and version checks matched (`version_and_sha256_verified`). This state describes local discovery only. Scientific validation, workflow activation and distribution each require separate approval. |
 
@@ -48,7 +48,7 @@ An unreadable or invalid whole configuration or registry exits with code `2` and
 
 ## Process and file boundaries
 
-The command copies at most 256 MiB from an eligible file, hashes those bytes, and seals the Linux in-memory executable before launch through `/proc/self/fd`. This gives the version probe the verified bytes even if the original file changes. The operator supplies an executable that can report its version from this copied image. Installed scripts, library dependencies, and toolchains remain part of the reviewed local installation.
+The command verifies effective execute access and the source mount flags against the opened file before copying. It then copies at most 256 MiB, hashes those bytes, and seals the Linux in-memory executable before launch through `/proc/self/fd`. This gives the version probe the verified bytes even if the original file changes. The operator supplies an executable that can report its version from this copied image. Installed scripts, library dependencies, and toolchains remain part of the reviewed local installation.
 
 The probe uses fixed arguments directly under an empty temporary working directory with stdin closed and a minimal environment. It has a two-second subprocess deadline, a combined 16 KiB output limit, and process group cleanup. The CLI has no network client, package installer, or engine download support. Run only reviewed probes in an isolated local test environment. The subprocess safeguards alone provide no filesystem or network sandbox for the child.
 
