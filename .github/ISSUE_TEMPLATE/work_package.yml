@@ -1,0 +1,39 @@
+name: Work package subtask
+description: Delegate a bounded Project Dacia task
+title: "WP-XX.Y: "
+body:
+  - type: input
+    id: wp
+    attributes:
+      label: Parent work package / issue
+      placeholder: "WP-XX / #N"
+    validations:
+      required: true
+  - type: textarea
+    id: contract
+    attributes:
+      label: Assignment contract
+      value: |
+        Work package:
+        Requirements:
+        Owner role:
+        Independent reviewer:
+        Priority:
+        Prerequisites:
+        Allowed paths:
+        Inputs:
+        Outputs:
+        Acceptance tests:
+        Security constraints:
+        Open questions / stop conditions:
+    validations:
+      required: true
+  - type: checkboxes
+    id: safety
+    attributes:
+      label: Data and review constraints
+      options:
+        - label: Synthetic fixtures only; no family DNA, identifying details or secrets in Git, hosted CI or model prompts.
+          required: true
+        - label: I will record actual test evidence and obtain independent review before claiming completion.
+          required: true
