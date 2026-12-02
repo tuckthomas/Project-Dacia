@@ -1,0 +1,57 @@
+# Private local-development topology. Not production-ready; never ingest real DNA.
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-dacia}
+      POSTGRES_DB: ${POSTGRES_DB:-dacia}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a local development password in .env}
+    volumes:
+      - dacia-dev-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks: [dev]
+  api:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.rust
+    command: ["cargo", "run", "-p", "dacia-api"]
+    environment:
+      DACIA_BIND: "0.0.0.0:8080"
+    ports: ["127.0.0.1:8080:8080"]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/healthz || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+    networks: [dev]
+  worker:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.rust
+    command: ["cargo", "run", "-p", "dacia-worker"]
+    depends_on:
+      db:
+        condition: service_healthy
+    networks: [dev]
+  web:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.web
+    environment:
+      DACIA_API_TARGET: http://api:8080
+    ports: ["127.0.0.1:5173:5173"]
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [dev]
+networks:
+  dev:
+volumes:
+  dacia-dev-db:

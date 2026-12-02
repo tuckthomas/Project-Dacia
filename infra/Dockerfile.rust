@@ -1,0 +1,10 @@
+# Development candidate only; pin digest and verify dependencies in WP-00/01.
+FROM rust:1.90-bookworm
+RUN useradd --create-home --uid 10001 dacia
+WORKDIR /app
+COPY --chown=dacia:dacia Cargo.toml ./
+COPY --chown=dacia:dacia apps/api ./apps/api
+COPY --chown=dacia:dacia apps/worker ./apps/worker
+USER dacia
+ENV CARGO_TARGET_DIR=/home/dacia/target
+RUN cargo build --workspace

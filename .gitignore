@@ -1,0 +1,36 @@
+# Never commit private inputs or derived genetic data.
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.age
+*.sqlite*
+*.db
+*.vcf
+*.vcf.gz
+*.bcf
+*.bed
+*.bim
+*.fam
+*.pgen
+*.pvar
+*.psam
+*.fastq*
+*.bam
+*.cram
+*.parquet
+/data/
+/private/
+/uploads/
+/artifacts/
+/backups/
+/secrets/
+# Local build artifacts
+/target/
+node_modules/
+dist/
+coverage/
+__pycache__/
+.DS_Store
