@@ -7,7 +7,7 @@
   "period": "19th–20th centuries",
   "target_id": "synthetic-claudine-rhedey",
   "report_id": "DAC-TRA-001",
-  "revision": "2.0",
+  "revision": "2.1",
   "scope": "Historical family records with simulated DNA. The target’s own DNA was withheld and used only to check the predictions.",
   "cohort": "Six simulated relatives: Claudine’s three children, their father and both of Claudine’s parents.",
   "summary": "Across 2,454 scorable sites, the family established both letters at 1,037 and one letter at 1,325. The co-parent and the grandparents provide information from two generations.",
@@ -23,7 +23,7 @@
     "accepted": 1037,
     "correct": 1037
   },
-  "comparison_note": "Each row adds relatives while keeping Claudine’s hidden DNA and the spots checked the same. The six-relative row gives the opening result.",
+  "comparison_note": "Original single-site study. Each row adds relatives while keeping Claudine’s hidden DNA and the spots checked the same. The six-relative row gives the opening result.",
   "comparisons": [
     {
       "label": "Three shared children",
@@ -46,8 +46,62 @@
   ],
   "editions": {
     "guide": {
-      "intro": "We gave Countess Claudine and her relatives invented DNA, then put her two test files aside. We tried to work out her DNA first from her children, then from the people on either side of them in the family tree.",
+      "intro": "Original single-site study. We gave Countess Claudine and her relatives invented DNA, then put her two test files aside. We tried to work out her DNA first from her children, then from the people on either side of them in the family tree.",
       "sections": [
+        {
+          "id": "linked-family-comparison",
+          "title": "Linked-marker follow-up",
+          "paragraphs": [
+            "Nearby DNA spots can travel together through a family. In this follow-up, the first fraction shows how many answers were right across all the spots we could check. The second shows how often the answers the method chose to give were right.",
+            "All three groups use the same 2,454 spots. With six relatives the linked method also recovered correct complete pairs at 70.3% and 71.8% of the panel in two fresh simulations. In the children-only group the chromosome-by-chromosome single-site control made the same complete predictions as the linked method."
+          ],
+          "table": {
+            "columns": [
+              "Scenario",
+              "Method or setting",
+              "Correct / eligible",
+              "Correct / accepted"
+            ],
+            "rows": [
+              [
+                "Three children",
+                "AlphaPeel · single site",
+                "120 / 2,454 (4.9%)",
+                "120 / 120 (100.0%)"
+              ],
+              [
+                "Three children",
+                "AlphaPeel · linked sites",
+                "128 / 2,454 (5.2%)",
+                "128 / 134 (95.5%)"
+              ],
+              [
+                "Add their father",
+                "AlphaPeel · single site",
+                "462 / 2,454 (18.8%)",
+                "462 / 462 (100.0%)"
+              ],
+              [
+                "Add their father",
+                "AlphaPeel · linked sites",
+                "591 / 2,454 (24.1%)",
+                "591 / 638 (92.6%)"
+              ],
+              [
+                "Add Claudine’s parents",
+                "AlphaPeel · single site",
+                "1,037 / 2,454 (42.3%)",
+                "1,037 / 1,037 (100.0%)"
+              ],
+              [
+                "Add Claudine’s parents",
+                "AlphaPeel · linked sites",
+                "1,802 / 2,454 (73.4%)",
+                "1,802 / 1,804 (99.9%)"
+              ]
+            ]
+          }
+        },
         {
           "id": "through-daughter",
           "title": "A daughter shows where one letter came from",
@@ -73,8 +127,62 @@
       ]
     },
     "technical": {
-      "intro": "Three nested observation cohorts hold target, pedigree, assay masks and comparison loci fixed. Exact single-locus transmission constraints and external posterior probabilities are scored separately against withheld synthetic calls.",
+      "intro": "Original single-site study. Three nested observation cohorts hold target, pedigree, assay masks and comparison loci fixed. Exact single-locus transmission constraints and external posterior probabilities are scored separately against withheld synthetic calls.",
       "sections": [
+        {
+          "id": "linked-family-comparison",
+          "title": "Linked-marker follow-up",
+          "paragraphs": [
+            "Correct / eligible measures the yield over sites with a scorable withheld target genotype. Correct / accepted measures agreement only among accepted complete genotypes. Each row displays its own denominators. The run counts are deposited in experiments/linked-family-comparison/results.json.",
+            "All three groups use the same 2,454 spots. With six relatives the linked method also recovered correct complete pairs at 70.3% and 71.8% of the panel in two fresh simulations. In the children-only group the chromosome-by-chromosome single-site control made the same complete predictions as the linked method."
+          ],
+          "table": {
+            "columns": [
+              "Scenario",
+              "Method or setting",
+              "Correct / eligible",
+              "Correct / accepted"
+            ],
+            "rows": [
+              [
+                "Three children",
+                "AlphaPeel · single site",
+                "120 / 2,454 (4.9%)",
+                "120 / 120 (100.0%)"
+              ],
+              [
+                "Three children",
+                "AlphaPeel · linked sites",
+                "128 / 2,454 (5.2%)",
+                "128 / 134 (95.5%)"
+              ],
+              [
+                "Add their father",
+                "AlphaPeel · single site",
+                "462 / 2,454 (18.8%)",
+                "462 / 462 (100.0%)"
+              ],
+              [
+                "Add their father",
+                "AlphaPeel · linked sites",
+                "591 / 2,454 (24.1%)",
+                "591 / 638 (92.6%)"
+              ],
+              [
+                "Add Claudine’s parents",
+                "AlphaPeel · single site",
+                "1,037 / 2,454 (42.3%)",
+                "1,037 / 1,037 (100.0%)"
+              ],
+              [
+                "Add Claudine’s parents",
+                "AlphaPeel · linked sites",
+                "1,802 / 2,454 (73.4%)",
+                "1,802 / 1,804 (99.9%)"
+              ]
+            ]
+          }
+        },
         {
           "id": "simulation-and-masking",
           "title": "Simulation, assay masks and comparison panel",
@@ -354,6 +462,10 @@
     ]
   },
   "sources": [
+    {
+      "label": "Linked-family study · frozen evidence and reproduction instructions",
+      "url": "https://github.com/tuckthomas/Project-Dacia/tree/a338636708073344d8be07d4de8e62bb94511eec/experiments/linked-family-comparison/transylvania"
+    },
     {
       "label": "Transylvanian protocol, frozen inputs and per-site predictions",
       "url": "https://github.com/tuckthomas/Project-Dacia/tree/95d6661746fa9f065a82045d001b7b2b37475f95/fixtures/synthetic/transylvania"

@@ -11,6 +11,8 @@ const reportEditions = [
 ] as const;
 
 type EditionLink = typeof reportEditions[number];
+const linkedSectionId = 'linked-family-comparison';
+const externalSectionId = 'external-engine-comparison';
 
 function currentEdition(): ReportEditionId {
   return new URLSearchParams(window.location.search).get('view') === 'technical' ? 'technical' : 'guide';
@@ -92,14 +94,22 @@ function EditionTabs({ selected, onSelect }: { selected: ReportEditionId; onSele
   </div>;
 }
 
-function EditionActions({ report, edition, hasNotes }: { report: ResearchReport; edition: EditionLink; hasNotes: boolean }) {
+function EditionActions({ report, edition, hasNotes, hasLinkedFollowUp, hasExternalComparison }: {
+  report: ResearchReport;
+  edition: EditionLink;
+  hasNotes: boolean;
+  hasLinkedFollowUp: boolean;
+  hasExternalComparison: boolean;
+}) {
   const guide = edition.id === 'guide';
   const file = report.editions ? `${report.id}-${edition.id}.pdf` : `${report.id}.pdf`;
   const downloadLabel = report.editions ? edition.downloadLabel : 'Download original report PDF';
 
   return <div className="edition-actions">
     <nav className="report-toc" aria-label="In this report">
-      <a href="#metrics">{guide ? 'Family evidence' : 'Metrics'}</a>
+      {hasLinkedFollowUp && <a href={`#report-section-${linkedSectionId}`}>Linked-marker results</a>}
+      {hasExternalComparison && <a href={`#report-section-${externalSectionId}`}>External engine results</a>}
+      <a href="#metrics">{hasLinkedFollowUp ? 'Original results' : guide ? 'Family evidence' : 'Metrics'}</a>
       {report.comparisons.length > 0 && <a href="#report-scenarios">Scenarios</a>}
       {hasNotes && <a href="#report-notes">{guide ? 'What to know' : 'Methods and interpretation'}</a>}
       <a href="#family-pedigree">Pedigree</a>
@@ -134,6 +144,17 @@ function SectionTable({ title, table }: { title: string; table: ReportTable }) {
       </tr>)}</tbody>
     </table>
   </div>;
+}
+
+function StudyComparison({ section }: { section: ReportSection }) {
+  const { id, title, paragraphs, table } = section;
+  return <section className="research-section research-comparison" id={`report-section-${id}`} aria-labelledby={`report-heading-${id}`}>
+    <div className="research-section-heading">
+      <h2 id={`report-heading-${id}`}>{title}</h2>
+      {paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+    </div>
+    {table && <SectionTable title={title} table={table} />}
+  </section>;
 }
 
 function ReportNotes({ sections, guide }: { sections: ReportSection[]; guide: boolean }) {
@@ -185,6 +206,9 @@ function ReportContent({ report }: { report: ResearchReport }) {
       const active = selected === edition.id;
       const guide = edition.id === 'guide';
       const contents = report.editions?.[edition.id] ?? { intro: report.summary, sections: report.sections };
+      const linkedFollowUp = contents.sections.find(({ id }) => id === linkedSectionId);
+      const externalComparison = contents.sections.find(({ id }) => id === externalSectionId);
+      const notes = contents.sections.filter(({ id }) => id !== linkedSectionId && id !== externalSectionId);
       return <section
         className={`edition-panel edition-${edition.id}`}
         key={edition.id}
@@ -195,10 +219,13 @@ function ReportContent({ report }: { report: ResearchReport }) {
         tabIndex={active ? 0 : -1}
       >
         {active && <>
-          <EditionActions report={report} edition={edition} hasNotes={contents.sections.length > 0} />
+          <EditionActions report={report} edition={edition} hasNotes={notes.length > 0}
+            hasLinkedFollowUp={Boolean(linkedFollowUp)} hasExternalComparison={Boolean(externalComparison)} />
+          {linkedFollowUp && <StudyComparison section={linkedFollowUp} />}
+          {externalComparison && <StudyComparison section={externalComparison} />}
           {guide ? <GuideOverview report={report} intro={contents.intro} /> : <ReportMetrics report={report} intro={contents.intro} />}
           <ScenarioComparison comparisons={report.comparisons} guide={guide} note={report.comparison_note} />
-          <ReportNotes sections={contents.sections} guide={guide} />
+          <ReportNotes sections={notes} guide={guide} />
         </>}
       </section>;
     })}

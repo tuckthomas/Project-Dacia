@@ -52,7 +52,7 @@ export function GuideModelSummary({ report }: { report: ResearchReport }) {
 
   return <section className="guide-model-summary" aria-labelledby="guide-model-title">
     <h3 id="guide-model-title">What the software got right</h3>
-    <p className="guide-model-cohort"><strong>Relatives in the main run</strong> {report.cohort}</p>
+    <p className="guide-model-cohort"><strong>Relatives in the original run</strong> {report.cohort}</p>
     <p className="guide-yield">
       <strong>{correct} <span>of</span> {formatCount.format(evidence.scorable)}</strong>
       <span>{rate(model.correct, evidence.scorable)} of all DNA sites checked had both letters correct</span>

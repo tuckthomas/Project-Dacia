@@ -24,5 +24,8 @@ python3 -B scripts/generate_transylvanian_dna.py --check
 python3 -B fixtures/synthetic/transylvania/study.py --check
 python3 -B fixtures/synthetic/olt/generate.py --check
 python3 -B fixtures/synthetic/olt/experiment.py --check
+python3 -B experiments/linked-family-comparison/olt/recap/verify.py
+python3 -B experiments/linked-family-comparison/olt/recap/ibd/check_evidence.py
+python3 -B experiments/linked-family-comparison/build_summary.py --check
 python3 -B scripts/build_example_reports.py --check
 python3 -B -m unittest discover -s tests/reports -v

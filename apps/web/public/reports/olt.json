@@ -7,7 +7,7 @@
   "period": "1883–2014 (birth years)",
   "target_id": "synthetic-olt-elena",
   "report_id": "DAC-OLT-001",
-  "revision": "1.0",
+  "revision": "1.1",
   "scope": "Every person, relationship and DNA test in this Romanian family example is fictional.",
   "cohort": "The primary comparison used 83 relatives. Elena, her husband Ion, and both of Elena’s parents were missing from the DNA supplied to the model.",
   "summary": "With 83 relatives, the software correctly filled in both letters at 1,091 of 2,458 spots. Under the rules of inheritance the family settled both letters at 337 spots and one letter at another 1,863.",
@@ -57,8 +57,104 @@
   ],
   "editions": {
     "guide": {
-      "intro": "We invented a Romanian family large enough to ask a practical question. If a grandmother never took a DNA test, how much could her children, grandchildren and other relatives tell us? We hid Elena’s test before every prediction, then opened it to see which answers were right.",
+      "intro": "Original single-site study. We invented a Romanian family large enough to ask a practical question. If a grandmother never took a DNA test, how much could her children, grandchildren and other relatives tell us? We hid Elena’s test before every prediction, then opened it to see which answers were right.",
       "sections": [
+        {
+          "id": "linked-family-comparison",
+          "title": "Linked-marker follow-up",
+          "paragraphs": [
+            "Nearby DNA spots can travel together through a family. In this follow-up, the first fraction shows how many answers were right across all the spots we could check. The second shows how often the answers the method chose to give were right.",
+            "The 83-relative group withholds Elena, her husband, and her parents. The 86-relative group adds the husband and both parents. All methods score Elena’s same 2,458 withheld positions."
+          ],
+          "table": {
+            "columns": [
+              "Scenario",
+              "Method or setting",
+              "Correct / eligible",
+              "Correct / accepted"
+            ],
+            "rows": [
+              [
+                "83 relatives",
+                "AlphaPeel · single site",
+                "1,091 / 2,458 (44.4%)",
+                "1,091 / 1,113 (98.0%)"
+              ],
+              [
+                "83 relatives",
+                "AlphaPeel · linked sites",
+                "2,354 / 2,458 (95.8%)",
+                "2,354 / 2,405 (97.9%)"
+              ],
+              [
+                "86 relatives",
+                "AlphaPeel · single site",
+                "2,066 / 2,458 (84.1%)",
+                "2,066 / 2,087 (99.0%)"
+              ],
+              [
+                "86 relatives",
+                "AlphaPeel · linked sites",
+                "2,430 / 2,458 (98.9%)",
+                "2,430 / 2,431 (100.0%)"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "external-engine-comparison",
+          "title": "External engine comparison",
+          "paragraphs": [
+            "The first fraction counts correct letter pairs out of the DNA spots that could be checked. The second counts correct pairs out of the complete answers the method reported. Some methods give letter pairs directly. Others give a pair when it reaches a confidence cutoff.",
+            "GIGI tried different ways DNA could have passed through the family. We show two runs with different amounts of sampling. Even in the larger run, at about six in ten spots none of its sampled patterns fit the relatives. HAPI2 and RECAP first used nine siblings to reconstruct their parents. Under the standard settings the software stopped when it found no matching stretches. Keeping more nearby markers let it finish. For that run we counted a pair when the answer was the same for either parent, or when the tested relatives identified Elena at that spot. All candidate stretches crossed gaps with no measurements."
+          ],
+          "table": {
+            "columns": [
+              "Scenario",
+              "Method or setting",
+              "Correct / eligible",
+              "Correct / reported pairs"
+            ],
+            "rows": [
+              [
+                "83 relatives",
+                "GIGI/MORGAN · 100 inheritance samples",
+                "508 / 2,458 (20.7%)",
+                "508 / 536 (94.8%)"
+              ],
+              [
+                "83 relatives",
+                "GIGI/MORGAN · 1,000 inheritance samples",
+                "770 / 2,458 (31.3%)",
+                "770 / 816 (94.4%)"
+              ],
+              [
+                "83 relatives",
+                "HAPI2 + RECAP · keep nearby markers",
+                "645 / 2,458 (26.2%)",
+                "645 / 649 (99.4%)"
+              ],
+              [
+                "86 relatives",
+                "GIGI/MORGAN · 100 inheritance samples",
+                "576 / 2,458 (23.4%)",
+                "576 / 585 (98.5%)"
+              ],
+              [
+                "86 relatives",
+                "GIGI/MORGAN · 1,000 inheritance samples",
+                "909 / 2,458 (37.0%)",
+                "909 / 919 (98.9%)"
+              ],
+              [
+                "86 relatives",
+                "HAPI2 + RECAP · keep nearby markers",
+                "1,173 / 2,458 (47.7%)",
+                "1,173 / 1,180 (99.4%)"
+              ]
+            ]
+          }
+        },
         {
           "id": "elena-family",
           "title": "Eleven children, eleven different branches",
@@ -101,8 +197,104 @@
       ]
     },
     "technical": {
-      "intro": "A masked-target experiment on a 95-person, loop-free fictional pedigree compares nested sampling of nuclear, descendant and collateral relatives. The prespecified primary cohort withholds the target, her co-parent and her two parents.",
+      "intro": "Original single-site study. A masked-target experiment on a 95-person, loop-free fictional pedigree compares nested sampling of nuclear, descendant and collateral relatives. The prespecified primary cohort withholds the target, her co-parent and her two parents.",
       "sections": [
+        {
+          "id": "linked-family-comparison",
+          "title": "Linked-marker follow-up",
+          "paragraphs": [
+            "Correct / eligible measures the yield over sites with a scorable withheld target genotype. Correct / accepted measures agreement only among accepted complete genotypes. Each row displays its own denominators. The run counts are deposited in experiments/linked-family-comparison/results.json.",
+            "The 83-relative group withholds Elena, her husband, and her parents. The 86-relative group adds the husband and both parents. All methods score Elena’s same 2,458 withheld positions."
+          ],
+          "table": {
+            "columns": [
+              "Scenario",
+              "Method or setting",
+              "Correct / eligible",
+              "Correct / accepted"
+            ],
+            "rows": [
+              [
+                "83 relatives",
+                "AlphaPeel · single site",
+                "1,091 / 2,458 (44.4%)",
+                "1,091 / 1,113 (98.0%)"
+              ],
+              [
+                "83 relatives",
+                "AlphaPeel · linked sites",
+                "2,354 / 2,458 (95.8%)",
+                "2,354 / 2,405 (97.9%)"
+              ],
+              [
+                "86 relatives",
+                "AlphaPeel · single site",
+                "2,066 / 2,458 (84.1%)",
+                "2,066 / 2,087 (99.0%)"
+              ],
+              [
+                "86 relatives",
+                "AlphaPeel · linked sites",
+                "2,430 / 2,458 (98.9%)",
+                "2,430 / 2,431 (100.0%)"
+              ]
+            ]
+          }
+        },
+        {
+          "id": "external-engine-comparison",
+          "title": "External engine comparison",
+          "paragraphs": [
+            "Each row uses its own eligible target-site denominator and method-specific reporting rule. Correct / reported pairs is concordance among reported complete diploid genotypes. The notes identify probability thresholds, hard-call rules and any upstream run without a score.",
+            "GIGI 1.06.1 used MORGAN 3.4 gl_auto inheritance vectors and a genotype probability cutoff of 0.90. At 1,000 draws, 1,514 and 1,519 sites had zero compatible vectors and counted as abstentions in the 83- and 86-relative cohorts, respectively. The two runs used different seeds and sample depths. A matched-depth sensitivity is available in the study data. For HAPI2 + HAPI-RECAP we supplied shared segments from IBDseq on unphased relatives. The published RECAP experiment used TPBWT on phased data. Default IBDseq detected no qualifying segments in either cohort. Unmodified RECAP exited before writing a VCF. An empty-input compatibility run emitted zero sites. Disabling LD thinning yielded 79 and 94 segments, all spanning gaps of at least 8.23 cM. RECAP emits hard calls. We required two distinct source copies plus an answer invariant to parent labels, or unique orientation at the site using the observed spouse and parents. The 86-relative cohort added 575 uniquely oriented calls to 605 invariant calls. No orientation was propagated between sites."
+          ],
+          "table": {
+            "columns": [
+              "Scenario",
+              "Method or setting",
+              "Correct / eligible",
+              "Correct / reported pairs"
+            ],
+            "rows": [
+              [
+                "83 relatives",
+                "GIGI/MORGAN · 100 inheritance samples",
+                "508 / 2,458 (20.7%)",
+                "508 / 536 (94.8%)"
+              ],
+              [
+                "83 relatives",
+                "GIGI/MORGAN · 1,000 inheritance samples",
+                "770 / 2,458 (31.3%)",
+                "770 / 816 (94.4%)"
+              ],
+              [
+                "83 relatives",
+                "HAPI2 + RECAP · keep nearby markers",
+                "645 / 2,458 (26.2%)",
+                "645 / 649 (99.4%)"
+              ],
+              [
+                "86 relatives",
+                "GIGI/MORGAN · 100 inheritance samples",
+                "576 / 2,458 (23.4%)",
+                "576 / 585 (98.5%)"
+              ],
+              [
+                "86 relatives",
+                "GIGI/MORGAN · 1,000 inheritance samples",
+                "909 / 2,458 (37.0%)",
+                "909 / 919 (98.9%)"
+              ],
+              [
+                "86 relatives",
+                "HAPI2 + RECAP · keep nearby markers",
+                "1,173 / 2,458 (47.7%)",
+                "1,173 / 1,180 (99.4%)"
+              ]
+            ]
+          }
+        },
         {
           "id": "design",
           "title": "Pedigree, gene drop and assay design",
@@ -338,7 +530,7 @@
       }
     }
   ],
-  "comparison_note": "Each row keeps Elena’s hidden DNA and the spots checked the same. The 83-relative group gives the main result. Only the last row includes Elena’s husband and parents.",
+  "comparison_note": "Original single-site study. Each row keeps Elena’s hidden DNA and the spots checked the same. The 83-relative group gives the main result. Only the last row includes Elena’s husband and parents.",
   "pedigree": {
     "schema": "dacia-fictional-olt-v1",
     "synthetic": true,
@@ -1389,6 +1581,10 @@
   },
   "sources": [
     {
+      "label": "Linked-family study · frozen evidence and reproduction instructions",
+      "url": "https://github.com/tuckthomas/Project-Dacia/tree/a338636708073344d8be07d4de8e62bb94511eec/experiments/linked-family-comparison/olt"
+    },
+    {
       "label": "Popescu family design, protocol, simulated files and masked-target results",
       "url": "https://github.com/tuckthomas/Project-Dacia/tree/361472c503b57a613731478e1a0fe08dcf7cbdfe/fixtures/synthetic/olt"
     },
@@ -1403,6 +1599,30 @@
     {
       "label": "Whalen et al. (2018), Hybrid peeling for calling, phasing and imputation in pedigrees",
       "url": "https://doi.org/10.1186/s12711-018-0438-2"
+    },
+    {
+      "label": "MORGAN 3.4 gl_auto · Elizabeth A. Thompson and colleagues, University of Washington",
+      "url": "https://sites.stat.washington.edu/thompson/Genepi/MORGAN/Morgan.shtml"
+    },
+    {
+      "label": "Elizabeth A. Thompson (2011), The Structure of Genetic Linkage Data: From LIPED to 1M SNPs",
+      "url": "https://doi.org/10.1159/000313555"
+    },
+    {
+      "label": "GIGI · Charles Y. K. Cheung, Elizabeth A. Thompson and Ellen M. Wijsman (2013)",
+      "url": "https://doi.org/10.1016/j.ajhg.2013.02.011"
+    },
+    {
+      "label": "HAPI2 source · Amy Williams",
+      "url": "https://github.com/williamslab/hapi2/tree/9571f3e7b7d8a8245cac7f53c8231e63132d377b"
+    },
+    {
+      "label": "HAPI-RECAP · developed by 23andMe, Inc. © 2024",
+      "url": "https://github.com/williamslab/hapi-recap/blob/a8b0807c3c19f1c6c505154c3ac9cc47d382e7d6/LICENSE.txt"
+    },
+    {
+      "label": "Ying Qiao et al. (2024), Reconstructing parent genomes using siblings and other relatives",
+      "url": "https://doi.org/10.1101/2024.05.10.593578"
     }
   ]
 }

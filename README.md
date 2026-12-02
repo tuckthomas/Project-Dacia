@@ -23,3 +23,5 @@ Open **Research reports** in the running app and choose a family. The **Family g
 - [Elena Popescu of Olt](fixtures/synthetic/olt/README.md) is a fictional Romanian grandmother with eleven children. The study tests how much a much larger family can tell us when different branches supply DNA.
 
 Each example includes a GEDCOM pedigree and simulated DNA in two consumer-style formats. The first two pedigrees draw on historical sources. All people and relationships in the Olt example are invented. The reports distinguish directly supported letters, model confidence and correct complete answers per 100 scorable sites. [Report generation instructions](scripts/example-pdf.md)
+
+The reports also show what changes when the same software follows inherited stretches of DNA across neighboring markers. The study records which pairs the software called, which matched the withheld answer, and how often the answer changed in fresh simulations. [Linked-marker and external-engine comparisons](experiments/linked-family-comparison/README.md)

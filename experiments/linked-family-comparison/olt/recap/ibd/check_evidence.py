@@ -100,6 +100,11 @@ def main():
     )
     assert digest(raw_phase) == summary["hapi2_phase_sha256"]
     phase = json.loads(raw_phase)
+    if args.replay:
+        for filename, expected_hash in summary["map_hashes"].items():
+            assert (
+                digest((args.replay / "maps" / filename).read_bytes()) == expected_hash
+            )
     assert all(
         digest((args.fixture / file).read_bytes()) == h
         for file, h in summary["fixture_files"].items()
@@ -219,6 +224,10 @@ def main():
             )
             assert len(expected) == stat["slot_to_eligible"]
             if args.replay:
+                generated_rows = read_table(
+                    args.replay / arm / variant / "slot_segments.tsv"
+                )
+                assert generated_rows == (candidates if is_unthinned else [])
                 check_replay(args.replay, arm, variant, batch, expected, stat)
             print(
                 f"{arm} / {variant}: {len(batch)} batches, {len(expected)} exported candidates"

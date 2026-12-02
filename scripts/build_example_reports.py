@@ -9,13 +9,29 @@ from example_report_science import historical_technical
 ROOT = Path(__file__).resolve().parents[1]
 FIXTURES = ROOT / "fixtures/synthetic"
 STUDY = ROOT / "experiments/wallachia-evidence"
+LINKED_RESULTS = ROOT / "experiments/linked-family-comparison/results.json"
 OUTPUT = ROOT / "apps/web/public/reports"
 ENGINE = "AlphaPeel 1.4.0"
 ENGINE_URL = "https://pypi.org/project/AlphaPeel/1.4.0/"
 METHOD_SOURCE = {"label": "Whalen et al. (2018), Hybrid peeling for calling, phasing and imputation in pedigrees",
                  "url": "https://doi.org/10.1186/s12711-018-0438-2"}
+EXTERNAL_ENGINE_SOURCES = [
+    {"label": "MORGAN 3.4 gl_auto · Elizabeth A. Thompson and colleagues, University of Washington",
+     "url": "https://sites.stat.washington.edu/thompson/Genepi/MORGAN/Morgan.shtml"},
+    {"label": "Elizabeth A. Thompson (2011), The Structure of Genetic Linkage Data: From LIPED to 1M SNPs",
+     "url": "https://doi.org/10.1159/000313555"},
+    {"label": "GIGI · Charles Y. K. Cheung, Elizabeth A. Thompson and Ellen M. Wijsman (2013)",
+     "url": "https://doi.org/10.1016/j.ajhg.2013.02.011"},
+    {"label": "HAPI2 source · Amy Williams",
+     "url": "https://github.com/williamslab/hapi2/tree/9571f3e7b7d8a8245cac7f53c8231e63132d377b"},
+    {"label": "HAPI-RECAP · developed by 23andMe, Inc. © 2024",
+     "url": "https://github.com/williamslab/hapi-recap/blob/a8b0807c3c19f1c6c505154c3ac9cc47d382e7d6/LICENSE.txt"},
+    {"label": "Ying Qiao et al. (2024), Reconstructing parent genomes using siblings and other relatives",
+     "url": "https://doi.org/10.1101/2024.05.10.593578"},
+]
 SCOPE = "Historical family records with simulated DNA. The target’s own DNA was withheld and used only to check the predictions."
 STUDY_URL = "https://github.com/tuckthomas/Project-Dacia/tree/89f277929dafa243bc20bb35a7291ab8f8b2e194/experiments/wallachia-evidence"
+LINKED_STUDY_URL = "https://github.com/tuckthomas/Project-Dacia/tree/a338636708073344d8be07d4de8e62bb94511eec/experiments/linked-family-comparison"
 
 
 def read(path):
@@ -42,9 +58,94 @@ def edition(intro, *sections):
 
 
 def comparison(label, scorable, accepted, correct):
-    if not (0 <= correct <= accepted <= scorable and scorable > 0):
+    if any(type(count) is not int for count in (scorable, accepted, correct)) or not (
+        0 <= correct <= accepted <= scorable and scorable > 0
+    ):
         raise ValueError(f"Invalid comparison counts for {label}")
     return dict(label=label, scorable=scorable, accepted=accepted, correct=correct)
+
+
+def ratio_label(correct, total, empty="no accepted calls"):
+    share = f"{correct / total:.1%}" if total else empty
+    return f"{correct:,} / {total:,} ({share})"
+
+
+def study_rows(entries, case, empty="no accepted calls"):
+    if not isinstance(entries, list):
+        raise ValueError(f"Invalid study rows for {case}")
+    rows = []
+    seen = set()
+    for entry in entries:
+        label, mode = entry["label"], entry["mode"]
+        if not all(isinstance(value, str) and value.strip() for value in (label, mode)) or (label, mode) in seen:
+            raise ValueError(f"Invalid or repeated study label for {case}")
+        seen.add((label, mode))
+        row = comparison(label, entry["scorable"], entry["accepted"], entry["correct"])
+        rows.append([
+            label, mode, ratio_label(row["correct"], row["scorable"]),
+            ratio_label(row["correct"], row["accepted"], empty),
+        ])
+    return rows
+
+
+def add_external_comparison(report, external):
+    rows = study_rows(external["rows"], report["id"], empty="no reported pairs")
+    data = table(["Scenario", "Method or setting", "Correct / eligible", "Correct / reported pairs"], rows) if rows else None
+    explanations = {
+        "guide": (
+            "The first fraction counts correct letter pairs out of the DNA spots that could be checked. The second counts "
+            "correct pairs out of the complete answers the method reported. Some methods give letter pairs directly. "
+            "Others give a pair when it reaches a confidence cutoff."
+        ),
+        "technical": (
+            "Each row uses its own eligible target-site denominator and method-specific reporting rule. Correct / reported "
+            "pairs is concordance among reported complete diploid genotypes. The notes identify probability thresholds, "
+            "hard-call rules and any upstream run without a score."
+        ),
+    }
+    for key, explanation in explanations.items():
+        note = external[f"{key}_note"]
+        if not isinstance(note, str) or not note.strip():
+            raise ValueError(f"Missing external study explanation for {report['id']} {key}")
+        paragraphs = [explanation, note] if rows else [note]
+        report["editions"][key]["sections"].insert(
+            1, section("external-engine-comparison", "External engine comparison", *paragraphs, data=data)
+        )
+    report["sources"].extend(EXTERNAL_ENGINE_SOURCES)
+
+
+def add_linked_follow_up(report, results):
+    note = results["note"]
+    rows = study_rows(results["rows"], report["id"])
+    if not isinstance(note, str) or not note.strip() or not rows:
+        raise ValueError(f"Missing linked study rows or scope for {report['id']}")
+
+    data = table(["Scenario", "Method or setting", "Correct / eligible", "Correct / accepted"], rows)
+    guide_explanation = (
+        "Nearby DNA spots can travel together through a family. In this follow-up, the first fraction shows how many "
+        "answers were right across all the spots we could check. The second shows how often the answers the method "
+        "chose to give were right."
+    )
+    technical_explanation = (
+        "Correct / eligible measures the yield over sites with a scorable withheld target genotype. Correct / accepted "
+        "measures agreement only among accepted complete genotypes. Each row displays its own denominators. "
+        "The run counts are deposited in experiments/linked-family-comparison/results.json."
+    )
+    for key, explanation in (("guide", guide_explanation), ("technical", technical_explanation)):
+        view = report["editions"][key]
+        view["intro"] = f"Original single-site study. {view['intro']}"
+        view["sections"].insert(0, section("linked-family-comparison", "Linked-marker follow-up", explanation, note, data=data))
+
+    if "external" in results:
+        add_external_comparison(report, results["external"])
+
+    report["sources"].insert(0, {
+        "label": "Linked-family study · frozen evidence and reproduction instructions",
+        "url": f"{LINKED_STUDY_URL}/{report['id']}",
+    })
+    report["comparison_note"] = f"Original single-site study. {report['comparison_note']}"
+    major, minor = report["revision"].split(".")
+    report["revision"] = f"{major}.{int(minor) + 1}"
 
 
 def family(id_):
@@ -322,15 +423,29 @@ def main():
     parser.add_argument("--case", choices=cases)
     parser.add_argument("--check", action="store_true", help="Verify that the website data is current without writing")
     args = parser.parse_args()
+    try:
+        linked = read(LINKED_RESULTS)
+    except FileNotFoundError:
+        raise SystemExit(f"Missing linked study results: {LINKED_RESULTS.relative_to(ROOT)}") from None
+    if not isinstance(linked, dict) or linked.get("schema") != 1 or not isinstance(linked.get("cases"), dict):
+        raise SystemExit(f"Invalid linked study schema: {LINKED_RESULTS.relative_to(ROOT)}")
+    linked_cases = linked["cases"]
+
+    generated = []
     for id_, build in cases.items():
         if args.case and args.case != id_:
             continue
+        if id_ not in linked_cases:
+            raise SystemExit(f"Missing linked study results for {id_} in {LINKED_RESULTS.relative_to(ROOT)}")
         report = build()
+        add_linked_follow_up(report, linked_cases[id_])
         counts = report["evidence"]
         if sum(counts[k] for k in ("both", "one", "neither")) != counts["scorable"]:
             raise ValueError(f"Inconsistent evidence counts in {id_}")
         encoded = (json.dumps(report, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-        path = OUTPUT / f"{id_}.json"
+        generated.append((OUTPUT / f"{id_}.json", encoded))
+
+    for path, encoded in generated:
         if args.check:
             if not path.is_file() or path.read_bytes() != encoded:
                 raise SystemExit(f"Outdated report data: {path}")

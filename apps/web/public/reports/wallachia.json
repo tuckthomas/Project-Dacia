@@ -7,7 +7,7 @@
   "period": "14th–16th centuries",
   "target_id": "synthetic-vlad-iii",
   "report_id": "DAC-WAL-001",
-  "revision": "2.0",
+  "revision": "2.1",
   "scope": "Historical family records with simulated DNA. The target’s own DNA was withheld and used only to check the predictions.",
   "cohort": "18 simulated relatives, including two sons with separate, untyped mothers in this example.",
   "summary": "At 70 sites, one son carried two copies of one letter and the other son carried two copies of the other. Their father had to carry both. At another 1,559 sites, the family established one letter.",
@@ -23,7 +23,7 @@
     "accepted": 71,
     "correct": 70
   },
-  "comparison_note": "Each group below was tested on 12 fresh sets of simulated family DNA. The opening result describes Vlad’s original simulated test.",
+  "comparison_note": "Original single-site study. Each group below was tested on 12 fresh sets of simulated family DNA. The opening result describes Vlad’s original simulated test.",
   "comparisons": [
     {
       "label": "Original 18 relatives",
@@ -64,8 +64,74 @@
   ],
   "editions": {
     "guide": {
-      "intro": "What could Vlad’s sons tell us about their father if his own DNA test were missing? We gave each person in his family tree invented DNA, set Vlad’s test aside, and checked the family’s answers against it afterward.",
+      "intro": "Original single-site study. What could Vlad’s sons tell us about their father if his own DNA test were missing? We gave each person in his family tree invented DNA, set Vlad’s test aside, and checked the family’s answers against it afterward.",
       "sections": [
+        {
+          "id": "linked-family-comparison",
+          "title": "Linked-marker follow-up",
+          "paragraphs": [
+            "Nearby DNA spots can travel together through a family. In this follow-up, the first fraction shows how many answers were right across all the spots we could check. The second shows how often the answers the method chose to give were right.",
+            "Vlad’s two tested sons had different mothers. Reading nearby spots together recovered more correct pairs, but it also made more wrong calls above the 90% cutoff. The first two groups use the original genome. The other two pool 12 fresh simulations."
+          ],
+          "table": {
+            "columns": [
+              "Scenario",
+              "Method or setting",
+              "Correct / eligible",
+              "Correct / accepted"
+            ],
+            "rows": [
+              [
+                "18 relatives · original",
+                "AlphaPeel · single site",
+                "70 / 2,452 (2.9%)",
+                "70 / 71 (98.6%)"
+              ],
+              [
+                "18 relatives · original",
+                "AlphaPeel · linked sites",
+                "115 / 2,452 (4.7%)",
+                "115 / 172 (66.9%)"
+              ],
+              [
+                "Add a child and one mother · original",
+                "AlphaPeel · single site",
+                "299 / 2,452 (12.2%)",
+                "299 / 300 (99.7%)"
+              ],
+              [
+                "Add a child and one mother · original",
+                "AlphaPeel · linked sites",
+                "859 / 2,452 (35.0%)",
+                "859 / 991 (86.7%)"
+              ],
+              [
+                "18 relatives · 12 repeats",
+                "AlphaPeel · single site",
+                "1,297 / 29,456 (4.4%)",
+                "1,297 / 1,302 (99.6%)"
+              ],
+              [
+                "18 relatives · 12 repeats",
+                "AlphaPeel · linked sites",
+                "2,192 / 29,456 (7.4%)",
+                "2,192 / 2,782 (78.8%)"
+              ],
+              [
+                "Add a child and one mother · 12 repeats",
+                "AlphaPeel · single site",
+                "3,877 / 29,456 (13.2%)",
+                "3,877 / 3,885 (99.8%)"
+              ],
+              [
+                "Add a child and one mother · 12 repeats",
+                "AlphaPeel · linked sites",
+                "9,311 / 29,456 (31.6%)",
+                "9,311 / 10,257 (90.8%)"
+              ]
+            ]
+          }
+        },
         {
           "id": "two-sons",
           "title": "Two sons can settle a question together",
@@ -91,8 +157,74 @@
       ]
     },
     "technical": {
-      "intro": "A masked-target, single-locus audit separates Mendelian identifiability from AlphaPeel posterior calls. Paired relative interventions and a chromosome 22 density experiment test their sensitivity to the observation design.",
+      "intro": "Original single-site study. A masked-target, single-locus audit separates Mendelian identifiability from AlphaPeel posterior calls. Paired relative interventions and a chromosome 22 density experiment test their sensitivity to the observation design.",
       "sections": [
+        {
+          "id": "linked-family-comparison",
+          "title": "Linked-marker follow-up",
+          "paragraphs": [
+            "Correct / eligible measures the yield over sites with a scorable withheld target genotype. Correct / accepted measures agreement only among accepted complete genotypes. Each row displays its own denominators. The run counts are deposited in experiments/linked-family-comparison/results.json.",
+            "Vlad’s two tested sons had different mothers. Reading nearby spots together recovered more correct pairs, but it also made more wrong calls above the 90% cutoff. The first two groups use the original genome. The other two pool 12 fresh simulations."
+          ],
+          "table": {
+            "columns": [
+              "Scenario",
+              "Method or setting",
+              "Correct / eligible",
+              "Correct / accepted"
+            ],
+            "rows": [
+              [
+                "18 relatives · original",
+                "AlphaPeel · single site",
+                "70 / 2,452 (2.9%)",
+                "70 / 71 (98.6%)"
+              ],
+              [
+                "18 relatives · original",
+                "AlphaPeel · linked sites",
+                "115 / 2,452 (4.7%)",
+                "115 / 172 (66.9%)"
+              ],
+              [
+                "Add a child and one mother · original",
+                "AlphaPeel · single site",
+                "299 / 2,452 (12.2%)",
+                "299 / 300 (99.7%)"
+              ],
+              [
+                "Add a child and one mother · original",
+                "AlphaPeel · linked sites",
+                "859 / 2,452 (35.0%)",
+                "859 / 991 (86.7%)"
+              ],
+              [
+                "18 relatives · 12 repeats",
+                "AlphaPeel · single site",
+                "1,297 / 29,456 (4.4%)",
+                "1,297 / 1,302 (99.6%)"
+              ],
+              [
+                "18 relatives · 12 repeats",
+                "AlphaPeel · linked sites",
+                "2,192 / 29,456 (7.4%)",
+                "2,192 / 2,782 (78.8%)"
+              ],
+              [
+                "Add a child and one mother · 12 repeats",
+                "AlphaPeel · single site",
+                "3,877 / 29,456 (13.2%)",
+                "3,877 / 3,885 (99.8%)"
+              ],
+              [
+                "Add a child and one mother · 12 repeats",
+                "AlphaPeel · linked sites",
+                "9,311 / 29,456 (31.6%)",
+                "9,311 / 10,257 (90.8%)"
+              ]
+            ]
+          }
+        },
         {
           "id": "simulation-and-masking",
           "title": "Simulation, assay masks and comparison panel",
@@ -509,6 +641,10 @@
     ]
   },
   "sources": [
+    {
+      "label": "Linked-family study · frozen evidence and reproduction instructions",
+      "url": "https://github.com/tuckthomas/Project-Dacia/tree/a338636708073344d8be07d4de8e62bb94511eec/experiments/linked-family-comparison/wallachia"
+    },
     {
       "label": "Reproducible Wallachian evidence study",
       "url": "https://github.com/tuckthomas/Project-Dacia/tree/89f277929dafa243bc20bb35a7291ab8f8b2e194/experiments/wallachia-evidence"

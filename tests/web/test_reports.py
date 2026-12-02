@@ -13,6 +13,8 @@ from playwright.sync_api import expect, sync_playwright
 BASE_URL = os.environ.get("DACIA_WEB_BASE_URL", "http://127.0.0.1:5173")
 CHECKPOINTS = os.environ.get("DACIA_WEB_CHECKPOINTS")
 FAMILIES = ("wallachia", "transylvania", "olt")
+FOLLOW_UP = "linked-family-comparison"
+EXTERNAL = "external-engine-comparison"
 EDITIONS = {
     "guide": ("Family guide", "Download family guide PDF"),
     "technical": ("Technical report", "Download technical report PDF"),
@@ -158,6 +160,28 @@ class ReportBrowserTests(unittest.TestCase):
             expect(row).to_contain_text(f"{evidence[key]:,} sites")
         expect(panel.get_by_role("table", name="Metric comparison", exact=True)).to_have_count(0)
 
+    def assert_follow_up(self, page, panel, report, edition, section_id, link_name):
+        section = next(section for section in report["editions"][edition]["sections"]
+                       if section["id"] == section_id)
+        anchor = f"#report-section-{section_id}"
+        link = panel.get_by_role("link", name=link_name, exact=True)
+        expect(link).to_have_attribute("href", anchor)
+        link.click()
+        expect(page).to_have_url(re.compile(rf"{re.escape(anchor)}$"))
+        region = panel.get_by_role("region", name=section["title"], exact=True)
+        expect(region.get_by_role("heading", name=section["title"], level=2, exact=True)).to_be_in_viewport()
+        self.assertTrue(region.evaluate(
+            "section => section.compareDocumentPosition(document.getElementById('metrics'))"
+            " & Node.DOCUMENT_POSITION_FOLLOWING"
+        ))
+        for paragraph in section["paragraphs"]:
+            expect(region.get_by_text(paragraph, exact=True)).to_be_visible()
+        table = region.get_by_role("table", name=section["title"], exact=True)
+        expect(table.get_by_role("columnheader")).to_have_text(section["table"]["columns"])
+        expect(table.get_by_role("row")).to_have_count(len(section["table"]["rows"]) + 1)
+        for index, row in enumerate(section["table"]["rows"], 1):
+            expect(table.get_by_role("row").nth(index).locator("th, td")).to_have_text(row)
+
     def assert_scenario_table(self, page, panel, report, edition):
         table = panel.get_by_role("table", name="Scenario comparison", exact=True)
         if edition == "guide":
@@ -191,7 +215,7 @@ class ReportBrowserTests(unittest.TestCase):
 
         sections = report["editions"]["technical"]["sections"]
         for section in sections:
-            if "table" not in section:
+            if "table" not in section or section["id"] in (FOLLOW_UP, EXTERNAL):
                 continue
             comparison = panel.get_by_role("table", name=section["title"], exact=True)
             expected_rows = section["table"]["rows"]
@@ -235,6 +259,11 @@ class ReportBrowserTests(unittest.TestCase):
                 with self.subTest(family=family, edition=edition):
                     page.goto(report_url(family, edition))
                     report, panel = self.assert_report(page, family, edition)
+                    self.assert_follow_up(page, panel, report, edition, FOLLOW_UP, "Linked-marker results")
+                    if family == "olt":
+                        self.assert_follow_up(page, panel, report, edition, EXTERNAL, "External engine results")
+                    else:
+                        expect(panel.get_by_role("link", name="External engine results", exact=True)).to_have_count(0)
                     if edition == "guide":
                         self.assert_guide_metrics(panel, report)
                     else:
@@ -297,9 +326,10 @@ class ReportBrowserTests(unittest.TestCase):
     def test_mobile_report_navigation_and_no_page_overflow(self):
         page = self.open_page(mobile=True)
         page.goto(report_url("olt", "guide"))
-        report, _ = self.assert_report(page, "olt", "guide")
+        report, panel = self.assert_report(page, "olt", "guide")
         expect(page.get_by_role("link", name=EDITIONS["guide"][1], exact=True)).to_be_in_viewport()
         self.checkpoint(page, "report-olt-guide-mobile.png")
+        self.assert_follow_up(page, panel, report, "guide", EXTERNAL, "External engine results")
         self.assertEqual(page.evaluate("document.documentElement.scrollWidth"), 390)
 
         page.get_by_role("tab", name="Technical report", exact=True).tap()

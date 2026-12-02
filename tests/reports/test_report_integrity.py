@@ -19,8 +19,11 @@ REPORTS = ROOT / "apps/web/public/reports"
 WALLACHIA = ROOT / "experiments/wallachia-evidence"
 TRANSYLVANIA = ROOT / "fixtures/synthetic/transylvania"
 OLT = ROOT / "fixtures/synthetic/olt"
+LINKED = ROOT / "experiments/linked-family-comparison/results.json"
 FAMILIES = ("wallachia", "transylvania", "olt")
 EDITIONS = {"guide": "Family guide", "technical": "Technical report"}
+FOLLOW_UP = "linked-family-comparison"
+EXTERNAL = "external-engine-comparison"
 
 
 def read_json(path):
@@ -211,6 +214,57 @@ class ReportSourceTests(unittest.TestCase):
             repeats.append([str(replicate["seed"]), f"{scorable:,}", model_ratio(model), f"{rate:.1f}"])
         self.assertEqual(tables["replicated-genomes"], repeats)
 
+    def study_rows(self, rows, empty):
+        def ratio(correct, total):
+            percentage = f"{correct / total:.1%}" if total else empty
+            return f"{correct:,} / {total:,} ({percentage})"
+
+        expected = []
+        for row in rows:
+            accepted, correct, eligible = (row[key] for key in ("accepted", "correct", "scorable"))
+            self.assertTrue(0 <= correct <= accepted <= eligible and eligible > 0)
+            expected.append([row["label"], row["mode"], ratio(correct, eligible), ratio(correct, accepted)])
+        return expected
+
+    def test_both_report_editions_show_linked_study_counts_and_denominators(self):
+        linked = read_json(LINKED)
+        self.assertEqual(linked["schema"], 1)
+        for family, report in self.reports.items():
+            study = linked["cases"][family]
+            expected = self.study_rows(study["rows"], "no accepted calls")
+            self.assertTrue(expected)
+            for edition in EDITIONS:
+                with self.subTest(family=family, edition=edition):
+                    view = report["editions"][edition]
+                    sections = [section for section in view["sections"] if section["id"] == FOLLOW_UP]
+                    self.assertEqual(len(sections), 1)
+                    follow_up, = sections
+                    self.assertEqual(follow_up, view["sections"][0])
+                    self.assertTrue(view["intro"].startswith("Original single-site study."))
+                    self.assertIn(study["note"], follow_up["paragraphs"])
+                    self.assertEqual(follow_up["table"]["columns"],
+                                     ["Scenario", "Method or setting", "Correct / eligible", "Correct / accepted"])
+                    self.assertEqual(follow_up["table"]["rows"], expected)
+
+    def test_olt_editions_show_external_engine_counts_and_denominators(self):
+        study = read_json(LINKED)["cases"]["olt"]["external"]
+        expected = self.study_rows(study["rows"], "no reported pairs")
+        self.assertTrue(expected)
+        for family, report in self.reports.items():
+            for edition in EDITIONS:
+                with self.subTest(family=family, edition=edition):
+                    sections = report["editions"][edition]["sections"]
+                    matches = [section for section in sections if section["id"] == EXTERNAL]
+                    if family != "olt":
+                        self.assertEqual(matches, [])
+                        continue
+                    self.assertEqual(matches, [sections[1]])
+                    external, = matches
+                    self.assertIn(study[f"{edition}_note"], external["paragraphs"])
+                    self.assertEqual(external["table"]["columns"],
+                                     ["Scenario", "Method or setting", "Correct / eligible", "Correct / reported pairs"])
+                    self.assertEqual(external["table"]["rows"], expected)
+
 
 class ReportAssetTests(unittest.TestCase):
     def test_six_distinct_pdf_signatures_and_embedded_source_digests(self):
@@ -280,6 +334,8 @@ class ReportPdfTests(unittest.TestCase):
                 for row in section["table"]["rows"]:
                     for cell in row:
                         self.assertIn(plain_text(str(cell)), whole)
+                    if section["id"] in (FOLLOW_UP, EXTERNAL):
+                        self.assertIn(plain_text(" ".join(row)), whole)
 
 
 if __name__ == "__main__":
