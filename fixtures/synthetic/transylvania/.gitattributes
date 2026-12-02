@@ -1,0 +1,7 @@
+* text eol=lf
+*.gz binary
+dna/** linguist-generated=true
+manifest.json linguist-generated=true
+transylvania.ged linguist-generated=true
+markers.tsv linguist-generated=true
+target_predictions.csv.gz linguist-generated=true

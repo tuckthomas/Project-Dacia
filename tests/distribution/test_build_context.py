@@ -32,6 +32,13 @@ BUILD_INPUTS = {
     "apps/web/src/main.tsx",
     "apps/web/src/pedigree.ts",
     "apps/web/src/styles.css",
+    "apps/web/src/Reports.tsx",
+    "apps/web/src/report.ts",
+    "apps/web/src/reports.css",
+    "apps/web/public/reports/wallachia.json",
+    "apps/web/public/reports/wallachia.pdf",
+    "apps/web/public/reports/transylvania.json",
+    "apps/web/public/reports/transylvania.pdf",
 }
 
 

@@ -20,3 +20,7 @@ python3 -B -m unittest discover -s engines/adapters -p 'test_discover.py' -v
 python3 -B -m unittest discover -s tests/distribution -v
 python3 -B -m unittest discover -s tests/wallachia -v
 python3 -B -m unittest discover -s experiments/wallachia-evidence/qa -v
+python3 -B scripts/generate_transylvanian_dna.py --check
+python3 -B fixtures/synthetic/transylvania/study.py --check
+python3 -B scripts/build_example_reports.py --check
+python3 -B -m unittest discover -s tests/reports -v

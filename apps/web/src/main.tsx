@@ -1,13 +1,16 @@
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Workspace } from './Workspace';
+import { ReportIndex, ReportPage } from './Reports';
 import { loadPedigree } from './pedigree';
 import type { Pedigree } from './pedigree';
+import { reportExamples } from './report';
 import './styles.css';
+import './reports.css';
 
 type RequestState = { status: 'loading' | 'error' } | { status: 'ready'; pedigree: Pedigree };
 
-function App() {
+function DemoTreePage() {
   const [state, setState] = useState<RequestState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
 
@@ -35,14 +38,6 @@ function App() {
   }
 
   return <>
-    <a className="skip-link" href="#main-content">Skip to content</a>
-    <header className="topbar">
-      <div className="page-width bar-content">
-        <div className="brand"><div className="brand-mark" aria-hidden="true"><span className="icon icon-tree" /></div><strong>Project Dacia</strong></div>
-        <p className="demo-badge"><span aria-hidden="true" /> Synthetic preview</p>
-      </div>
-    </header>
-    <main id="main-content" tabIndex={-1} className="page-width">
       <header className="page-heading">
         <div>
           <h1>Family tree</h1>
@@ -67,6 +62,37 @@ function App() {
       </section>}
       {state.status === 'ready' && <Workspace pedigree={state.pedigree} />}
       <footer className="page-footer"><span>Read-only workspace</span>{state.status === 'ready' && <span>{state.pedigree.schema}</span>}</footer>
+  </>;
+}
+
+function App() {
+  const path = window.location.pathname.replace(/\/+$/, '') || '/';
+  const example = reportExamples.find(({ id }) => path === `/reports/${id}`);
+  const reportIndex = path === '/reports';
+  const demo = path === '/';
+
+  return <>
+    <a className="skip-link" href="#main-content">Skip to content</a>
+    <header className="topbar">
+      <div className="page-width bar-content site-bar">
+        <a className="brand site-brand" href="/">
+          <span className="brand-mark" aria-hidden="true"><span className="icon icon-tree" /></span>
+          <strong>Project Dacia</strong>
+        </a>
+        <nav className="site-nav" aria-label="Main navigation">
+          <a href="/" aria-current={demo ? 'page' : undefined}>Demo tree</a>
+          <a href="/reports" aria-current={reportIndex ? 'page' : example ? 'location' : undefined}>Research reports</a>
+        </nav>
+        {demo && <p className="demo-badge"><span aria-hidden="true" /> Synthetic preview</p>}
+      </div>
+    </header>
+    <main id="main-content" tabIndex={-1} className="page-width">
+      {demo && <DemoTreePage />}
+      {reportIndex && <ReportIndex />}
+      {example && <ReportPage example={example} />}
+      {!demo && !reportIndex && !example && <section className="page-heading">
+        <div><h1>Page not found</h1><p>Return to the <a href="/">demo tree</a> or browse <a href="/reports">research reports</a>.</p></div>
+      </section>}
     </main>
   </>;
 }

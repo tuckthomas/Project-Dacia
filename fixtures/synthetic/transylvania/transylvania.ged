@@ -1,0 +1,131 @@
+0 HEAD
+1 GEDC
+2 VERS 7.0
+1 SOUR Project-Dacia
+1 NOTE Historical teaching pedigree. Includes only the source-supported relationships.
+2 CONT All accompanying DNA files are computer-generated examples.
+0 @I1@ INDI
+1 NAME Count László Rhédey
+1 EXID synthetic-laszlo-rhedey
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F1@
+0 @I2@ INDI
+1 NAME Baroness Ágnes Inczédy
+1 EXID synthetic-agnes-inczedy
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F1@
+0 @I3@ INDI
+1 NAME Countess Claudine Rhédey
+1 EXID synthetic-claudine-rhedey
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F1@
+1 FAMS @F2@
+0 @I4@ INDI
+1 NAME Duke Alexander of Württemberg
+1 EXID synthetic-alexander-wurttemberg
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F2@
+0 @I5@ INDI
+1 NAME Princess Claudine of Teck
+1 EXID synthetic-claudine-of-teck
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F2@
+0 @I6@ INDI
+1 NAME Francis, Duke of Teck
+1 EXID synthetic-francis-of-teck
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F2@
+1 FAMS @F3@
+0 @I7@ INDI
+1 NAME Princess Amalie of Teck
+1 EXID synthetic-amalie-of-teck
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F2@
+0 @I8@ INDI
+1 NAME Princess Mary Adelaide of Cambridge
+1 EXID synthetic-mary-adelaide-cambridge
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMS @F3@
+0 @I9@ INDI
+1 NAME Mary of Teck
+1 EXID synthetic-mary-of-teck
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F3@
+0 @I10@ INDI
+1 NAME Prince Adolphus of Teck
+1 EXID synthetic-adolphus-of-teck
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F3@
+0 @I11@ INDI
+1 NAME Prince Francis of Teck
+1 EXID synthetic-francis-of-teck-younger
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F3@
+0 @I12@ INDI
+1 NAME Prince Alexander of Teck
+1 EXID synthetic-alexander-of-teck
+2 TYPE https://github.com/tuckthomas/Project-Dacia
+1 FAMC @F3@
+0 @F1@ FAM
+1 HUSB @I1@
+1 WIFE @I2@
+1 CHIL @I3@
+1 SOUR @S1@
+2 PAGE Count László Rhédey → Countess Claudine Rhédey: Gaal names Count László Rhédey and his wife Ágnes Inczédy as the parents of the countess born at Erdőszentgyörgy. Székelyhon’s biographical section also names him as her father.
+1 SOUR @S3@
+2 PAGE Count László Rhédey → Countess Claudine Rhédey: Gaal names Count László Rhédey and his wife Ágnes Inczédy as the parents of the countess born at Erdőszentgyörgy. Székelyhon’s biographical section also names him as her father.
+1 SOUR @S1@
+2 PAGE Baroness Ágnes Inczédy → Countess Claudine Rhédey: Gaal names Baroness Ágnes Inczédy of Nagyvárad as Claudine’s mother. The Székelyhon account also names her, with the spelling Inczédi.
+1 SOUR @S3@
+2 PAGE Baroness Ágnes Inczédy → Countess Claudine Rhédey: Gaal names Baroness Ágnes Inczédy of Nagyvárad as Claudine’s mother. The Székelyhon account also names her, with the spelling Inczédi.
+0 @F2@ FAM
+1 HUSB @I4@
+1 WIFE @I3@
+1 CHIL @I5@
+1 SOUR @S2@
+2 PAGE Countess Claudine Rhédey → Princess Claudine of Teck: Gotha 1889, p. 93, first child, Claudine Henriette Marie Agnès, born 11 February 1836. The outer Enfants list follows the marriage of Alexander and Claudine on p. 93 and identifies Claudine, Countess of Hohenstein, born Rhédey as the mother.
+1 SOUR @S2@
+2 PAGE Duke Alexander of Württemberg → Princess Claudine of Teck: Gotha 1889, p. 93, first child, Claudine Henriette Marie Agnès, born 11 February 1836. The outer Enfants list follows the marriage of Alexander and Claudine on p. 93 and identifies Duke Alexandre Paul Louis Constantin of Württemberg as the father.
+1 CHIL @I6@
+1 SOUR @S2@
+2 PAGE Countess Claudine Rhédey → Francis, Duke of Teck: Gotha 1889, p. 93, second child, François, Duke of Teck, born 27 August 1837. The outer Enfants list follows the marriage of Alexander and Claudine on p. 93 and identifies Claudine, Countess of Hohenstein, born Rhédey as the mother.
+1 SOUR @S2@
+2 PAGE Duke Alexander of Württemberg → Francis, Duke of Teck: Gotha 1889, p. 93, second child, François, Duke of Teck, born 27 August 1837. The outer Enfants list follows the marriage of Alexander and Claudine on p. 93 and identifies Duke Alexandre Paul Louis Constantin of Württemberg as the father.
+1 CHIL @I7@
+1 SOUR @S2@
+2 PAGE Countess Claudine Rhédey → Princess Amalie of Teck: Gotha 1889, p. 94, third child, Amélie Joséphine Henriette Agnès Susanne, born 12 November 1838. The outer Enfants list follows the marriage of Alexander and Claudine on p. 93 and identifies Claudine, Countess of Hohenstein, born Rhédey as the mother.
+1 SOUR @S2@
+2 PAGE Duke Alexander of Württemberg → Princess Amalie of Teck: Gotha 1889, p. 94, third child, Amélie Joséphine Henriette Agnès Susanne, born 12 November 1838. The outer Enfants list follows the marriage of Alexander and Claudine on p. 93 and identifies Duke Alexandre Paul Louis Constantin of Württemberg as the father.
+0 @F3@ FAM
+1 HUSB @I6@
+1 WIFE @I8@
+1 CHIL @I9@
+1 SOUR @S2@
+2 PAGE Francis, Duke of Teck → Mary of Teck: Gotha 1889, p. 93, inner Enfants list, first child, Victoria-Mary, born 26 May 1867. The list appears under the marriage of Francis and Mary Adelaide and identifies François, Duke of Teck as the father.
+1 SOUR @S2@
+2 PAGE Princess Mary Adelaide of Cambridge → Mary of Teck: Gotha 1889, p. 93, inner Enfants list, first child, Victoria-Mary, born 26 May 1867. The list appears under the marriage of Francis and Mary Adelaide and identifies Princess Mary Adélaïde, Duchess of Teck as the mother.
+1 CHIL @I10@
+1 SOUR @S2@
+2 PAGE Francis, Duke of Teck → Prince Adolphus of Teck: Gotha 1889, p. 93, inner Enfants list, second child, Adolphe, born 13 August 1868. The list appears under the marriage of Francis and Mary Adelaide and identifies François, Duke of Teck as the father.
+1 SOUR @S2@
+2 PAGE Princess Mary Adelaide of Cambridge → Prince Adolphus of Teck: Gotha 1889, p. 93, inner Enfants list, second child, Adolphe, born 13 August 1868. The list appears under the marriage of Francis and Mary Adelaide and identifies Princess Mary Adélaïde, Duchess of Teck as the mother.
+1 CHIL @I11@
+1 SOUR @S2@
+2 PAGE Francis, Duke of Teck → Prince Francis of Teck: Gotha 1889, p. 93, inner Enfants list, third child, François Joseph Léopold Frédéric, born 9 January 1870. The list appears under the marriage of Francis and Mary Adelaide and identifies François, Duke of Teck as the father.
+1 SOUR @S2@
+2 PAGE Princess Mary Adelaide of Cambridge → Prince Francis of Teck: Gotha 1889, p. 93, inner Enfants list, third child, François Joseph Léopold Frédéric, born 9 January 1870. The list appears under the marriage of Francis and Mary Adelaide and identifies Princess Mary Adélaïde, Duchess of Teck as the mother.
+1 CHIL @I12@
+1 SOUR @S2@
+2 PAGE Francis, Duke of Teck → Prince Alexander of Teck: Gotha 1889, p. 93, inner Enfants list, fourth child, Alexandre Auguste Frédéric Guillaume Alfred George, born 14 April 1874. The list appears under the marriage of Francis and Mary Adelaide and identifies François, Duke of Teck as the father.
+1 SOUR @S2@
+2 PAGE Princess Mary Adelaide of Cambridge → Prince Alexander of Teck: Gotha 1889, p. 93, inner Enfants list, fourth child, Alexandre Auguste Frédéric Guillaume Alfred George, born 14 April 1874. The list appears under the marriage of Francis and Mary Adelaide and identifies Princess Mary Adélaïde, Duchess of Teck as the mother.
+0 @S1@ SOUR
+1 TITL György Gaal, “Kisrédétől Erdőszentgyörgyön át Windsorig”, Művelődés, 23 February 2023
+1 NOTE https://muvelodesfolyoirat.ro/kisredetol-erdoszentgyorgyon-at-windsorig
+0 @S2@ SOUR
+1 TITL Almanach de Gotha, 1889, Maison de Wurtemberg, Justus Perthes, Gotha
+1 NOTE https://archive.org/details/almanachdegotha00unse_70/page/93/mode/2up
+0 @S3@ SOUR
+1 TITL “Kétszáz év után szobrot kapott az angol királynő szépanyja”, Székelyhon, 24 September 2012
+1 NOTE https://szekelyhon.ro/aktualis/marosszek/ketszaz-ev-utan-szobrot-kapott-az-angol-kiralyno-ukanyja/print
+0 TRLR

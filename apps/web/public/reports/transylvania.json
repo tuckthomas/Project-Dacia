@@ -1,0 +1,230 @@
+{
+  "schema_version": 1,
+  "id": "transylvania",
+  "title": "Countess Claudine Rhédey",
+  "subtitle": "Tracing inheritance across three generations",
+  "region": "Transylvania",
+  "period": "19th–20th centuries",
+  "target_id": "synthetic-claudine-rhedey",
+  "report_id": "DAC-TRA-001",
+  "revision": "1.0",
+  "scope": "Historical family records with simulated DNA. The target’s own DNA was withheld and used only to check the predictions.",
+  "cohort": "Six simulated relatives: Claudine’s three children, their father and both of Claudine’s parents.",
+  "summary": "Across 2,454 scorable sites, the family established both letters at 1,037 and one letter at 1,325. The co-parent and the grandparents provide information from two generations.",
+  "evidence": {
+    "scorable": 2454,
+    "both": 1037,
+    "one": 1325,
+    "neither": 92
+  },
+  "model": {
+    "engine": "AlphaPeel 1.4.0",
+    "threshold": 0.9,
+    "accepted": 1037,
+    "correct": 1037
+  },
+  "sections": [
+    {
+      "id": "reading-the-result",
+      "title": "How the family supplies evidence",
+      "paragraphs": [
+        "Claudine was born in Erdőszentgyörgy, today Sângeorgiu de Pădure in Transylvania. Her three children shared the same father, Duke Alexander of Württemberg.",
+        "At rs313147, their daughter had A/G and her father had A/A. She had to get her G from Claudine. That establishes one of Claudine’s letters; either A/G or G/G remains possible.",
+        "In the six-relative scenario, AlphaPeel made 1,037 complete predictions at the 90% cutoff. Of those, 1,037 agreed with Claudine’s withheld synthetic answers."
+      ]
+    },
+    {
+      "id": "relative-comparison",
+      "title": "The same family, with more evidence",
+      "paragraphs": [
+        "All three scenarios used the same simulated genomes and the same 2,454 comparison sites. Each row adds relatives to the previous row. A higher number in the middle column means more of the panel received a correct complete answer."
+      ],
+      "table": {
+        "columns": [
+          "Simulated samples provided",
+          "Correct full calls per 100 sites",
+          "Correct / confident calls"
+        ],
+        "rows": [
+          [
+            "Three shared children",
+            "4.9",
+            "120 / 120"
+          ],
+          [
+            "Three children and their father",
+            "18.8",
+            "462 / 462"
+          ],
+          [
+            "Three children, their father and both of Claudine’s parents",
+            "42.3",
+            "1,037 / 1,037"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "method",
+      "title": "Method and limits",
+      "paragraphs": [
+        "The experiment used 2,464 autosomal markers on GRCh37. The direct evidence rule lists the genotypes consistent with known relationships and the available calls. A letter shared by every possible answer is directly supported.",
+        "AlphaPeel ran five single-locus cycles. The headline uses its default phasing setting. This comparison assumes samples are available from close relatives in these generations. Results describe one simulated genome. The historical records establish family relationships."
+      ]
+    }
+  ],
+  "pedigree": {
+    "schema": "historical-pedigree-1",
+    "synthetic": true,
+    "persons": [
+      {
+        "id": "synthetic-laszlo-rhedey",
+        "label": "Count László Rhédey"
+      },
+      {
+        "id": "synthetic-agnes-inczedy",
+        "label": "Baroness Ágnes Inczédy"
+      },
+      {
+        "id": "synthetic-claudine-rhedey",
+        "label": "Countess Claudine Rhédey"
+      },
+      {
+        "id": "synthetic-alexander-wurttemberg",
+        "label": "Duke Alexander of Württemberg"
+      },
+      {
+        "id": "synthetic-claudine-of-teck",
+        "label": "Princess Claudine of Teck"
+      },
+      {
+        "id": "synthetic-francis-of-teck",
+        "label": "Francis, Duke of Teck"
+      },
+      {
+        "id": "synthetic-amalie-of-teck",
+        "label": "Princess Amalie of Teck"
+      },
+      {
+        "id": "synthetic-mary-adelaide-cambridge",
+        "label": "Princess Mary Adelaide of Cambridge"
+      },
+      {
+        "id": "synthetic-mary-of-teck",
+        "label": "Mary of Teck"
+      },
+      {
+        "id": "synthetic-adolphus-of-teck",
+        "label": "Prince Adolphus of Teck"
+      },
+      {
+        "id": "synthetic-francis-of-teck-younger",
+        "label": "Prince Francis of Teck"
+      },
+      {
+        "id": "synthetic-alexander-of-teck",
+        "label": "Prince Alexander of Teck"
+      }
+    ],
+    "relationships": [
+      {
+        "parent_id": "synthetic-laszlo-rhedey",
+        "child_id": "synthetic-claudine-rhedey",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-agnes-inczedy",
+        "child_id": "synthetic-claudine-rhedey",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-claudine-rhedey",
+        "child_id": "synthetic-claudine-of-teck",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-alexander-wurttemberg",
+        "child_id": "synthetic-claudine-of-teck",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-claudine-rhedey",
+        "child_id": "synthetic-francis-of-teck",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-alexander-wurttemberg",
+        "child_id": "synthetic-francis-of-teck",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-claudine-rhedey",
+        "child_id": "synthetic-amalie-of-teck",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-alexander-wurttemberg",
+        "child_id": "synthetic-amalie-of-teck",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-francis-of-teck",
+        "child_id": "synthetic-mary-of-teck",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-mary-adelaide-cambridge",
+        "child_id": "synthetic-mary-of-teck",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-francis-of-teck",
+        "child_id": "synthetic-adolphus-of-teck",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-mary-adelaide-cambridge",
+        "child_id": "synthetic-adolphus-of-teck",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-francis-of-teck",
+        "child_id": "synthetic-francis-of-teck-younger",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-mary-adelaide-cambridge",
+        "child_id": "synthetic-francis-of-teck-younger",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-francis-of-teck",
+        "child_id": "synthetic-alexander-of-teck",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-mary-adelaide-cambridge",
+        "child_id": "synthetic-alexander-of-teck",
+        "kind": "biological"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "György Gaal, “Kisrédétől Erdőszentgyörgyön át Windsorig”, Művelődés, 23 February 2023",
+      "url": "https://muvelodesfolyoirat.ro/kisredetol-erdoszentgyorgyon-at-windsorig"
+    },
+    {
+      "label": "Almanach de Gotha, 1889, Maison de Wurtemberg, Justus Perthes, Gotha",
+      "url": "https://archive.org/details/almanachdegotha00unse_70/page/93/mode/2up"
+    },
+    {
+      "label": "“Kétszáz év után szobrot kapott az angol királynő szépanyja”, Székelyhon, 24 September 2012",
+      "url": "https://szekelyhon.ro/aktualis/marosszek/ketszaz-ev-utan-szobrot-kapott-az-angol-kiralyno-ukanyja/print"
+    },
+    {
+      "label": "AlphaPeel 1.4.0",
+      "url": "https://pypi.org/project/AlphaPeel/1.4.0/"
+    }
+  ]
+}

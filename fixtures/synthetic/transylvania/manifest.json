@@ -1,0 +1,394 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "assembly": "GRCh37/hg19",
+  "seed": 1476,
+  "target_id": "synthetic-claudine-rhedey",
+  "pedigree_sha256": "0afb57df5980bc1189fcd449f536b296309c89d2972a55551399498c1a408207",
+  "catalog": {
+    "path": "markers.tsv",
+    "sha256": "349c481ead3ce4616982476507c2ff57a79f6f4616c3665658490c0c5fbeaa88",
+    "marker_count": 2464,
+    "source": "UCSC dbSNP151 metadata",
+    "coordinate_convention": "one_based_reference_position",
+    "ascertainment": "Frozen demonstration panel of 112 biallelic SNPs per autosome."
+  },
+  "simulation": {
+    "model": "dacia-wallachia-gene-drop-v1",
+    "generator": "scripts/generate_transylvanian_dna.py",
+    "source_edges": "Only supported biological parent edges transmit. Each unlisted second parent is an independent founder specific to that child.",
+    "founders": "Independent allele draws on two haplotypes using invented per-marker ALT frequencies uniform on [0.2, 0.8).",
+    "transmission": "Start on a random homolog per autosome and meiosis. For each adjacent pair, let d equal the bp gap / 100000000 in Morgans and switch with probability (1-exp(-2*d))/2. This illustrative constant 1 cM/Mb map is independent of sex and ancestry.",
+    "assays": "Two vendor-style reports per person use the same simulated alleles. Index modulo 20 excludes 3,4 from Ancestry-like and 0,1,2 from MyHeritage-like reports. Independent no-call rates are 0.012 and 0.018, with zero genotyping errors.",
+    "shared_model": "scripts/generate_wallachian_dna.py",
+    "provenance": "All genotypes simulated. Historical records supply the pedigree only."
+  },
+  "samples": [
+    {
+      "person_id": "synthetic-adolphus-of-teck",
+      "label": "Prince Adolphus of Teck",
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-adolphus-of-teck.txt",
+          "sha256": "26eec212b46429df83ce4625c0521b8b19680294321943f85ed0b40600f5c3e7",
+          "row_count": 2217,
+          "called": 2188,
+          "missing": 29
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-adolphus-of-teck.csv",
+          "sha256": "a9bd813b988e0504ddc31d05d41df5fc992ac1b430132c41e4ccdf4e1cdcc4df",
+          "row_count": 2092,
+          "called": 2055,
+          "missing": 37
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-agnes-inczedy",
+      "label": "Baroness Ágnes Inczédy",
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-agnes-inczedy.txt",
+          "sha256": "4489b2eb2b740de4e7dda0ae658f457fa7befbeb351b5b86e89d86a88cdcde3f",
+          "row_count": 2217,
+          "called": 2181,
+          "missing": 36
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-agnes-inczedy.csv",
+          "sha256": "a7f6b7eb253a0be09aa3290cef2775ee986b9118acbfdfa12246994ea4a1db74",
+          "row_count": 2092,
+          "called": 2051,
+          "missing": 41
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-alexander-of-teck",
+      "label": "Prince Alexander of Teck",
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-alexander-of-teck.txt",
+          "sha256": "444489856a08e01104a02301c3ecf5465a9f88cfc9791fd8b945161117b6b6b7",
+          "row_count": 2217,
+          "called": 2190,
+          "missing": 27
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-alexander-of-teck.csv",
+          "sha256": "bc15ab4d523e16a6aa04375a059297f7a10e98ff872af7f628dffc07899cf19a",
+          "row_count": 2092,
+          "called": 2053,
+          "missing": 39
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-alexander-wurttemberg",
+      "label": "Duke Alexander of Württemberg",
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-alexander-wurttemberg.txt",
+          "sha256": "d5653891f9b673c15cd9f7810074f819b0eceb2fc6df20c1b31da1b13dcfe023",
+          "row_count": 2217,
+          "called": 2195,
+          "missing": 22
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-alexander-wurttemberg.csv",
+          "sha256": "2cd2b92c9f08bc5f0b0edb975092c2f324f3c991d5304be1ab5af17807cd9ab2",
+          "row_count": 2092,
+          "called": 2055,
+          "missing": 37
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-amalie-of-teck",
+      "label": "Princess Amalie of Teck",
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-amalie-of-teck.txt",
+          "sha256": "8035bc6ddbff2396decd44f1ddf53208e72dbab05d27768f35c5215e73fdede7",
+          "row_count": 2217,
+          "called": 2192,
+          "missing": 25
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-amalie-of-teck.csv",
+          "sha256": "f21fc9375ab0ed2b7a60c80c46be16220517df03dbc8cbcf05d94943e41f3019",
+          "row_count": 2092,
+          "called": 2057,
+          "missing": 35
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-claudine-of-teck",
+      "label": "Princess Claudine of Teck",
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-claudine-of-teck.txt",
+          "sha256": "89d14f54b1b3729b5071d3ac169973662b4dd060e672be2d6723cedf42e8c676",
+          "row_count": 2217,
+          "called": 2192,
+          "missing": 25
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-claudine-of-teck.csv",
+          "sha256": "01ce643b275e4ab3a38f820131126e4e27ba94d46b403a5702147987ce7710bd",
+          "row_count": 2092,
+          "called": 2059,
+          "missing": 33
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-claudine-rhedey",
+      "label": "Countess Claudine Rhédey",
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-claudine-rhedey.txt",
+          "sha256": "ab54b22baf42944f79b955a0d72c3d5e5c3cea3da8d1fd0476f9d56293366e5f",
+          "row_count": 2217,
+          "called": 2193,
+          "missing": 24
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-claudine-rhedey.csv",
+          "sha256": "1b57ce20e42ed173787a519c36cc56c0661e3e74d4ebae12265e2f2614f50b9a",
+          "row_count": 2092,
+          "called": 2049,
+          "missing": 43
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-francis-of-teck",
+      "label": "Francis, Duke of Teck",
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-francis-of-teck.txt",
+          "sha256": "7fd83f24755c6fcb2e9b0a43c150c748e820a84fb3d1a316b38d8c613b498474",
+          "row_count": 2217,
+          "called": 2190,
+          "missing": 27
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-francis-of-teck.csv",
+          "sha256": "efdcebe48ce769e4e1c3b8317a74473c19f3d0429e03d57ac83d6757883528c6",
+          "row_count": 2092,
+          "called": 2047,
+          "missing": 45
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-francis-of-teck-younger",
+      "label": "Prince Francis of Teck",
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-francis-of-teck-younger.txt",
+          "sha256": "e3aa6f2cfb911264ac8531307cbce49cd2671fe519a66cc0c61dc27a94fc5c1c",
+          "row_count": 2217,
+          "called": 2190,
+          "missing": 27
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-francis-of-teck-younger.csv",
+          "sha256": "f9264ae339fdc142d557ca393e28636ec013d861c0ef17d2cc20e6aa76262bcd",
+          "row_count": 2092,
+          "called": 2055,
+          "missing": 37
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-laszlo-rhedey",
+      "label": "Count László Rhédey",
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-laszlo-rhedey.txt",
+          "sha256": "b29addb65d2a775c01a4e6dbdac08c0c6c2c307f3dab265b01f8523ac855901c",
+          "row_count": 2217,
+          "called": 2197,
+          "missing": 20
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-laszlo-rhedey.csv",
+          "sha256": "19acd100ad2d14eb91d34290cd1278b2b0cdd6ffe2875395f4d4200c2d05aba2",
+          "row_count": 2092,
+          "called": 2062,
+          "missing": 30
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-mary-adelaide-cambridge",
+      "label": "Princess Mary Adelaide of Cambridge",
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-mary-adelaide-cambridge.txt",
+          "sha256": "fd6cf1a6c446a51ecb22bbc9f7944c1bdbec2b3863bead0562549e2f04d8a5f2",
+          "row_count": 2217,
+          "called": 2190,
+          "missing": 27
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-mary-adelaide-cambridge.csv",
+          "sha256": "37bdd12cda3199c6a6b759edd295ea63e9b52df92a7a506a58f0dbd2ff02e52a",
+          "row_count": 2092,
+          "called": 2059,
+          "missing": 33
+        }
+      }
+    },
+    {
+      "person_id": "synthetic-mary-of-teck",
+      "label": "Mary of Teck",
+      "files": {
+        "ancestry": {
+          "path": "dna/ancestry/synthetic-mary-of-teck.txt",
+          "sha256": "7072b75ba54f2b6ece008f3186261263338081982baf9dc813b960080830f581",
+          "row_count": 2217,
+          "called": 2190,
+          "missing": 27
+        },
+        "myheritage": {
+          "path": "dna/myheritage/synthetic-mary-of-teck.csv",
+          "sha256": "20e7b6417b7350fd7c4615184b228218b152e1435843143e33e476b159ec0acb",
+          "row_count": 2092,
+          "called": 2054,
+          "missing": 38
+        }
+      }
+    }
+  ],
+  "example_id": "transylvanian-rhedey",
+  "target": {
+    "id": "synthetic-claudine-rhedey",
+    "label": "Countess Claudine Rhédey"
+  },
+  "scenarios": [
+    {
+      "id": "children_only",
+      "label": "Three shared children",
+      "observed": [
+        {
+          "id": "synthetic-amalie-of-teck",
+          "label": "Princess Amalie of Teck",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-amalie-of-teck.txt",
+          "sha256": "8035bc6ddbff2396decd44f1ddf53208e72dbab05d27768f35c5215e73fdede7"
+        },
+        {
+          "id": "synthetic-claudine-of-teck",
+          "label": "Princess Claudine of Teck",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-claudine-of-teck.csv",
+          "sha256": "01ce643b275e4ab3a38f820131126e4e27ba94d46b403a5702147987ce7710bd"
+        },
+        {
+          "id": "synthetic-francis-of-teck",
+          "label": "Francis, Duke of Teck",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-francis-of-teck.txt",
+          "sha256": "7fd83f24755c6fcb2e9b0a43c150c748e820a84fb3d1a316b38d8c613b498474"
+        }
+      ]
+    },
+    {
+      "id": "add_coparent",
+      "label": "Three children and their father",
+      "observed": [
+        {
+          "id": "synthetic-amalie-of-teck",
+          "label": "Princess Amalie of Teck",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-amalie-of-teck.txt",
+          "sha256": "8035bc6ddbff2396decd44f1ddf53208e72dbab05d27768f35c5215e73fdede7"
+        },
+        {
+          "id": "synthetic-claudine-of-teck",
+          "label": "Princess Claudine of Teck",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-claudine-of-teck.csv",
+          "sha256": "01ce643b275e4ab3a38f820131126e4e27ba94d46b403a5702147987ce7710bd"
+        },
+        {
+          "id": "synthetic-francis-of-teck",
+          "label": "Francis, Duke of Teck",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-francis-of-teck.txt",
+          "sha256": "7fd83f24755c6fcb2e9b0a43c150c748e820a84fb3d1a316b38d8c613b498474"
+        },
+        {
+          "id": "synthetic-alexander-wurttemberg",
+          "label": "Duke Alexander of Württemberg",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-alexander-wurttemberg.csv",
+          "sha256": "2cd2b92c9f08bc5f0b0edb975092c2f324f3c991d5304be1ab5af17807cd9ab2"
+        }
+      ]
+    },
+    {
+      "id": "add_target_parents",
+      "label": "Three children, their father and both of Claudine’s parents",
+      "observed": [
+        {
+          "id": "synthetic-amalie-of-teck",
+          "label": "Princess Amalie of Teck",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-amalie-of-teck.txt",
+          "sha256": "8035bc6ddbff2396decd44f1ddf53208e72dbab05d27768f35c5215e73fdede7"
+        },
+        {
+          "id": "synthetic-claudine-of-teck",
+          "label": "Princess Claudine of Teck",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-claudine-of-teck.csv",
+          "sha256": "01ce643b275e4ab3a38f820131126e4e27ba94d46b403a5702147987ce7710bd"
+        },
+        {
+          "id": "synthetic-francis-of-teck",
+          "label": "Francis, Duke of Teck",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-francis-of-teck.txt",
+          "sha256": "7fd83f24755c6fcb2e9b0a43c150c748e820a84fb3d1a316b38d8c613b498474"
+        },
+        {
+          "id": "synthetic-alexander-wurttemberg",
+          "label": "Duke Alexander of Württemberg",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-alexander-wurttemberg.csv",
+          "sha256": "2cd2b92c9f08bc5f0b0edb975092c2f324f3c991d5304be1ab5af17807cd9ab2"
+        },
+        {
+          "id": "synthetic-laszlo-rhedey",
+          "label": "Count László Rhédey",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-laszlo-rhedey.txt",
+          "sha256": "b29addb65d2a775c01a4e6dbdac08c0c6c2c307f3dab265b01f8523ac855901c"
+        },
+        {
+          "id": "synthetic-agnes-inczedy",
+          "label": "Baroness Ágnes Inczédy",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-agnes-inczedy.csv",
+          "sha256": "a7f6b7eb253a0be09aa3290cef2775ee986b9118acbfdfa12246994ea4a1db74"
+        }
+      ]
+    }
+  ],
+  "roles": {
+    "children": [
+      "synthetic-amalie-of-teck",
+      "synthetic-claudine-of-teck",
+      "synthetic-francis-of-teck"
+    ],
+    "coparent": "synthetic-alexander-wurttemberg",
+    "target_father": "synthetic-laszlo-rhedey",
+    "target_mother": "synthetic-agnes-inczedy"
+  }
+}

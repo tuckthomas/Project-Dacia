@@ -10,6 +10,11 @@ The API includes this JSON at compile time and validates its synthetic marker, s
 
 Keep private pedigree records, personal identifiers, measured genotypes and actual provider downloads outside this directory. Independent hidden-truth simulations, error injection, and fixture manifests for scientific validation remain separate WP-14 work; do not treat this basic demo fixture as that validation evidence.
 
-## Historical example
+## Historical families
 
-The [Wallachian family dataset](wallachia/README.md) pairs the publicly sourced medieval genealogy of Vlad III Țepeș with 56 simulated DNA reports, a GEDCOM file and a sample manifest. It is a standalone repository example. The interactive development demo uses the fictional topology fixture above.
+The **Research reports** page in the app presents each example’s results, its interactive pedigree and a downloadable PDF. The **Demo tree** remains the topology-only example described above.
+
+| Family | What the example tests | Repository data |
+|---|---|---|
+| Vlad III Țepeș of Wallachia | A masked father with two sons and a wider set of relatives | [Wallachian historical pedigree and simulated DNA](wallachia/README.md) |
+| Countess Claudine Rhédey of Transylvania | Three children with one father, followed by the addition of the father and the target’s own parents | [Transylvanian historical pedigree and simulated DNA](transylvania/README.md) |

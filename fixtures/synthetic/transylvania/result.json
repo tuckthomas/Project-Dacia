@@ -1,0 +1,346 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "target": {
+    "id": "synthetic-claudine-rhedey",
+    "label": "Countess Claudine Rhédey"
+  },
+  "assembly": "GRCh37/hg19",
+  "catalog_loci": 2464,
+  "truth_scorable_loci": 2454,
+  "threshold": 0.9,
+  "truth_policy": "Union of nonmissing simulated target assay calls, used only after prediction freeze.",
+  "settings": {
+    "engine": "AlphaPeel",
+    "version": "1.4.0",
+    "method": "single",
+    "cycles": 5,
+    "gp_decimals": 6,
+    "default": "upstream founder-phase heuristic",
+    "no_phase_founder": "only -no_phase_founder added"
+  },
+  "provenance": {
+    "pedigree_sha256": "0afb57df5980bc1189fcd449f536b296309c89d2972a55551399498c1a408207",
+    "catalog_sha256": "349c481ead3ce4616982476507c2ff57a79f6f4616c3665658490c0c5fbeaa88",
+    "manifest_sha256": "fdb80ec1e7ddd177391ddbb248e4b4816e954650da1dab5ea8018df9902d9ba3",
+    "predictions_file": "target_predictions.csv.gz",
+    "predictions_sha256": "f952fdaa2c5cfd1b87b7a0f6b7fd24ca7ddaf9ecbe98b9eceb78f02ef3664981",
+    "runs": [
+      {
+        "scenario": "children_only",
+        "setting": "default",
+        "pedigree_sha256": "9cf39cb7ab9a2604e003ad077f5ddfbdf751aaaf1e401d6e95c20065424d989a",
+        "observed_genotypes_sha256": "a265f4d2381f205b04dd2103f70b09faa775471449a30b2d170d4687cac50e94",
+        "full_probability_output_sha256": "df02b7439a9a0567c17c770fe4f2f2dd2dffe30a3b9acfe486df2c1ec2cb5af2"
+      },
+      {
+        "scenario": "children_only",
+        "setting": "no_phase_founder",
+        "pedigree_sha256": "9cf39cb7ab9a2604e003ad077f5ddfbdf751aaaf1e401d6e95c20065424d989a",
+        "observed_genotypes_sha256": "a265f4d2381f205b04dd2103f70b09faa775471449a30b2d170d4687cac50e94",
+        "full_probability_output_sha256": "4135a9bf5ed6689207cceeb0c8df26c4c9a89b18d295d1231d1583429119340f"
+      },
+      {
+        "scenario": "add_coparent",
+        "setting": "default",
+        "pedigree_sha256": "9cf39cb7ab9a2604e003ad077f5ddfbdf751aaaf1e401d6e95c20065424d989a",
+        "observed_genotypes_sha256": "5a8aac10c8647843df24d410989fca81825b11d5efc44d337b64846b5c79e574",
+        "full_probability_output_sha256": "b1ed7156a52b61e9c2e66065f0da845074dc53e95874cf5bc1dab543acef3264"
+      },
+      {
+        "scenario": "add_coparent",
+        "setting": "no_phase_founder",
+        "pedigree_sha256": "9cf39cb7ab9a2604e003ad077f5ddfbdf751aaaf1e401d6e95c20065424d989a",
+        "observed_genotypes_sha256": "5a8aac10c8647843df24d410989fca81825b11d5efc44d337b64846b5c79e574",
+        "full_probability_output_sha256": "3a84e874b4490588b9a00f9c3854ca9790ce6db75961a43c7a7ee044e007d49e"
+      },
+      {
+        "scenario": "add_target_parents",
+        "setting": "default",
+        "pedigree_sha256": "9cf39cb7ab9a2604e003ad077f5ddfbdf751aaaf1e401d6e95c20065424d989a",
+        "observed_genotypes_sha256": "d3b43e0bd99255e970b4c9e3052b805929bdf1356dbfc4bc442e9cc9b90e4fbb",
+        "full_probability_output_sha256": "1ddca520e0798bb009da0d2ae9a5d07e73bae09e8a917821266ffdaaed526450"
+      },
+      {
+        "scenario": "add_target_parents",
+        "setting": "no_phase_founder",
+        "pedigree_sha256": "9cf39cb7ab9a2604e003ad077f5ddfbdf751aaaf1e401d6e95c20065424d989a",
+        "observed_genotypes_sha256": "d3b43e0bd99255e970b4c9e3052b805929bdf1356dbfc4bc442e9cc9b90e4fbb",
+        "full_probability_output_sha256": "d3cb77f22aae7ab0f44f0746e678722ac5df8997777e6edb4743a6a62468a3f9"
+      }
+    ]
+  },
+  "scenarios": [
+    {
+      "id": "children_only",
+      "label": "Three shared children",
+      "observed": [
+        {
+          "id": "synthetic-amalie-of-teck",
+          "label": "Princess Amalie of Teck",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-amalie-of-teck.txt",
+          "sha256": "8035bc6ddbff2396decd44f1ddf53208e72dbab05d27768f35c5215e73fdede7"
+        },
+        {
+          "id": "synthetic-claudine-of-teck",
+          "label": "Princess Claudine of Teck",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-claudine-of-teck.csv",
+          "sha256": "01ce643b275e4ab3a38f820131126e4e27ba94d46b403a5702147987ce7710bd"
+        },
+        {
+          "id": "synthetic-francis-of-teck",
+          "label": "Francis, Duke of Teck",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-francis-of-teck.txt",
+          "sha256": "7fd83f24755c6fcb2e9b0a43c150c748e820a84fb3d1a316b38d8c613b498474"
+        }
+      ],
+      "n_observed": 3,
+      "direct": {
+        "complete": 119,
+        "complete_correct": 119,
+        "one_copy": 1786,
+        "one_copy_correct": 1786,
+        "none": 549
+      },
+      "alpha": {
+        "default": {
+          "complete": 120,
+          "complete_correct": 120,
+          "one_copy": 1785,
+          "one_copy_correct": 1785,
+          "none": 549,
+          "maximum_correct": 1577,
+          "ties": 323,
+          "direct_complete_among_calls": 119,
+          "direct_one_copy_among_calls": 1,
+          "direct_none_among_calls": 0,
+          "incompatible_complete": 0
+        },
+        "no_phase_founder": {
+          "complete": 119,
+          "complete_correct": 119,
+          "one_copy": 1786,
+          "one_copy_correct": 1786,
+          "none": 549,
+          "maximum_correct": 1576,
+          "ties": 323,
+          "direct_complete_among_calls": 119,
+          "direct_one_copy_among_calls": 0,
+          "direct_none_among_calls": 0,
+          "incompatible_complete": 0
+        }
+      }
+    },
+    {
+      "id": "add_coparent",
+      "label": "Three children and their father",
+      "observed": [
+        {
+          "id": "synthetic-amalie-of-teck",
+          "label": "Princess Amalie of Teck",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-amalie-of-teck.txt",
+          "sha256": "8035bc6ddbff2396decd44f1ddf53208e72dbab05d27768f35c5215e73fdede7"
+        },
+        {
+          "id": "synthetic-claudine-of-teck",
+          "label": "Princess Claudine of Teck",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-claudine-of-teck.csv",
+          "sha256": "01ce643b275e4ab3a38f820131126e4e27ba94d46b403a5702147987ce7710bd"
+        },
+        {
+          "id": "synthetic-francis-of-teck",
+          "label": "Francis, Duke of Teck",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-francis-of-teck.txt",
+          "sha256": "7fd83f24755c6fcb2e9b0a43c150c748e820a84fb3d1a316b38d8c613b498474"
+        },
+        {
+          "id": "synthetic-alexander-wurttemberg",
+          "label": "Duke Alexander of Württemberg",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-alexander-wurttemberg.csv",
+          "sha256": "2cd2b92c9f08bc5f0b0edb975092c2f324f3c991d5304be1ab5af17807cd9ab2"
+        }
+      ],
+      "n_observed": 4,
+      "direct": {
+        "complete": 462,
+        "complete_correct": 462,
+        "one_copy": 1733,
+        "one_copy_correct": 1733,
+        "none": 259
+      },
+      "alpha": {
+        "default": {
+          "complete": 462,
+          "complete_correct": 462,
+          "one_copy": 1733,
+          "one_copy_correct": 1733,
+          "none": 259,
+          "maximum_correct": 1793,
+          "ties": 4,
+          "direct_complete_among_calls": 462,
+          "direct_one_copy_among_calls": 0,
+          "direct_none_among_calls": 0,
+          "incompatible_complete": 0
+        },
+        "no_phase_founder": {
+          "complete": 462,
+          "complete_correct": 462,
+          "one_copy": 1733,
+          "one_copy_correct": 1733,
+          "none": 259,
+          "maximum_correct": 1793,
+          "ties": 4,
+          "direct_complete_among_calls": 462,
+          "direct_one_copy_among_calls": 0,
+          "direct_none_among_calls": 0,
+          "incompatible_complete": 0
+        }
+      }
+    },
+    {
+      "id": "add_target_parents",
+      "label": "Three children, their father and both of Claudine’s parents",
+      "observed": [
+        {
+          "id": "synthetic-amalie-of-teck",
+          "label": "Princess Amalie of Teck",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-amalie-of-teck.txt",
+          "sha256": "8035bc6ddbff2396decd44f1ddf53208e72dbab05d27768f35c5215e73fdede7"
+        },
+        {
+          "id": "synthetic-claudine-of-teck",
+          "label": "Princess Claudine of Teck",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-claudine-of-teck.csv",
+          "sha256": "01ce643b275e4ab3a38f820131126e4e27ba94d46b403a5702147987ce7710bd"
+        },
+        {
+          "id": "synthetic-francis-of-teck",
+          "label": "Francis, Duke of Teck",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-francis-of-teck.txt",
+          "sha256": "7fd83f24755c6fcb2e9b0a43c150c748e820a84fb3d1a316b38d8c613b498474"
+        },
+        {
+          "id": "synthetic-alexander-wurttemberg",
+          "label": "Duke Alexander of Württemberg",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-alexander-wurttemberg.csv",
+          "sha256": "2cd2b92c9f08bc5f0b0edb975092c2f324f3c991d5304be1ab5af17807cd9ab2"
+        },
+        {
+          "id": "synthetic-laszlo-rhedey",
+          "label": "Count László Rhédey",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-laszlo-rhedey.txt",
+          "sha256": "b29addb65d2a775c01a4e6dbdac08c0c6c2c307f3dab265b01f8523ac855901c"
+        },
+        {
+          "id": "synthetic-agnes-inczedy",
+          "label": "Baroness Ágnes Inczédy",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-agnes-inczedy.csv",
+          "sha256": "a7f6b7eb253a0be09aa3290cef2775ee986b9118acbfdfa12246994ea4a1db74"
+        }
+      ],
+      "n_observed": 6,
+      "direct": {
+        "complete": 1037,
+        "complete_correct": 1037,
+        "one_copy": 1325,
+        "one_copy_correct": 1325,
+        "none": 92
+      },
+      "alpha": {
+        "default": {
+          "complete": 1037,
+          "complete_correct": 1037,
+          "one_copy": 1325,
+          "one_copy_correct": 1325,
+          "none": 92,
+          "maximum_correct": 2051,
+          "ties": 48,
+          "direct_complete_among_calls": 1037,
+          "direct_one_copy_among_calls": 0,
+          "direct_none_among_calls": 0,
+          "incompatible_complete": 0
+        },
+        "no_phase_founder": {
+          "complete": 1037,
+          "complete_correct": 1037,
+          "one_copy": 1325,
+          "one_copy_correct": 1325,
+          "none": 92,
+          "maximum_correct": 2051,
+          "ties": 48,
+          "direct_complete_among_calls": 1037,
+          "direct_one_copy_among_calls": 0,
+          "direct_none_among_calls": 0,
+          "incompatible_complete": 0
+        }
+      }
+    }
+  ],
+  "example_marker": {
+    "rsid": "rs313147",
+    "chromosome": "1",
+    "position": "28483811",
+    "ref": "A",
+    "alt": "G",
+    "truth_alt_dosage": 1,
+    "evidence": [
+      {
+        "scenario_id": "children_only",
+        "observed_dosages": {
+          "synthetic-amalie-of-teck": null,
+          "synthetic-claudine-of-teck": 1,
+          "synthetic-francis-of-teck": null
+        },
+        "feasible_target_dosages": [
+          0,
+          1,
+          2
+        ],
+        "direct_state": "none"
+      },
+      {
+        "scenario_id": "add_coparent",
+        "observed_dosages": {
+          "synthetic-amalie-of-teck": null,
+          "synthetic-claudine-of-teck": 1,
+          "synthetic-francis-of-teck": null,
+          "synthetic-alexander-wurttemberg": 0
+        },
+        "feasible_target_dosages": [
+          1,
+          2
+        ],
+        "direct_state": "one_copy"
+      },
+      {
+        "scenario_id": "add_target_parents",
+        "observed_dosages": {
+          "synthetic-amalie-of-teck": null,
+          "synthetic-claudine-of-teck": 1,
+          "synthetic-francis-of-teck": null,
+          "synthetic-alexander-wurttemberg": 0,
+          "synthetic-laszlo-rhedey": null,
+          "synthetic-agnes-inczedy": 1
+        },
+        "feasible_target_dosages": [
+          1,
+          2
+        ],
+        "direct_state": "one_copy"
+      }
+    ]
+  }
+}

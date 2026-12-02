@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "id": "wallachia",
+  "title": "Vlad III Țepeș",
+  "subtitle": "What two sons reveal about their father’s DNA",
+  "region": "Wallachia",
+  "period": "14th–16th centuries",
+  "target_id": "synthetic-vlad-iii",
+  "report_id": "DAC-WAL-001",
+  "revision": "1.0",
+  "scope": "Historical family records with simulated DNA. The target’s own DNA was withheld and used only to check the predictions.",
+  "cohort": "18 simulated relatives, including two sons with separate, untyped mothers in this example.",
+  "summary": "At 70 sites, one son carried two copies of one letter and the other son carried two copies of the other. Their father had to carry both. At another 1,559 sites, the family established one letter.",
+  "evidence": {
+    "scorable": 2452,
+    "both": 70,
+    "one": 1559,
+    "neither": 823
+  },
+  "model": {
+    "engine": "AlphaPeel 1.4.0",
+    "threshold": 0.9,
+    "accepted": 71,
+    "correct": 70
+  },
+  "sections": [
+    {
+      "id": "reading-the-result",
+      "title": "What a high-confidence call means",
+      "paragraphs": [
+        "AlphaPeel gave 71 complete predictions at or above 90% probability. Seventy agreed with the withheld simulated answer. The other 16 relatives, analyzed without the sons, produced no calls at that threshold.",
+        "At rs73303335 the sons were T/T and T/A. Their father had to carry T. An engine setting for assigning chromosome copies gave T/A a probability of 99.96%. Turning that setting off reduced it to 40%. The simulated answer was T/T."
+      ]
+    },
+    {
+      "id": "relative-comparison",
+      "title": "Which relatives helped?",
+      "paragraphs": [
+        "Across 12 fresh simulations, each scenario had 29,456 scorable site observations. The middle column counts correct, confident two-letter answers per 100 sites. The 90% threshold stayed fixed throughout.",
+        "A hypothetical third child more than doubled that yield, from 4.4 to 9.1 per 100. Adding a child and a co-parent raised it to 13.2. These added people and DNA samples are simulation scenarios."
+      ],
+      "table": {
+        "columns": [
+          "Additional DNA",
+          "Correct full calls per 100 sites",
+          "Correct / confident calls"
+        ],
+        "rows": [
+          [
+            "Original 18 relatives",
+            "4.4",
+            "1,297 / 1,302"
+          ],
+          [
+            "A third child",
+            "9.1",
+            "2,692 / 2,699"
+          ],
+          [
+            "Mihnea’s mother",
+            "7.5",
+            "2,222 / 2,227"
+          ],
+          [
+            "The other son’s mother",
+            "7.6",
+            "2,251 / 2,252"
+          ],
+          [
+            "Both sons’ mothers",
+            "11.8",
+            "3,469 / 3,469"
+          ],
+          [
+            "A third child and Mihnea’s mother",
+            "13.2",
+            "3,877 / 3,885"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "marker-density",
+      "title": "What happened with more markers?",
+      "paragraphs": [
+        "On chromosome 22, increasing the panel from 112 to 1,120 markers yielded 61 correct confident calls, compared with 115 on the sparse panel. Both runs scored the same 1,344 site observations across 12 simulations.",
+        "With the alternative phasing setting, correct calls changed from 58 to 63. Marker density showed no consistent benefit here. Marker spacing, shared DNA segments and the inference model can change results in other families."
+      ]
+    },
+    {
+      "id": "method",
+      "title": "Method and limits",
+      "paragraphs": [
+        "The original case used 2,464 autosomal markers on GRCh37. Vlad had a simulated reference answer at 2,452. Single-locus inference used five cycles and the default founder-phasing setting; the density comparison used multilocus inference.",
+        "Direct inheritance assumes the recorded parentage and error-free simulated genotypes. The family tree displays supported relationships. Two competing accounts of Vladislav II’s father are documented in the sources. These results describe this simulated family and marker panel."
+      ]
+    }
+  ],
+  "pedigree": {
+    "schema": "historical-pedigree-1",
+    "synthetic": true,
+    "persons": [
+      {
+        "id": "synthetic-basarab-i",
+        "label": "Basarab I"
+      },
+      {
+        "id": "synthetic-nicolae-alexandru",
+        "label": "Nicolae Alexandru"
+      },
+      {
+        "id": "synthetic-radu-i",
+        "label": "Radu I"
+      },
+      {
+        "id": "synthetic-mircea-cel-batran",
+        "label": "Mircea cel Bătrân"
+      },
+      {
+        "id": "synthetic-vlad-ii-dracul",
+        "label": "Vlad II Dracul"
+      },
+      {
+        "id": "synthetic-vlad-iii",
+        "label": "Vlad III Țepeș"
+      },
+      {
+        "id": "synthetic-mircea-elder",
+        "label": "Mircea, elder son of Vlad Dracul"
+      },
+      {
+        "id": "synthetic-vlad-calugarul",
+        "label": "Vlad Călugărul"
+      },
+      {
+        "id": "synthetic-radu-cel-frumos",
+        "label": "Radu cel Frumos"
+      },
+      {
+        "id": "synthetic-mihnea-cel-rau",
+        "label": "Mihnea cel Rău"
+      },
+      {
+        "id": "synthetic-vlad-son",
+        "label": "Vlad, son of Vlad Țepeș"
+      },
+      {
+        "id": "synthetic-mircea-iii",
+        "label": "Mircea, son of Mihnea cel Rău"
+      },
+      {
+        "id": "synthetic-despina",
+        "label": "Doamna Despina, mother of Alexandru II"
+      },
+      {
+        "id": "synthetic-alexandru-ii-mircea",
+        "label": "Alexandru II Mircea"
+      },
+      {
+        "id": "synthetic-mihnea-turcitul",
+        "label": "Mihnea Turcitul"
+      },
+      {
+        "id": "synthetic-radu-cel-mare",
+        "label": "Radu cel Mare"
+      },
+      {
+        "id": "synthetic-radu-de-la-afumati",
+        "label": "Radu de la Afumați"
+      },
+      {
+        "id": "synthetic-maria-of-wallachia",
+        "label": "Doamna Maria, wife of Radu cel Frumos"
+      },
+      {
+        "id": "synthetic-maria-voichita",
+        "label": "Maria Voichița"
+      },
+      {
+        "id": "synthetic-stefan-cel-mare",
+        "label": "Ștefan cel Mare"
+      },
+      {
+        "id": "synthetic-bogdan-iii",
+        "label": "Bogdan III of Moldavia"
+      },
+      {
+        "id": "synthetic-dan-i",
+        "label": "Dan I"
+      },
+      {
+        "id": "synthetic-dan-ii",
+        "label": "Dan II"
+      },
+      {
+        "id": "synthetic-basarab-ii",
+        "label": "Basarab II"
+      },
+      {
+        "id": "synthetic-basarab-cel-tanar",
+        "label": "Basarab cel Tânăr Țepeluș"
+      },
+      {
+        "id": "synthetic-danciu-pretender",
+        "label": "Danciu, son of Basarab cel Tânăr"
+      },
+      {
+        "id": "synthetic-danciu-elder",
+        "label": "Dan (Danciu), son of Dan II"
+      },
+      {
+        "id": "synthetic-vladislav-ii",
+        "label": "Vladislav II"
+      }
+    ],
+    "relationships": [
+      {
+        "parent_id": "synthetic-basarab-i",
+        "child_id": "synthetic-nicolae-alexandru",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-nicolae-alexandru",
+        "child_id": "synthetic-radu-i",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-radu-i",
+        "child_id": "synthetic-mircea-cel-batran",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-radu-i",
+        "child_id": "synthetic-dan-i",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-mircea-cel-batran",
+        "child_id": "synthetic-vlad-ii-dracul",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-vlad-ii-dracul",
+        "child_id": "synthetic-vlad-iii",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-vlad-ii-dracul",
+        "child_id": "synthetic-mircea-elder",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-vlad-ii-dracul",
+        "child_id": "synthetic-vlad-calugarul",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-vlad-ii-dracul",
+        "child_id": "synthetic-radu-cel-frumos",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-vlad-iii",
+        "child_id": "synthetic-mihnea-cel-rau",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-vlad-iii",
+        "child_id": "synthetic-vlad-son",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-mihnea-cel-rau",
+        "child_id": "synthetic-mircea-iii",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-mircea-iii",
+        "child_id": "synthetic-alexandru-ii-mircea",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-despina",
+        "child_id": "synthetic-alexandru-ii-mircea",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-alexandru-ii-mircea",
+        "child_id": "synthetic-mihnea-turcitul",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-vlad-calugarul",
+        "child_id": "synthetic-radu-cel-mare",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-radu-cel-mare",
+        "child_id": "synthetic-radu-de-la-afumati",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-radu-cel-frumos",
+        "child_id": "synthetic-maria-voichita",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-maria-of-wallachia",
+        "child_id": "synthetic-maria-voichita",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-maria-voichita",
+        "child_id": "synthetic-bogdan-iii",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-stefan-cel-mare",
+        "child_id": "synthetic-bogdan-iii",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-dan-i",
+        "child_id": "synthetic-dan-ii",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-dan-ii",
+        "child_id": "synthetic-basarab-ii",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-basarab-ii",
+        "child_id": "synthetic-basarab-cel-tanar",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-basarab-cel-tanar",
+        "child_id": "synthetic-danciu-pretender",
+        "kind": "biological"
+      },
+      {
+        "parent_id": "synthetic-dan-ii",
+        "child_id": "synthetic-danciu-elder",
+        "kind": "biological"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "label": "Reproducible Wallachian evidence study",
+      "url": "https://github.com/tuckthomas/Project-Dacia/tree/89f277929dafa243bc20bb35a7291ab8f8b2e194/experiments/wallachia-evidence"
+    },
+    {
+      "label": "Wallachian historical sources and parentage claims",
+      "url": "https://github.com/tuckthomas/Project-Dacia/blob/770d159ffe13d9789bf9f5a5ee576b9afc0c88bf/fixtures/synthetic/wallachia/SOURCES.md"
+    },
+    {
+      "label": "Documenta Romaniae Historica, Series B, volume VI",
+      "url": "https://iini.ro/sites/default/files/Gabriela/DRH/documenta-romaniae-historica-b-tara-romaneasca-VI_1985_1566-1570.pdf"
+    },
+    {
+      "label": "AlphaPeel 1.4.0",
+      "url": "https://pypi.org/project/AlphaPeel/1.4.0/"
+    }
+  ]
+}

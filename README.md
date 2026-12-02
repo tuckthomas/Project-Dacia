@@ -16,4 +16,9 @@ For native setup, tool requirements, checks, and current limitations, see [Local
 
 ## Example data
 
-[Explore the family of Vlad III Țepeș](fixtures/synthetic/wallachia/README.md) using a sourced historical pedigree, a GEDCOM export, and paired synthetic AncestryDNA-style and MyHeritage-style downloads for each of 28 profiles.
+Open **Research reports** in the running app to read both family studies, explore their pedigrees, or download a formatted PDF. The local report library is at <http://127.0.0.1:5173/reports>.
+
+- [Vlad III Țepeș of Wallachia](fixtures/synthetic/wallachia/README.md) examines what two sons and more distant relatives can reveal about their father.
+- [Countess Claudine Rhédey of Transylvania](fixtures/synthetic/transylvania/README.md) adds a shared co-parent and both of the target’s parents to a three-child example.
+
+Each example includes historical sources, a GEDCOM pedigree and simulated DNA in two consumer-style formats. The reports distinguish directly supported letters, model confidence and the number of correct complete answers per 100 scorable sites. [Report generation instructions](scripts/example-pdf.md)

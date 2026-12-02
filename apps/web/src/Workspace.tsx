@@ -98,9 +98,12 @@ function RelationshipTable({ relationships, people, selectedId, onSelect, filter
   </div>;
 }
 
-export function Workspace({ pedigree }: { pedigree: Pedigree }) {
+export function Workspace({ pedigree, initialPersonId }: { pedigree: Pedigree; initialPersonId?: string }) {
   const people = useMemo(() => indexPeople(pedigree), [pedigree]);
-  const [focusId, setFocusId] = useState(() => initialFocus(people)?.id ?? '');
+  const [focusId, setFocusId] = useState(() => {
+    if (initialPersonId && people.has(initialPersonId)) return initialPersonId;
+    return initialFocus(people)?.id ?? '';
+  });
   const [selectedId, setSelectedId] = useState(focusId);
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set([focusId]));
   const [view, setView] = useState<'tree' | 'table'>('tree');
