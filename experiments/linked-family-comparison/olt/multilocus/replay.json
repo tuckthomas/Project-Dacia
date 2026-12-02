@@ -1,0 +1,18 @@
+{
+  "separate_process": true,
+  "freshly_rebuilt_inputs": true,
+  "checks": {
+    "summary.json": "48343141ba7b091aca5bc0662e5a5f4e53e9e42f8640addb092cf22cffa3c538",
+    "per_chromosome.csv": "556ba562d241b0f2e3d0a45eb72d0710dad9839f19888503bec3a514e4714cf9",
+    "target_predictions.csv.gz": "2b8dc928e9e6f0ab8b56ba15f104c079fd73fde19c7d21481cda489efa876212",
+    "physical/target_predictions.csv.gz": "7f11ba048d4d0b0e95b4d5a557f8efcf007e8906ef6fb37036e47a98c7b00704",
+    "receipts.json": {
+      "sha256": "9355c3d097554e917bb067adc67f9883d73aaba0b50cda720b519dbb1d2720cb",
+      "identical_full_output_hashes": 88
+    },
+    "physical/receipts.json": {
+      "sha256": "0ac1d4d56f7a62cec1e526e198cd169000e72c30aa8a19a7db71fdc320de3255",
+      "identical_full_output_hashes": 44
+    }
+  }
+}

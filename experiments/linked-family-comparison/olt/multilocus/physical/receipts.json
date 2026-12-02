@@ -1,0 +1,1956 @@
+{
+  "packages": {
+    "AlphaPeel": "1.4.0",
+    "numpy": "2.2.6",
+    "numba": "0.61.2",
+    "llvmlite": "0.44.0"
+  },
+  "python": "3.12.14",
+  "map_module_sha256": "9d868ce4c0d1411c2db7c18a80d441c1975dcdcaf0b146e9afe6f9bd1f81b88c",
+  "pedigree_sha256": "4d0cdc5cb33bf4a9beab6bb442da96be838e69a6a27a954734c14fb3413be3e4",
+  "manifest_sha256": "048cd1d9766ff2281ee8c0eb962fbd23ca1c2054178a2bb167962dabb71cf0cb",
+  "cohorts": {
+    "rich_extended": {
+      "ids": [
+        "synthetic-olt-b01",
+        "synthetic-olt-b04",
+        "synthetic-olt-b08",
+        "synthetic-olt-b02-g1",
+        "synthetic-olt-b03-g1",
+        "synthetic-olt-b03-g2",
+        "synthetic-olt-b03-g3",
+        "synthetic-olt-b05-g1",
+        "synthetic-olt-b05-g2",
+        "synthetic-olt-b06-g1",
+        "synthetic-olt-b07-g1",
+        "synthetic-olt-b07-g2",
+        "synthetic-olt-b07-g3",
+        "synthetic-olt-b09-g1",
+        "synthetic-olt-b10-g1",
+        "synthetic-olt-b10-g2",
+        "synthetic-olt-b01-g1",
+        "synthetic-olt-b01-g2",
+        "synthetic-olt-b01-g3",
+        "synthetic-olt-b03-g4",
+        "synthetic-olt-b04-g1",
+        "synthetic-olt-b04-g2",
+        "synthetic-olt-b05-g3",
+        "synthetic-olt-b07-g4",
+        "synthetic-olt-b07-g5",
+        "synthetic-olt-b08-g1",
+        "synthetic-olt-b08-g2",
+        "synthetic-olt-b10-g3",
+        "synthetic-olt-b10-g4",
+        "synthetic-olt-b01-partner",
+        "synthetic-olt-b02-partner",
+        "synthetic-olt-b03-partner",
+        "synthetic-olt-b04-partner",
+        "synthetic-olt-b05-partner",
+        "synthetic-olt-b06-partner",
+        "synthetic-olt-b07-partner",
+        "synthetic-olt-b08-partner",
+        "synthetic-olt-b09-partner",
+        "synthetic-olt-b10-partner",
+        "synthetic-olt-left-1",
+        "synthetic-olt-left-next",
+        "synthetic-olt-left-2",
+        "synthetic-olt-left-3",
+        "synthetic-olt-right-1",
+        "synthetic-olt-right-next",
+        "synthetic-olt-right-2",
+        "synthetic-olt-other-1",
+        "synthetic-olt-other-next",
+        "synthetic-olt-other-2",
+        "synthetic-olt-other-3",
+        "synthetic-olt-b02",
+        "synthetic-olt-b03",
+        "synthetic-olt-b05",
+        "synthetic-olt-b06",
+        "synthetic-olt-b07",
+        "synthetic-olt-b09",
+        "synthetic-olt-b01-gg1",
+        "synthetic-olt-b01-gg2",
+        "synthetic-olt-b03-gg1",
+        "synthetic-olt-b03-gg2",
+        "synthetic-olt-b04-gg1",
+        "synthetic-olt-b05-gg1",
+        "synthetic-olt-b05-gg2",
+        "synthetic-olt-b07-gg1",
+        "synthetic-olt-b07-gg2",
+        "synthetic-olt-b08-gg1",
+        "synthetic-olt-b10-gg1",
+        "synthetic-olt-b01-g1-partner",
+        "synthetic-olt-b03-g1-partner",
+        "synthetic-olt-b04-g1-partner",
+        "synthetic-olt-b05-g1-partner",
+        "synthetic-olt-b07-g1-partner",
+        "synthetic-olt-b08-g1-partner",
+        "synthetic-olt-b10-g1-partner",
+        "synthetic-olt-ilie",
+        "synthetic-olt-ana",
+        "synthetic-olt-marin",
+        "synthetic-olt-left-partner",
+        "synthetic-olt-left-next-partner",
+        "synthetic-olt-right-partner",
+        "synthetic-olt-right-next-partner",
+        "synthetic-olt-other-partner",
+        "synthetic-olt-other-next-partner"
+      ],
+      "reports": [
+        {
+          "id": "synthetic-olt-b01",
+          "label": "Maria Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b01.txt.gz",
+          "sha256": "aaee713efb9bfea6875b329ab789b8b026f6662b6a6e566ef6aba519bf0b8e8d"
+        },
+        {
+          "id": "synthetic-olt-b04",
+          "label": "Ana Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b04.csv.gz",
+          "sha256": "eb7f1aad25c58b3d43558d9902cbcb937f499ce602a698553e5936418bbb8ebf"
+        },
+        {
+          "id": "synthetic-olt-b08",
+          "label": "Ileana Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b08.txt.gz",
+          "sha256": "36da3b18cd348a566eae83cfa86585dd8eee7a6e528d8faf4cca53203a1012bb"
+        },
+        {
+          "id": "synthetic-olt-b02-g1",
+          "label": "Ion Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b02-g1.csv.gz",
+          "sha256": "9d6e5450a8061f368f5d3e32784ac0bcefad0c8f86593fc44d269c46b0e04f40"
+        },
+        {
+          "id": "synthetic-olt-b03-g1",
+          "label": "Maria Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b03-g1.txt.gz",
+          "sha256": "6d1051af878a39d4a310fdc36b9eb29674097709af5fbd7a5be41bcacdbbbd6f"
+        },
+        {
+          "id": "synthetic-olt-b03-g2",
+          "label": "Andrei Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b03-g2.csv.gz",
+          "sha256": "8ed704af6a9af9ed4c222eae08714024c5f3470b8852737b2a8e370be59870b9"
+        },
+        {
+          "id": "synthetic-olt-b03-g3",
+          "label": "Ion Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b03-g3.txt.gz",
+          "sha256": "31da8ae6499dd078d4c0b9a5a7ba005b19f2f49846f0e2da45ffdcfb02ad2dba"
+        },
+        {
+          "id": "synthetic-olt-b05-g1",
+          "label": "Mihai Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b05-g1.csv.gz",
+          "sha256": "1a801acbb38896a763203f0692c7be8fb830eaea4374f86dcd3469f0acff80dd"
+        },
+        {
+          "id": "synthetic-olt-b05-g2",
+          "label": "Maria Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b05-g2.txt.gz",
+          "sha256": "6fdb77972d15420c3eed99fd222114596fa1d12744f7d8c2a6f46df14ee94efe"
+        },
+        {
+          "id": "synthetic-olt-b06-g1",
+          "label": "Ioana Ionescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b06-g1.csv.gz",
+          "sha256": "f855749a0aa5dc72711813ff0680d1d418234d5da3bbc87c462ce54dd5da4bee"
+        },
+        {
+          "id": "synthetic-olt-b07-g1",
+          "label": "Elena Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b07-g1.txt.gz",
+          "sha256": "27d79c9b6963c86aea310b5a4c9d0fdbcf94b5b2855eb95cf186c600180f84fe"
+        },
+        {
+          "id": "synthetic-olt-b07-g2",
+          "label": "Ion Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b07-g2.csv.gz",
+          "sha256": "f7fbc851fa5a195d53ae3bb854d09aea38dd72d0025133b7a6b2057a405e52f5"
+        },
+        {
+          "id": "synthetic-olt-b07-g3",
+          "label": "Oana Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b07-g3.txt.gz",
+          "sha256": "c9d29de95147d954059c0b7ce1ba02e7b2622cef882ce2281e675441a70bce86"
+        },
+        {
+          "id": "synthetic-olt-b09-g1",
+          "label": "Andrei Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b09-g1.csv.gz",
+          "sha256": "2a607aa45f6f6afb6586312e11356cdd200f58cd8a9db3fa518f2442b047cc8a"
+        },
+        {
+          "id": "synthetic-olt-b10-g1",
+          "label": "Ana Dobre",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b10-g1.txt.gz",
+          "sha256": "578e918bab86cd84896fe3e3c9540a43766d0f957dbfe3126480de38fa7643ae"
+        },
+        {
+          "id": "synthetic-olt-b10-g2",
+          "label": "Cristian Dobre",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b10-g2.csv.gz",
+          "sha256": "3cd224d0ca0b9811db3c5e5237b091ef3dd6221a4dbdde681b23f123f6eaca9e"
+        },
+        {
+          "id": "synthetic-olt-b01-g1",
+          "label": "Ana Ionescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b01-g1.txt.gz",
+          "sha256": "b296136404d76d74ead4453ea293ff8497c8b56d2435e221a69a2468de87430c"
+        },
+        {
+          "id": "synthetic-olt-b01-g2",
+          "label": "Mihai Ionescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b01-g2.csv.gz",
+          "sha256": "7714d5a3071154e97be60570a28e4dfbc8baa9288c777036e52afbb5295141ae"
+        },
+        {
+          "id": "synthetic-olt-b01-g3",
+          "label": "Elena Ionescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b01-g3.txt.gz",
+          "sha256": "27215172a53d3cab9e270d3fa50d46f4e20e470a6e254355e300f62f6f7fc51f"
+        },
+        {
+          "id": "synthetic-olt-b03-g4",
+          "label": "Vasile Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b03-g4.csv.gz",
+          "sha256": "f60a7ebb724855d13597117f8296864eb40e1ecba63c71785226727821163be1"
+        },
+        {
+          "id": "synthetic-olt-b04-g1",
+          "label": "Nicolae Dobre",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b04-g1.txt.gz",
+          "sha256": "2657cd576c291a9489734a33e79fed306c8ce78114f8815a6309a4371d301cb4"
+        },
+        {
+          "id": "synthetic-olt-b04-g2",
+          "label": "Elena Dobre",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b04-g2.csv.gz",
+          "sha256": "a3bb62a515fa4472fdae4e2283033a2523cdec46c456274ba1d87aa87a0077d5"
+        },
+        {
+          "id": "synthetic-olt-b05-g3",
+          "label": "Ana Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b05-g3.txt.gz",
+          "sha256": "0ed52cd730047b542c39f98c8bb0a335bb340ad97abb32d5c3c9e0d2d9afa812"
+        },
+        {
+          "id": "synthetic-olt-b07-g4",
+          "label": "Petre Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b07-g4.csv.gz",
+          "sha256": "e87ef77c13c670ac56aaa1ccc9bd59386188d0114c8a34bcdcfea75c27b42d9e"
+        },
+        {
+          "id": "synthetic-olt-b07-g5",
+          "label": "Maria Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b07-g5.txt.gz",
+          "sha256": "673b55398c862b7e7e304c574bf6dde942132e5e7da7b028332dad973244f008"
+        },
+        {
+          "id": "synthetic-olt-b08-g1",
+          "label": "Elena Stan",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b08-g1.csv.gz",
+          "sha256": "1631279b2b0f620fee75c46711b0ad385b4cff8cbfa3c4bbc9594c1104278ac6"
+        },
+        {
+          "id": "synthetic-olt-b08-g2",
+          "label": "Irina Stan",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b08-g2.txt.gz",
+          "sha256": "e1f4bb6e997a0f72c9e94e92b262ff637849c0bf8abe19b68e111ef88009e6e9"
+        },
+        {
+          "id": "synthetic-olt-b10-g3",
+          "label": "Irina Dobre",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b10-g3.csv.gz",
+          "sha256": "8ee1f2bc5cbd877d190350f498e101fea30f42d9d8d416a9753401202b70f9dd"
+        },
+        {
+          "id": "synthetic-olt-b10-g4",
+          "label": "Radu Dobre",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b10-g4.txt.gz",
+          "sha256": "82d8b114d09c5ffd551aeb6de3b289cd3e3b5525f5fe79945e05df3cadf279cc"
+        },
+        {
+          "id": "synthetic-olt-b01-partner",
+          "label": "Andrei Ionescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b01-partner.csv.gz",
+          "sha256": "80fc1b74d2ca3f13d59d885d9281cc17cb1dd330d15bf128e2c22c09c4db7b88"
+        },
+        {
+          "id": "synthetic-olt-b02-partner",
+          "label": "Ioana Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b02-partner.txt.gz",
+          "sha256": "c4b097b4a31e0c231cf3f121aed043f6ec9d184a8e573e7f52c69d774582e563"
+        },
+        {
+          "id": "synthetic-olt-b03-partner",
+          "label": "Elena Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b03-partner.csv.gz",
+          "sha256": "e8e4422d77dd6fa5fefce87d8346c86b83012d82b7728756d2b927de7b42c1dc"
+        },
+        {
+          "id": "synthetic-olt-b04-partner",
+          "label": "Mihai Dobre",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b04-partner.txt.gz",
+          "sha256": "b3a76888a22e04823dd83cf4fb352ede9ffb8eb76bdacdafb249529de1fbc949"
+        },
+        {
+          "id": "synthetic-olt-b05-partner",
+          "label": "Ileana Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b05-partner.csv.gz",
+          "sha256": "fcbf22c2fbc8e094a8a97eedc52b98f69bf15e9d236b7891a3163c46914a1e34"
+        },
+        {
+          "id": "synthetic-olt-b06-partner",
+          "label": "Radu Ionescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b06-partner.txt.gz",
+          "sha256": "c95dac8af7dcea546c2baf74e87c5a27786cd5e1691fbe561b1504ac45460b99"
+        },
+        {
+          "id": "synthetic-olt-b07-partner",
+          "label": "Ana Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b07-partner.csv.gz",
+          "sha256": "a26704d728d51f639780593953dac5bcee8cdc2cab74003645c950edc4788492"
+        },
+        {
+          "id": "synthetic-olt-b08-partner",
+          "label": "Petre Stan",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b08-partner.txt.gz",
+          "sha256": "a66c8e1992b3ef6b840f3f52f474746b743d887e0d1f82261712c01659228aa0"
+        },
+        {
+          "id": "synthetic-olt-b09-partner",
+          "label": "Cristina Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b09-partner.csv.gz",
+          "sha256": "67cb6617b482e7680066f32513c9d3d53e39f4c1789bfb80f521f74133076e10"
+        },
+        {
+          "id": "synthetic-olt-b10-partner",
+          "label": "Daniel Dobre",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b10-partner.txt.gz",
+          "sha256": "b663b8049479624cec4bcda7f4ca8ffe9d0717d61880197497b57ed192b4c32b"
+        },
+        {
+          "id": "synthetic-olt-left-1",
+          "label": "Mihai Stoica",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-left-1.csv.gz",
+          "sha256": "85245dc78d2597135eff62f950aae50560e78f6ba87cfd2db783be02d977c767"
+        },
+        {
+          "id": "synthetic-olt-left-next",
+          "label": "Maria Stoica",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-left-next.txt.gz",
+          "sha256": "6a1d4d0b588aea0f404d111b8f3703df3ff2d506802c038860800dd5d1ece666"
+        },
+        {
+          "id": "synthetic-olt-left-2",
+          "label": "Ana Stoica",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-left-2.csv.gz",
+          "sha256": "e3410639102119c9f75c25c648cf2762c3a68080c81e5aac9dc2979746a35738"
+        },
+        {
+          "id": "synthetic-olt-left-3",
+          "label": "Petre Stoica",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-left-3.txt.gz",
+          "sha256": "663aa3c41ec27647221a1b0d158bc9ddf26889bfb371afde3382b9b7cc108475"
+        },
+        {
+          "id": "synthetic-olt-right-1",
+          "label": "Dumitru Ionescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-right-1.csv.gz",
+          "sha256": "4c7b3d83da3b7f50ae52c5a43c35b32c24e46eea10ceb76110f2f0cde669a2e7"
+        },
+        {
+          "id": "synthetic-olt-right-next",
+          "label": "Maria Ionescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-right-next.txt.gz",
+          "sha256": "e1c8aab527322032fbcb23d0490092e9a540b631299bb7a8ad063aa823cea3b8"
+        },
+        {
+          "id": "synthetic-olt-right-2",
+          "label": "Elena Ionescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-right-2.csv.gz",
+          "sha256": "ef14b3ed2b49c6ab0ff4f8de03f04fb62df93f1996a9371d4cb63c2bdf41f821"
+        },
+        {
+          "id": "synthetic-olt-other-1",
+          "label": "Vasile Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-other-1.txt.gz",
+          "sha256": "da60337479d9aa0427844a38cb59a62814dc913bc75be7298e364947971d6a2e"
+        },
+        {
+          "id": "synthetic-olt-other-next",
+          "label": "Maria Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-other-next.csv.gz",
+          "sha256": "77d5b0e1da9e9e2f5793fade8404cf3679e5f7af20c07506c5b680e23c239360"
+        },
+        {
+          "id": "synthetic-olt-other-2",
+          "label": "Oana Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-other-2.txt.gz",
+          "sha256": "634ecfbe4558e24daace1bd7172ad0e80ee2a7adac692e2df8cf12fd459bbc10"
+        },
+        {
+          "id": "synthetic-olt-other-3",
+          "label": "Ilie Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-other-3.csv.gz",
+          "sha256": "425a40384749f42330a87c7fadfa14ad473a89c4bb6c43a7d5a131e9202cd976"
+        },
+        {
+          "id": "synthetic-olt-b02",
+          "label": "Gheorghe Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b02.txt.gz",
+          "sha256": "0514c3767f7f6d9091bf5dc266a1968e0042d7c2609c056b9cb8ddc3976d1bcf"
+        },
+        {
+          "id": "synthetic-olt-b03",
+          "label": "Ion Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b03.csv.gz",
+          "sha256": "167a2f63a8e6e34ba9db65e7050a71f687d19642b99dc911f9eaa51d1c7e8941"
+        },
+        {
+          "id": "synthetic-olt-b05",
+          "label": "Nicolae Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b05.txt.gz",
+          "sha256": "fb886d8aaa91a149aa8d1b8b1128877709fddcfd83f9714429480e45e0886258"
+        },
+        {
+          "id": "synthetic-olt-b06",
+          "label": "Elena Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b06.csv.gz",
+          "sha256": "68ff615f4ffa18f69b801ce24f4177463948ac58c226d858a3ee3ecc7c51b0a0"
+        },
+        {
+          "id": "synthetic-olt-b07",
+          "label": "Vasile Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b07.txt.gz",
+          "sha256": "709defac0744faad5b678f7386c8e4d6d8c29f53cd8c311aaedcdb3d4e0308d6"
+        },
+        {
+          "id": "synthetic-olt-b09",
+          "label": "Petre Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b09.csv.gz",
+          "sha256": "004ca5c9a9a6fa3a96c3bf67c10cbde3d18dadb090df5fd9d0ffc8daad0545a4"
+        },
+        {
+          "id": "synthetic-olt-b01-gg1",
+          "label": "Maria Stan",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b01-gg1.txt.gz",
+          "sha256": "43bda5b3c9eafc0c738d0287b21cf2356a22143b5a430ceddd2480bc4fb2772c"
+        },
+        {
+          "id": "synthetic-olt-b01-gg2",
+          "label": "Ion Stan",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b01-gg2.csv.gz",
+          "sha256": "94a5970cd4bffc2b425e1ee137cbe04749f2bacd8a5daefe1345fc1cdb8f659a"
+        },
+        {
+          "id": "synthetic-olt-b03-gg1",
+          "label": "Maria Stan",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b03-gg1.txt.gz",
+          "sha256": "3a9c6771d5a327c645d5d8a74c7ca24bc12fdae063a940c8703706fdcca7d5b9"
+        },
+        {
+          "id": "synthetic-olt-b03-gg2",
+          "label": "Ion Stan",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b03-gg2.csv.gz",
+          "sha256": "8325eec525283eaa2f2ad1267ca067c35aa89bb86e169c6d33363fc6de0ede07"
+        },
+        {
+          "id": "synthetic-olt-b04-gg1",
+          "label": "Elena Dobre",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b04-gg1.txt.gz",
+          "sha256": "8565f82ce6c3f7761c2160160eaaa95d866a0f7f45a76569c92cde60e38230a9"
+        },
+        {
+          "id": "synthetic-olt-b05-gg1",
+          "label": "Maria Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b05-gg1.csv.gz",
+          "sha256": "50dc6b555167d1a81f15b1775f758a4ae0f67de8c05111e348cf14e6dfeeb64c"
+        },
+        {
+          "id": "synthetic-olt-b05-gg2",
+          "label": "Ion Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b05-gg2.txt.gz",
+          "sha256": "f675eb792559e1bbd18102258728b3fe9df831c04bddf58e385a4ba5af8a4afb"
+        },
+        {
+          "id": "synthetic-olt-b07-gg1",
+          "label": "Maria Stan",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b07-gg1.csv.gz",
+          "sha256": "535bbdeedf16b9db8b58b589dd453004d7221c58671e01b35e7fba5b3e4d5c26"
+        },
+        {
+          "id": "synthetic-olt-b07-gg2",
+          "label": "Ion Stan",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b07-gg2.txt.gz",
+          "sha256": "f15445f686a5f87e820bb0dcb9fb8ae6265b8d1b72da848231de462ad3cc8f44"
+        },
+        {
+          "id": "synthetic-olt-b08-gg1",
+          "label": "Elena Stan",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b08-gg1.csv.gz",
+          "sha256": "f489f344a7aa7875357410a1e0717b245975e14d82d6ed021c16f58cef5d4488"
+        },
+        {
+          "id": "synthetic-olt-b10-gg1",
+          "label": "Elena Stan",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b10-gg1.txt.gz",
+          "sha256": "3409d7cbbfa184f8e8937dad05a94c0b58725aa69d08e590734bf62594410b9f"
+        },
+        {
+          "id": "synthetic-olt-b01-g1-partner",
+          "label": "Mihai Stan",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b01-g1-partner.csv.gz",
+          "sha256": "c08a7a5905a980cc42dc5abbf999ba87e9c848b5ceedde3dc2b1eb4f75472414"
+        },
+        {
+          "id": "synthetic-olt-b03-g1-partner",
+          "label": "Mihai Stan",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b03-g1-partner.txt.gz",
+          "sha256": "eed6b64f8bb8b6f600919a6c58042c7f9bd65253cae5a20d15a5b0e618ae48fa"
+        },
+        {
+          "id": "synthetic-olt-b04-g1-partner",
+          "label": "Ana Dobre",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b04-g1-partner.csv.gz",
+          "sha256": "42ed050a37d3ac22763a37e7c7503643bb1a40db51ac01a401154817cda09b0c"
+        },
+        {
+          "id": "synthetic-olt-b05-g1-partner",
+          "label": "Ana Dobre",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b05-g1-partner.txt.gz",
+          "sha256": "63a5882e8b0b42836afd5cf78cd281c872af257de1fef97b611689c5592f6287"
+        },
+        {
+          "id": "synthetic-olt-b07-g1-partner",
+          "label": "Mihai Stan",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b07-g1-partner.csv.gz",
+          "sha256": "12fdcd3ed87e1f7f0fe251bdb44874368c54bddb40e7696f081ffc2da3685829"
+        },
+        {
+          "id": "synthetic-olt-b08-g1-partner",
+          "label": "Mihai Stan",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b08-g1-partner.txt.gz",
+          "sha256": "8093bad0231f84d1d06d84501e79d85cdd7048e776ee42b142e81f0b94d1a0fa"
+        },
+        {
+          "id": "synthetic-olt-b10-g1-partner",
+          "label": "Mihai Stan",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b10-g1-partner.csv.gz",
+          "sha256": "0e5876fb78517d676a853a081ce0416ac5e379bed3548ec269bebb02b29467b2"
+        },
+        {
+          "id": "synthetic-olt-ilie",
+          "label": "Ilie Stoica",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-ilie.txt.gz",
+          "sha256": "0e8d0d2d7f0b94f5276039dadcda51be998303cfc3f589ccb4867329c3c64b64"
+        },
+        {
+          "id": "synthetic-olt-ana",
+          "label": "Ana Ionescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-ana.csv.gz",
+          "sha256": "40e9d78b9970d0d9fa9e8077feb57067bdfb3280b9871a6476938aa9fccad8f5"
+        },
+        {
+          "id": "synthetic-olt-marin",
+          "label": "Marin Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-marin.txt.gz",
+          "sha256": "19a70e749f098c74ca54982603b5dd25d500bcd477f0687d5164aac5680ee688"
+        },
+        {
+          "id": "synthetic-olt-left-partner",
+          "label": "Maria Stoica",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-left-partner.csv.gz",
+          "sha256": "ee20edcaae6dcfb330ac98b22cfaf74c537c05c4bbec1103c46cfcc0c21af103"
+        },
+        {
+          "id": "synthetic-olt-left-next-partner",
+          "label": "Elena Stoica",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-left-next-partner.txt.gz",
+          "sha256": "3e368a118590a5c17a71defc81a4a654bbb678e4ffb491d108fd764d25db1b2f"
+        },
+        {
+          "id": "synthetic-olt-right-partner",
+          "label": "Nicolae Ionescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-right-partner.csv.gz",
+          "sha256": "50edb57d3f76f333c27f68fc0536a869507ce542b0b6524859b1258566b7b22b"
+        },
+        {
+          "id": "synthetic-olt-right-next-partner",
+          "label": "Elena Ionescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-right-next-partner.txt.gz",
+          "sha256": "050be893afd3a3c2609f04219a4251ff07a6a4c28e01806f4c0aeaed437827cf"
+        },
+        {
+          "id": "synthetic-olt-other-partner",
+          "label": "Ioana Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-other-partner.csv.gz",
+          "sha256": "d01254500224df48963facda7db0a9ec345933c1050636a3e1b680595e99446e"
+        },
+        {
+          "id": "synthetic-olt-other-next-partner",
+          "label": "Elena Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-other-next-partner.txt.gz",
+          "sha256": "d40504588f02ea40aec1d1f275ee3a2169ac59e9d9d8d8f876b697dceba880cc"
+        }
+      ],
+      "all_marker_observed_sha256": "bb57611d15027e994364aa5b27fe06cc9af50c5183ac7dea03fdd388faed9577"
+    },
+    "best_case": {
+      "ids": [
+        "synthetic-olt-b01",
+        "synthetic-olt-b04",
+        "synthetic-olt-b08",
+        "synthetic-olt-b02-g1",
+        "synthetic-olt-b03-g1",
+        "synthetic-olt-b03-g2",
+        "synthetic-olt-b03-g3",
+        "synthetic-olt-b05-g1",
+        "synthetic-olt-b05-g2",
+        "synthetic-olt-b06-g1",
+        "synthetic-olt-b07-g1",
+        "synthetic-olt-b07-g2",
+        "synthetic-olt-b07-g3",
+        "synthetic-olt-b09-g1",
+        "synthetic-olt-b10-g1",
+        "synthetic-olt-b10-g2",
+        "synthetic-olt-b01-g1",
+        "synthetic-olt-b01-g2",
+        "synthetic-olt-b01-g3",
+        "synthetic-olt-b03-g4",
+        "synthetic-olt-b04-g1",
+        "synthetic-olt-b04-g2",
+        "synthetic-olt-b05-g3",
+        "synthetic-olt-b07-g4",
+        "synthetic-olt-b07-g5",
+        "synthetic-olt-b08-g1",
+        "synthetic-olt-b08-g2",
+        "synthetic-olt-b10-g3",
+        "synthetic-olt-b10-g4",
+        "synthetic-olt-b01-partner",
+        "synthetic-olt-b02-partner",
+        "synthetic-olt-b03-partner",
+        "synthetic-olt-b04-partner",
+        "synthetic-olt-b05-partner",
+        "synthetic-olt-b06-partner",
+        "synthetic-olt-b07-partner",
+        "synthetic-olt-b08-partner",
+        "synthetic-olt-b09-partner",
+        "synthetic-olt-b10-partner",
+        "synthetic-olt-left-1",
+        "synthetic-olt-left-next",
+        "synthetic-olt-left-2",
+        "synthetic-olt-left-3",
+        "synthetic-olt-right-1",
+        "synthetic-olt-right-next",
+        "synthetic-olt-right-2",
+        "synthetic-olt-other-1",
+        "synthetic-olt-other-next",
+        "synthetic-olt-other-2",
+        "synthetic-olt-other-3",
+        "synthetic-olt-b02",
+        "synthetic-olt-b03",
+        "synthetic-olt-b05",
+        "synthetic-olt-b06",
+        "synthetic-olt-b07",
+        "synthetic-olt-b09",
+        "synthetic-olt-b01-gg1",
+        "synthetic-olt-b01-gg2",
+        "synthetic-olt-b03-gg1",
+        "synthetic-olt-b03-gg2",
+        "synthetic-olt-b04-gg1",
+        "synthetic-olt-b05-gg1",
+        "synthetic-olt-b05-gg2",
+        "synthetic-olt-b07-gg1",
+        "synthetic-olt-b07-gg2",
+        "synthetic-olt-b08-gg1",
+        "synthetic-olt-b10-gg1",
+        "synthetic-olt-b01-g1-partner",
+        "synthetic-olt-b03-g1-partner",
+        "synthetic-olt-b04-g1-partner",
+        "synthetic-olt-b05-g1-partner",
+        "synthetic-olt-b07-g1-partner",
+        "synthetic-olt-b08-g1-partner",
+        "synthetic-olt-b10-g1-partner",
+        "synthetic-olt-ilie",
+        "synthetic-olt-ana",
+        "synthetic-olt-marin",
+        "synthetic-olt-left-partner",
+        "synthetic-olt-left-next-partner",
+        "synthetic-olt-right-partner",
+        "synthetic-olt-right-next-partner",
+        "synthetic-olt-other-partner",
+        "synthetic-olt-other-next-partner",
+        "synthetic-olt-ion",
+        "synthetic-olt-target-father",
+        "synthetic-olt-target-mother"
+      ],
+      "reports": [
+        {
+          "id": "synthetic-olt-b01",
+          "label": "Maria Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b01.txt.gz",
+          "sha256": "aaee713efb9bfea6875b329ab789b8b026f6662b6a6e566ef6aba519bf0b8e8d"
+        },
+        {
+          "id": "synthetic-olt-b04",
+          "label": "Ana Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b04.csv.gz",
+          "sha256": "eb7f1aad25c58b3d43558d9902cbcb937f499ce602a698553e5936418bbb8ebf"
+        },
+        {
+          "id": "synthetic-olt-b08",
+          "label": "Ileana Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b08.txt.gz",
+          "sha256": "36da3b18cd348a566eae83cfa86585dd8eee7a6e528d8faf4cca53203a1012bb"
+        },
+        {
+          "id": "synthetic-olt-b02-g1",
+          "label": "Ion Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b02-g1.csv.gz",
+          "sha256": "9d6e5450a8061f368f5d3e32784ac0bcefad0c8f86593fc44d269c46b0e04f40"
+        },
+        {
+          "id": "synthetic-olt-b03-g1",
+          "label": "Maria Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b03-g1.txt.gz",
+          "sha256": "6d1051af878a39d4a310fdc36b9eb29674097709af5fbd7a5be41bcacdbbbd6f"
+        },
+        {
+          "id": "synthetic-olt-b03-g2",
+          "label": "Andrei Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b03-g2.csv.gz",
+          "sha256": "8ed704af6a9af9ed4c222eae08714024c5f3470b8852737b2a8e370be59870b9"
+        },
+        {
+          "id": "synthetic-olt-b03-g3",
+          "label": "Ion Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b03-g3.txt.gz",
+          "sha256": "31da8ae6499dd078d4c0b9a5a7ba005b19f2f49846f0e2da45ffdcfb02ad2dba"
+        },
+        {
+          "id": "synthetic-olt-b05-g1",
+          "label": "Mihai Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b05-g1.csv.gz",
+          "sha256": "1a801acbb38896a763203f0692c7be8fb830eaea4374f86dcd3469f0acff80dd"
+        },
+        {
+          "id": "synthetic-olt-b05-g2",
+          "label": "Maria Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b05-g2.txt.gz",
+          "sha256": "6fdb77972d15420c3eed99fd222114596fa1d12744f7d8c2a6f46df14ee94efe"
+        },
+        {
+          "id": "synthetic-olt-b06-g1",
+          "label": "Ioana Ionescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b06-g1.csv.gz",
+          "sha256": "f855749a0aa5dc72711813ff0680d1d418234d5da3bbc87c462ce54dd5da4bee"
+        },
+        {
+          "id": "synthetic-olt-b07-g1",
+          "label": "Elena Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b07-g1.txt.gz",
+          "sha256": "27d79c9b6963c86aea310b5a4c9d0fdbcf94b5b2855eb95cf186c600180f84fe"
+        },
+        {
+          "id": "synthetic-olt-b07-g2",
+          "label": "Ion Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b07-g2.csv.gz",
+          "sha256": "f7fbc851fa5a195d53ae3bb854d09aea38dd72d0025133b7a6b2057a405e52f5"
+        },
+        {
+          "id": "synthetic-olt-b07-g3",
+          "label": "Oana Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b07-g3.txt.gz",
+          "sha256": "c9d29de95147d954059c0b7ce1ba02e7b2622cef882ce2281e675441a70bce86"
+        },
+        {
+          "id": "synthetic-olt-b09-g1",
+          "label": "Andrei Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b09-g1.csv.gz",
+          "sha256": "2a607aa45f6f6afb6586312e11356cdd200f58cd8a9db3fa518f2442b047cc8a"
+        },
+        {
+          "id": "synthetic-olt-b10-g1",
+          "label": "Ana Dobre",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b10-g1.txt.gz",
+          "sha256": "578e918bab86cd84896fe3e3c9540a43766d0f957dbfe3126480de38fa7643ae"
+        },
+        {
+          "id": "synthetic-olt-b10-g2",
+          "label": "Cristian Dobre",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b10-g2.csv.gz",
+          "sha256": "3cd224d0ca0b9811db3c5e5237b091ef3dd6221a4dbdde681b23f123f6eaca9e"
+        },
+        {
+          "id": "synthetic-olt-b01-g1",
+          "label": "Ana Ionescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b01-g1.txt.gz",
+          "sha256": "b296136404d76d74ead4453ea293ff8497c8b56d2435e221a69a2468de87430c"
+        },
+        {
+          "id": "synthetic-olt-b01-g2",
+          "label": "Mihai Ionescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b01-g2.csv.gz",
+          "sha256": "7714d5a3071154e97be60570a28e4dfbc8baa9288c777036e52afbb5295141ae"
+        },
+        {
+          "id": "synthetic-olt-b01-g3",
+          "label": "Elena Ionescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b01-g3.txt.gz",
+          "sha256": "27215172a53d3cab9e270d3fa50d46f4e20e470a6e254355e300f62f6f7fc51f"
+        },
+        {
+          "id": "synthetic-olt-b03-g4",
+          "label": "Vasile Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b03-g4.csv.gz",
+          "sha256": "f60a7ebb724855d13597117f8296864eb40e1ecba63c71785226727821163be1"
+        },
+        {
+          "id": "synthetic-olt-b04-g1",
+          "label": "Nicolae Dobre",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b04-g1.txt.gz",
+          "sha256": "2657cd576c291a9489734a33e79fed306c8ce78114f8815a6309a4371d301cb4"
+        },
+        {
+          "id": "synthetic-olt-b04-g2",
+          "label": "Elena Dobre",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b04-g2.csv.gz",
+          "sha256": "a3bb62a515fa4472fdae4e2283033a2523cdec46c456274ba1d87aa87a0077d5"
+        },
+        {
+          "id": "synthetic-olt-b05-g3",
+          "label": "Ana Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b05-g3.txt.gz",
+          "sha256": "0ed52cd730047b542c39f98c8bb0a335bb340ad97abb32d5c3c9e0d2d9afa812"
+        },
+        {
+          "id": "synthetic-olt-b07-g4",
+          "label": "Petre Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b07-g4.csv.gz",
+          "sha256": "e87ef77c13c670ac56aaa1ccc9bd59386188d0114c8a34bcdcfea75c27b42d9e"
+        },
+        {
+          "id": "synthetic-olt-b07-g5",
+          "label": "Maria Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b07-g5.txt.gz",
+          "sha256": "673b55398c862b7e7e304c574bf6dde942132e5e7da7b028332dad973244f008"
+        },
+        {
+          "id": "synthetic-olt-b08-g1",
+          "label": "Elena Stan",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b08-g1.csv.gz",
+          "sha256": "1631279b2b0f620fee75c46711b0ad385b4cff8cbfa3c4bbc9594c1104278ac6"
+        },
+        {
+          "id": "synthetic-olt-b08-g2",
+          "label": "Irina Stan",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b08-g2.txt.gz",
+          "sha256": "e1f4bb6e997a0f72c9e94e92b262ff637849c0bf8abe19b68e111ef88009e6e9"
+        },
+        {
+          "id": "synthetic-olt-b10-g3",
+          "label": "Irina Dobre",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b10-g3.csv.gz",
+          "sha256": "8ee1f2bc5cbd877d190350f498e101fea30f42d9d8d416a9753401202b70f9dd"
+        },
+        {
+          "id": "synthetic-olt-b10-g4",
+          "label": "Radu Dobre",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b10-g4.txt.gz",
+          "sha256": "82d8b114d09c5ffd551aeb6de3b289cd3e3b5525f5fe79945e05df3cadf279cc"
+        },
+        {
+          "id": "synthetic-olt-b01-partner",
+          "label": "Andrei Ionescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b01-partner.csv.gz",
+          "sha256": "80fc1b74d2ca3f13d59d885d9281cc17cb1dd330d15bf128e2c22c09c4db7b88"
+        },
+        {
+          "id": "synthetic-olt-b02-partner",
+          "label": "Ioana Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b02-partner.txt.gz",
+          "sha256": "c4b097b4a31e0c231cf3f121aed043f6ec9d184a8e573e7f52c69d774582e563"
+        },
+        {
+          "id": "synthetic-olt-b03-partner",
+          "label": "Elena Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b03-partner.csv.gz",
+          "sha256": "e8e4422d77dd6fa5fefce87d8346c86b83012d82b7728756d2b927de7b42c1dc"
+        },
+        {
+          "id": "synthetic-olt-b04-partner",
+          "label": "Mihai Dobre",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b04-partner.txt.gz",
+          "sha256": "b3a76888a22e04823dd83cf4fb352ede9ffb8eb76bdacdafb249529de1fbc949"
+        },
+        {
+          "id": "synthetic-olt-b05-partner",
+          "label": "Ileana Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b05-partner.csv.gz",
+          "sha256": "fcbf22c2fbc8e094a8a97eedc52b98f69bf15e9d236b7891a3163c46914a1e34"
+        },
+        {
+          "id": "synthetic-olt-b06-partner",
+          "label": "Radu Ionescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b06-partner.txt.gz",
+          "sha256": "c95dac8af7dcea546c2baf74e87c5a27786cd5e1691fbe561b1504ac45460b99"
+        },
+        {
+          "id": "synthetic-olt-b07-partner",
+          "label": "Ana Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b07-partner.csv.gz",
+          "sha256": "a26704d728d51f639780593953dac5bcee8cdc2cab74003645c950edc4788492"
+        },
+        {
+          "id": "synthetic-olt-b08-partner",
+          "label": "Petre Stan",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b08-partner.txt.gz",
+          "sha256": "a66c8e1992b3ef6b840f3f52f474746b743d887e0d1f82261712c01659228aa0"
+        },
+        {
+          "id": "synthetic-olt-b09-partner",
+          "label": "Cristina Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b09-partner.csv.gz",
+          "sha256": "67cb6617b482e7680066f32513c9d3d53e39f4c1789bfb80f521f74133076e10"
+        },
+        {
+          "id": "synthetic-olt-b10-partner",
+          "label": "Daniel Dobre",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b10-partner.txt.gz",
+          "sha256": "b663b8049479624cec4bcda7f4ca8ffe9d0717d61880197497b57ed192b4c32b"
+        },
+        {
+          "id": "synthetic-olt-left-1",
+          "label": "Mihai Stoica",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-left-1.csv.gz",
+          "sha256": "85245dc78d2597135eff62f950aae50560e78f6ba87cfd2db783be02d977c767"
+        },
+        {
+          "id": "synthetic-olt-left-next",
+          "label": "Maria Stoica",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-left-next.txt.gz",
+          "sha256": "6a1d4d0b588aea0f404d111b8f3703df3ff2d506802c038860800dd5d1ece666"
+        },
+        {
+          "id": "synthetic-olt-left-2",
+          "label": "Ana Stoica",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-left-2.csv.gz",
+          "sha256": "e3410639102119c9f75c25c648cf2762c3a68080c81e5aac9dc2979746a35738"
+        },
+        {
+          "id": "synthetic-olt-left-3",
+          "label": "Petre Stoica",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-left-3.txt.gz",
+          "sha256": "663aa3c41ec27647221a1b0d158bc9ddf26889bfb371afde3382b9b7cc108475"
+        },
+        {
+          "id": "synthetic-olt-right-1",
+          "label": "Dumitru Ionescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-right-1.csv.gz",
+          "sha256": "4c7b3d83da3b7f50ae52c5a43c35b32c24e46eea10ceb76110f2f0cde669a2e7"
+        },
+        {
+          "id": "synthetic-olt-right-next",
+          "label": "Maria Ionescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-right-next.txt.gz",
+          "sha256": "e1c8aab527322032fbcb23d0490092e9a540b631299bb7a8ad063aa823cea3b8"
+        },
+        {
+          "id": "synthetic-olt-right-2",
+          "label": "Elena Ionescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-right-2.csv.gz",
+          "sha256": "ef14b3ed2b49c6ab0ff4f8de03f04fb62df93f1996a9371d4cb63c2bdf41f821"
+        },
+        {
+          "id": "synthetic-olt-other-1",
+          "label": "Vasile Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-other-1.txt.gz",
+          "sha256": "da60337479d9aa0427844a38cb59a62814dc913bc75be7298e364947971d6a2e"
+        },
+        {
+          "id": "synthetic-olt-other-next",
+          "label": "Maria Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-other-next.csv.gz",
+          "sha256": "77d5b0e1da9e9e2f5793fade8404cf3679e5f7af20c07506c5b680e23c239360"
+        },
+        {
+          "id": "synthetic-olt-other-2",
+          "label": "Oana Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-other-2.txt.gz",
+          "sha256": "634ecfbe4558e24daace1bd7172ad0e80ee2a7adac692e2df8cf12fd459bbc10"
+        },
+        {
+          "id": "synthetic-olt-other-3",
+          "label": "Ilie Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-other-3.csv.gz",
+          "sha256": "425a40384749f42330a87c7fadfa14ad473a89c4bb6c43a7d5a131e9202cd976"
+        },
+        {
+          "id": "synthetic-olt-b02",
+          "label": "Gheorghe Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b02.txt.gz",
+          "sha256": "0514c3767f7f6d9091bf5dc266a1968e0042d7c2609c056b9cb8ddc3976d1bcf"
+        },
+        {
+          "id": "synthetic-olt-b03",
+          "label": "Ion Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b03.csv.gz",
+          "sha256": "167a2f63a8e6e34ba9db65e7050a71f687d19642b99dc911f9eaa51d1c7e8941"
+        },
+        {
+          "id": "synthetic-olt-b05",
+          "label": "Nicolae Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b05.txt.gz",
+          "sha256": "fb886d8aaa91a149aa8d1b8b1128877709fddcfd83f9714429480e45e0886258"
+        },
+        {
+          "id": "synthetic-olt-b06",
+          "label": "Elena Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b06.csv.gz",
+          "sha256": "68ff615f4ffa18f69b801ce24f4177463948ac58c226d858a3ee3ecc7c51b0a0"
+        },
+        {
+          "id": "synthetic-olt-b07",
+          "label": "Vasile Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b07.txt.gz",
+          "sha256": "709defac0744faad5b678f7386c8e4d6d8c29f53cd8c311aaedcdb3d4e0308d6"
+        },
+        {
+          "id": "synthetic-olt-b09",
+          "label": "Petre Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b09.csv.gz",
+          "sha256": "004ca5c9a9a6fa3a96c3bf67c10cbde3d18dadb090df5fd9d0ffc8daad0545a4"
+        },
+        {
+          "id": "synthetic-olt-b01-gg1",
+          "label": "Maria Stan",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b01-gg1.txt.gz",
+          "sha256": "43bda5b3c9eafc0c738d0287b21cf2356a22143b5a430ceddd2480bc4fb2772c"
+        },
+        {
+          "id": "synthetic-olt-b01-gg2",
+          "label": "Ion Stan",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b01-gg2.csv.gz",
+          "sha256": "94a5970cd4bffc2b425e1ee137cbe04749f2bacd8a5daefe1345fc1cdb8f659a"
+        },
+        {
+          "id": "synthetic-olt-b03-gg1",
+          "label": "Maria Stan",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b03-gg1.txt.gz",
+          "sha256": "3a9c6771d5a327c645d5d8a74c7ca24bc12fdae063a940c8703706fdcca7d5b9"
+        },
+        {
+          "id": "synthetic-olt-b03-gg2",
+          "label": "Ion Stan",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b03-gg2.csv.gz",
+          "sha256": "8325eec525283eaa2f2ad1267ca067c35aa89bb86e169c6d33363fc6de0ede07"
+        },
+        {
+          "id": "synthetic-olt-b04-gg1",
+          "label": "Elena Dobre",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b04-gg1.txt.gz",
+          "sha256": "8565f82ce6c3f7761c2160160eaaa95d866a0f7f45a76569c92cde60e38230a9"
+        },
+        {
+          "id": "synthetic-olt-b05-gg1",
+          "label": "Maria Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b05-gg1.csv.gz",
+          "sha256": "50dc6b555167d1a81f15b1775f758a4ae0f67de8c05111e348cf14e6dfeeb64c"
+        },
+        {
+          "id": "synthetic-olt-b05-gg2",
+          "label": "Ion Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b05-gg2.txt.gz",
+          "sha256": "f675eb792559e1bbd18102258728b3fe9df831c04bddf58e385a4ba5af8a4afb"
+        },
+        {
+          "id": "synthetic-olt-b07-gg1",
+          "label": "Maria Stan",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b07-gg1.csv.gz",
+          "sha256": "535bbdeedf16b9db8b58b589dd453004d7221c58671e01b35e7fba5b3e4d5c26"
+        },
+        {
+          "id": "synthetic-olt-b07-gg2",
+          "label": "Ion Stan",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b07-gg2.txt.gz",
+          "sha256": "f15445f686a5f87e820bb0dcb9fb8ae6265b8d1b72da848231de462ad3cc8f44"
+        },
+        {
+          "id": "synthetic-olt-b08-gg1",
+          "label": "Elena Stan",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b08-gg1.csv.gz",
+          "sha256": "f489f344a7aa7875357410a1e0717b245975e14d82d6ed021c16f58cef5d4488"
+        },
+        {
+          "id": "synthetic-olt-b10-gg1",
+          "label": "Elena Stan",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b10-gg1.txt.gz",
+          "sha256": "3409d7cbbfa184f8e8937dad05a94c0b58725aa69d08e590734bf62594410b9f"
+        },
+        {
+          "id": "synthetic-olt-b01-g1-partner",
+          "label": "Mihai Stan",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b01-g1-partner.csv.gz",
+          "sha256": "c08a7a5905a980cc42dc5abbf999ba87e9c848b5ceedde3dc2b1eb4f75472414"
+        },
+        {
+          "id": "synthetic-olt-b03-g1-partner",
+          "label": "Mihai Stan",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b03-g1-partner.txt.gz",
+          "sha256": "eed6b64f8bb8b6f600919a6c58042c7f9bd65253cae5a20d15a5b0e618ae48fa"
+        },
+        {
+          "id": "synthetic-olt-b04-g1-partner",
+          "label": "Ana Dobre",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b04-g1-partner.csv.gz",
+          "sha256": "42ed050a37d3ac22763a37e7c7503643bb1a40db51ac01a401154817cda09b0c"
+        },
+        {
+          "id": "synthetic-olt-b05-g1-partner",
+          "label": "Ana Dobre",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b05-g1-partner.txt.gz",
+          "sha256": "63a5882e8b0b42836afd5cf78cd281c872af257de1fef97b611689c5592f6287"
+        },
+        {
+          "id": "synthetic-olt-b07-g1-partner",
+          "label": "Mihai Stan",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b07-g1-partner.csv.gz",
+          "sha256": "12fdcd3ed87e1f7f0fe251bdb44874368c54bddb40e7696f081ffc2da3685829"
+        },
+        {
+          "id": "synthetic-olt-b08-g1-partner",
+          "label": "Mihai Stan",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-b08-g1-partner.txt.gz",
+          "sha256": "8093bad0231f84d1d06d84501e79d85cdd7048e776ee42b142e81f0b94d1a0fa"
+        },
+        {
+          "id": "synthetic-olt-b10-g1-partner",
+          "label": "Mihai Stan",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-b10-g1-partner.csv.gz",
+          "sha256": "0e5876fb78517d676a853a081ce0416ac5e379bed3548ec269bebb02b29467b2"
+        },
+        {
+          "id": "synthetic-olt-ilie",
+          "label": "Ilie Stoica",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-ilie.txt.gz",
+          "sha256": "0e8d0d2d7f0b94f5276039dadcda51be998303cfc3f589ccb4867329c3c64b64"
+        },
+        {
+          "id": "synthetic-olt-ana",
+          "label": "Ana Ionescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-ana.csv.gz",
+          "sha256": "40e9d78b9970d0d9fa9e8077feb57067bdfb3280b9871a6476938aa9fccad8f5"
+        },
+        {
+          "id": "synthetic-olt-marin",
+          "label": "Marin Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-marin.txt.gz",
+          "sha256": "19a70e749f098c74ca54982603b5dd25d500bcd477f0687d5164aac5680ee688"
+        },
+        {
+          "id": "synthetic-olt-left-partner",
+          "label": "Maria Stoica",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-left-partner.csv.gz",
+          "sha256": "ee20edcaae6dcfb330ac98b22cfaf74c537c05c4bbec1103c46cfcc0c21af103"
+        },
+        {
+          "id": "synthetic-olt-left-next-partner",
+          "label": "Elena Stoica",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-left-next-partner.txt.gz",
+          "sha256": "3e368a118590a5c17a71defc81a4a654bbb678e4ffb491d108fd764d25db1b2f"
+        },
+        {
+          "id": "synthetic-olt-right-partner",
+          "label": "Nicolae Ionescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-right-partner.csv.gz",
+          "sha256": "50edb57d3f76f333c27f68fc0536a869507ce542b0b6524859b1258566b7b22b"
+        },
+        {
+          "id": "synthetic-olt-right-next-partner",
+          "label": "Elena Ionescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-right-next-partner.txt.gz",
+          "sha256": "050be893afd3a3c2609f04219a4251ff07a6a4c28e01806f4c0aeaed437827cf"
+        },
+        {
+          "id": "synthetic-olt-other-partner",
+          "label": "Ioana Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-other-partner.csv.gz",
+          "sha256": "d01254500224df48963facda7db0a9ec345933c1050636a3e1b680595e99446e"
+        },
+        {
+          "id": "synthetic-olt-other-next-partner",
+          "label": "Elena Popescu",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-other-next-partner.txt.gz",
+          "sha256": "d40504588f02ea40aec1d1f275ee3a2169ac59e9d9d8d8f876b697dceba880cc"
+        },
+        {
+          "id": "synthetic-olt-ion",
+          "label": "Ion Popescu",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-ion.csv.gz",
+          "sha256": "495c08d6350fd6ab19d195728a8427e21871b67b13ce23159a10056607b869a8"
+        },
+        {
+          "id": "synthetic-olt-target-father",
+          "label": "Petre Stoica",
+          "vendor": "ancestry",
+          "path": "dna/ancestry/synthetic-olt-target-father.txt.gz",
+          "sha256": "bf4674ba4af3610f20bf652df253f32e0218d45b57a82b477e002f374d8ffc55"
+        },
+        {
+          "id": "synthetic-olt-target-mother",
+          "label": "Maria Stoica",
+          "vendor": "myheritage",
+          "path": "dna/myheritage/synthetic-olt-target-mother.csv.gz",
+          "sha256": "4bca6c4953870689b23010a8b4cb3c22049811d50427cd4c62975a9548a325df"
+        }
+      ],
+      "all_marker_observed_sha256": "34b3b696400c8e80c61b857544b12bbef6f3e9f670bd8f1a9e5b65feee8cefd4"
+    }
+  },
+  "runs": [
+    {
+      "chromosome": 1,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 28458904,
+      "physical_last_bp": 220791536,
+      "rec_length": 1.07939736,
+      "max_abs_switch_error": 1.0532632099824468e-08,
+      "map_sha256": "fb212c125e8f7a483542274d893811ee4681c276dc5cdfe514718bdb74672d90",
+      "observed_sha256": "c6b5cc9d9eb3f2a6ef40546cf9c5c4f556a16ecce6b12a72095744032057f17a",
+      "raw_output_sha256": "4d2e7d53613756b73239f4b4027918a5a8f8d53b9032b617d84ff665d7a425e8"
+    },
+    {
+      "chromosome": 1,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 28458904,
+      "physical_last_bp": 220791536,
+      "rec_length": 1.07939736,
+      "max_abs_switch_error": 1.0532632099824468e-08,
+      "map_sha256": "fb212c125e8f7a483542274d893811ee4681c276dc5cdfe514718bdb74672d90",
+      "observed_sha256": "cb11fb7911a89b8c62ebe273f06058e1754ae0cb90fd0036beb25eea0d18fe0a",
+      "raw_output_sha256": "64b779ee8c5f753bdc37952a4373a9bee9eb5cb618ab91136d8120b25284c1f2"
+    },
+    {
+      "chromosome": 2,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 29552649,
+      "physical_last_bp": 213646275,
+      "rec_length": 1.06297246,
+      "max_abs_switch_error": 1.4424836713988753e-08,
+      "map_sha256": "b46a7a8e910c7a62d2bb1b5bdcdd595fc05bfcf1afe4850ddf79cc13722e2977",
+      "observed_sha256": "7f67d580d4f967efa8e074abc77727dbffa5365b5d7eb3e606e22ac9d4f9d26a",
+      "raw_output_sha256": "2b6ec82ec5cb6a2b0df80663d8faa31477ec0d262a5d02f979d12c9b34e37dba"
+    },
+    {
+      "chromosome": 2,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 29552649,
+      "physical_last_bp": 213646275,
+      "rec_length": 1.06297246,
+      "max_abs_switch_error": 1.4424836713988753e-08,
+      "map_sha256": "b46a7a8e910c7a62d2bb1b5bdcdd595fc05bfcf1afe4850ddf79cc13722e2977",
+      "observed_sha256": "f0f4603a773780b43d163a7ce9734f94eadfc6ade2378b9605b91f3270fb1adf",
+      "raw_output_sha256": "3041ac7a6d789e62dc81d61e1a5a8ca69dea3c35f3444ec7966e916a03914ba6"
+    },
+    {
+      "chromosome": 3,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 23393004,
+      "physical_last_bp": 174629107,
+      "rec_length": 0.95315608,
+      "max_abs_switch_error": 9.9293613331497e-09,
+      "map_sha256": "da2a27de1030df547a4ae0c1a1be1b09412f84ea7015b0f4fab920c4fa61dd73",
+      "observed_sha256": "bb1eb114a97d81b7086c871c4e0237b927ae4efda2824c39e19bf6aa166ab2e5",
+      "raw_output_sha256": "953714d16da6e0cf7f8905f3e02fb3347f97e0b2b828426e53a9bcca1d0ad74b"
+    },
+    {
+      "chromosome": 3,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 23393004,
+      "physical_last_bp": 174629107,
+      "rec_length": 0.95315608,
+      "max_abs_switch_error": 9.9293613331497e-09,
+      "map_sha256": "da2a27de1030df547a4ae0c1a1be1b09412f84ea7015b0f4fab920c4fa61dd73",
+      "observed_sha256": "9ee1b133a6b8de1eac4e028071cbae74961a94d3fdb3954dc8194ce44e24c976",
+      "raw_output_sha256": "b1f7ddd66d0b2f9bc244e87f985145183647eba5bceef36b75b36404295465ba"
+    },
+    {
+      "chromosome": 4,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 23272197,
+      "physical_last_bp": 167882374,
+      "rec_length": 0.93043518,
+      "max_abs_switch_error": 9.247937471368317e-09,
+      "map_sha256": "4c7c484034d18c7e1522ece866a7a922b701798199c440bce5e71c8e804e4c96",
+      "observed_sha256": "426e448cf8ae203865143e2a7548e996f7e903aa7fd5ebf81d84b7bd67c069f1",
+      "raw_output_sha256": "742738ae7b51076f609e83cbc1a2e428e52a2d796411177996c9b3e78be0106c"
+    },
+    {
+      "chromosome": 4,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 23272197,
+      "physical_last_bp": 167882374,
+      "rec_length": 0.93043518,
+      "max_abs_switch_error": 9.247937471368317e-09,
+      "map_sha256": "4c7c484034d18c7e1522ece866a7a922b701798199c440bce5e71c8e804e4c96",
+      "observed_sha256": "7b8dc3cc17f405111295a913fadfd823dd17f2b0943effb50bb1a86d1a2e09ae",
+      "raw_output_sha256": "6c0079a1c0a50b1b984648e6ec241371267c7b91b04a8e3f40ace1b86a6b8d67"
+    },
+    {
+      "chromosome": 5,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 21979497,
+      "physical_last_bp": 158935479,
+      "rec_length": 0.90032471,
+      "max_abs_switch_error": 1.0482657908372772e-08,
+      "map_sha256": "48a2a71d30c8158435897baf2136e93bf0a945eec8db4464e1c807dd5d238391",
+      "observed_sha256": "d52b19e9a7b68131358e53e796ea1e03c918249a75c6b261c404aeb2bbaaa7a7",
+      "raw_output_sha256": "d313a31d5394b8f3d49cac4c1b32b4805c9cd65a8fcc8f2e1d2d0eeda00c1be2"
+    },
+    {
+      "chromosome": 5,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 21979497,
+      "physical_last_bp": 158935479,
+      "rec_length": 0.90032471,
+      "max_abs_switch_error": 1.0482657908372772e-08,
+      "map_sha256": "48a2a71d30c8158435897baf2136e93bf0a945eec8db4464e1c807dd5d238391",
+      "observed_sha256": "190d545bfb87ec710bbf63bdd7fd03cfe5b9aaf1dbd0f65ff201dd5cc66faee3",
+      "raw_output_sha256": "434ef69225e9dd759baab3f0d21e03aabdb2559e4277188cf6c6c155ca8b168d"
+    },
+    {
+      "chromosome": 6,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 20754453,
+      "physical_last_bp": 150360484,
+      "rec_length": 0.86998463,
+      "max_abs_switch_error": 1.484418438169044e-08,
+      "map_sha256": "ccb73e360091bea5874c0a23426b8cfee463ba5616dbef3e2840d6b6b04eafb8",
+      "observed_sha256": "5c7744eed2f5d40fead281cb5d5b494beca6b384611e0ae8bb16f3d2f606da26",
+      "raw_output_sha256": "82834c7f7f8246c5a3f060896c597949d165dc2f74ba2756c79773526dc05387"
+    },
+    {
+      "chromosome": 6,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 20754453,
+      "physical_last_bp": 150360484,
+      "rec_length": 0.86998463,
+      "max_abs_switch_error": 1.484418438169044e-08,
+      "map_sha256": "ccb73e360091bea5874c0a23426b8cfee463ba5616dbef3e2840d6b6b04eafb8",
+      "observed_sha256": "8d0a261eba7eaae25ebf8947f48af8d4aa900cf753a7663324c745184d80dae0",
+      "raw_output_sha256": "56c66acdae6b3922432c4b312720b020fa515957c4e08308a31678d5e9263877"
+    },
+    {
+      "chromosome": 7,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 19369899,
+      "physical_last_bp": 139768806,
+      "rec_length": 0.82981149,
+      "max_abs_switch_error": 1.1803549138100777e-08,
+      "map_sha256": "247a2c1161a6828e49f9c8b2829636339c1d551b041dbc7c3dda951dc010c307",
+      "observed_sha256": "f48bb787eb37b0a43ec9d02b84845a1d0d6f4c387bf89238e8e1e201c52b1f65",
+      "raw_output_sha256": "69e9976ba7587ec6c8b36b343f2a1588da1696f9378bbe4d8df799d76d8acb59"
+    },
+    {
+      "chromosome": 7,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 19369899,
+      "physical_last_bp": 139768806,
+      "rec_length": 0.82981149,
+      "max_abs_switch_error": 1.1803549138100777e-08,
+      "map_sha256": "247a2c1161a6828e49f9c8b2829636339c1d551b041dbc7c3dda951dc010c307",
+      "observed_sha256": "9ca5ae2bcc958f2b1f5ba8348afa7f0d0fb0edcb50eec2a1fc1442fe34f66b60",
+      "raw_output_sha256": "537404cd5e7a41c33fcac50ff8072a0d39e9c7eca5cebd48588947740a7c92f5"
+    },
+    {
+      "chromosome": 8,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 17610533,
+      "physical_last_bp": 128752241,
+      "rec_length": 0.78671266,
+      "max_abs_switch_error": 1.24556989167246e-08,
+      "map_sha256": "225da7c6ddf4937d9664c54a2dacb8c78b596badd59764edc20e6c4194e8f780",
+      "observed_sha256": "5b957a8a76c6f12c64e847d658580aafad1eec8c1ed1b249d25223111561f009",
+      "raw_output_sha256": "ed109d12a8e7dad1ebf5f1111b2447355be46ad7acad0dead580042424c0d31c"
+    },
+    {
+      "chromosome": 8,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 17610533,
+      "physical_last_bp": 128752241,
+      "rec_length": 0.78671266,
+      "max_abs_switch_error": 1.24556989167246e-08,
+      "map_sha256": "225da7c6ddf4937d9664c54a2dacb8c78b596badd59764edc20e6c4194e8f780",
+      "observed_sha256": "a0c6e2291cda264ae10086591097c2f8eb5eb61a081cfa54d5717cfc654a38ba",
+      "raw_output_sha256": "28b823625666ae13db578ab10edf7256f14c516793100cd7ce51f7fee7e8504e"
+    },
+    {
+      "chromosome": 9,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 15267172,
+      "physical_last_bp": 125945673,
+      "rec_length": 0.77658171,
+      "max_abs_switch_error": 1.2037543350995605e-08,
+      "map_sha256": "8f883698304309fa279f841f92d1b8a3b2773d215102d0d4dd870942d6ef970f",
+      "observed_sha256": "c2172add426f365b802b6f8017773b231a5f68011e51a66591bc460f4216a11e",
+      "raw_output_sha256": "c209528fd8e87fd3bd9fb7cf0af76e1006d24a13659ae2fb26e44886126a2cff"
+    },
+    {
+      "chromosome": 9,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 15267172,
+      "physical_last_bp": 125945673,
+      "rec_length": 0.77658171,
+      "max_abs_switch_error": 1.2037543350995605e-08,
+      "map_sha256": "8f883698304309fa279f841f92d1b8a3b2773d215102d0d4dd870942d6ef970f",
+      "observed_sha256": "b888e0006eccce5b5bac9bb2e24bdee17a89f600ab719bf8dfcede3976942706",
+      "raw_output_sha256": "28896f443fd767dcfaaeab9a67b75da20a51fec5ac58eb8450632f3eaf44a77d"
+    },
+    {
+      "chromosome": 10,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 16344365,
+      "physical_last_bp": 119190112,
+      "rec_length": 0.7461033,
+      "max_abs_switch_error": 3.6231370958983433e-09,
+      "map_sha256": "6e843e66845f2237b0bdd3a9557c0e56b9fd2e7b9a869e45add6b11bee6580bb",
+      "observed_sha256": "b8ef4a61de944dd55bc7e5590292e6482400004aedfa0f12a64572e29bb8b21a",
+      "raw_output_sha256": "c0f6878134f1df58d220178508e63ef68a127948d5c2c61cbeb2db3d31949b6c"
+    },
+    {
+      "chromosome": 10,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 16344365,
+      "physical_last_bp": 119190112,
+      "rec_length": 0.7461033,
+      "max_abs_switch_error": 3.6231370958983433e-09,
+      "map_sha256": "6e843e66845f2237b0bdd3a9557c0e56b9fd2e7b9a869e45add6b11bee6580bb",
+      "observed_sha256": "4fb5c0a795ee4f41c818198dc02620feef6e71856b3f2d813317c382619fa385",
+      "raw_output_sha256": "545e3695df0c27502c40aedfa7bcaf872c299be07a2d1773744381adcdb15b87"
+    },
+    {
+      "chromosome": 11,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 16303359,
+      "physical_last_bp": 118703001,
+      "rec_length": 0.74389009,
+      "max_abs_switch_error": 4.742678194613603e-09,
+      "map_sha256": "2eaa84ee3051b7d50851de2bd160584507589f0981bd8266f15e3aae2c0bf6e0",
+      "observed_sha256": "de7304ff163051772c6f457f2dc6ed4d6d4f0a1f9d46b5865f00bf5347dab359",
+      "raw_output_sha256": "7356e93f88808a39ca36e62c5031d0f5a2a1c096b0884034b9001212aa85c1dd"
+    },
+    {
+      "chromosome": 11,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 16303359,
+      "physical_last_bp": 118703001,
+      "rec_length": 0.74389009,
+      "max_abs_switch_error": 4.742678194613603e-09,
+      "map_sha256": "2eaa84ee3051b7d50851de2bd160584507589f0981bd8266f15e3aae2c0bf6e0",
+      "observed_sha256": "b392079c3a6fbef0b7aa9ee3d9a7d71c90436463f9842c895bb8fcee9f786510",
+      "raw_output_sha256": "f9a3cb06a2d9a51b96b646dc33cb252a7a66d473087084b91d7b67de0b5c3ed1"
+    },
+    {
+      "chromosome": 12,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 16059066,
+      "physical_last_bp": 117792558,
+      "rec_length": 0.74026827,
+      "max_abs_switch_error": 4.875869596965288e-09,
+      "map_sha256": "36fa788433207df8b138bdffbade1d45e3b3d8a63cb588927088de2912b593ba",
+      "observed_sha256": "43cd36091d38c5ca954a1e90f5b78072767fecf0338772e6559e9f61f4684f0a",
+      "raw_output_sha256": "395dc4a2eed9b30cfb7a62413fd552f039b1321294bd3ccf0b683a5989a76680"
+    },
+    {
+      "chromosome": 12,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 16059066,
+      "physical_last_bp": 117792558,
+      "rec_length": 0.74026827,
+      "max_abs_switch_error": 4.875869596965288e-09,
+      "map_sha256": "36fa788433207df8b138bdffbade1d45e3b3d8a63cb588927088de2912b593ba",
+      "observed_sha256": "62a2ede40db127bc6b09f42ff57daeee61c729daef92f4328df23311e8ef8bd9",
+      "raw_output_sha256": "2ec15458983c4a0a5fcac86731558c62a435f8283a8b9f4bddf01cd6609ee21a"
+    },
+    {
+      "chromosome": 13,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 31399051,
+      "physical_last_bp": 103270765,
+      "rec_length": 0.57284309,
+      "max_abs_switch_error": 7.060494577881826e-09,
+      "map_sha256": "883fc6983119542b64156bdf2b49adc92e5c9b4296c0e0c0af2cba1a54f20f45",
+      "observed_sha256": "6a0e88b5ec83b5072cedf6e0890bc23abfa3a4c00945a092d7b1f29721d5fbac",
+      "raw_output_sha256": "517563dd6fe3f62f1d288e48afa1e7bdaeb7f74a2488783db81d376ea775d608"
+    },
+    {
+      "chromosome": 13,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 31399051,
+      "physical_last_bp": 103270765,
+      "rec_length": 0.57284309,
+      "max_abs_switch_error": 7.060494577881826e-09,
+      "map_sha256": "883fc6983119542b64156bdf2b49adc92e5c9b4296c0e0c0af2cba1a54f20f45",
+      "observed_sha256": "7f5231eec96302cac7737682f1f0834260aa2164e442e7ffd59209d6f8859d53",
+      "raw_output_sha256": "2a4ba2bdadf379e3972411e33fb9a81dd34bf89331a17bc8944b3308b64e4eca"
+    },
+    {
+      "chromosome": 14,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 30071321,
+      "physical_last_bp": 96378301,
+      "rec_length": 0.5376198,
+      "max_abs_switch_error": 4.174691703440203e-09,
+      "map_sha256": "602c2651ebfa2df0c7609743ffa081fb3661b5f44ea9acbf84edc03a3183a4af",
+      "observed_sha256": "ea634e8e3eb86adf928ec2b1b0a768c86b387d7c431b2eff91dde0f2bd4fd230",
+      "raw_output_sha256": "25b6a865f443294d72f5ee13886687a669e51a423aaea1ec9ba18f87593e9aaa"
+    },
+    {
+      "chromosome": 14,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 30071321,
+      "physical_last_bp": 96378301,
+      "rec_length": 0.5376198,
+      "max_abs_switch_error": 4.174691703440203e-09,
+      "map_sha256": "602c2651ebfa2df0c7609743ffa081fb3661b5f44ea9acbf84edc03a3183a4af",
+      "observed_sha256": "bf770171afd7a570e74bf29cf02f0d768b1089871b3e272058481443d80caad0",
+      "raw_output_sha256": "ea235fe6dba096e0e0d1fc61d559c9452bafbfeb5043540fcb70bf98f4a70ce9"
+    },
+    {
+      "chromosome": 15,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 30883231,
+      "physical_last_bp": 92362419,
+      "rec_length": 0.50593387,
+      "max_abs_switch_error": 6.14271991605797e-09,
+      "map_sha256": "c16bb19eba81e98e3da4770873ae3d4c9ef297652d79c3d36f9be602fb52449b",
+      "observed_sha256": "20bf104e3398e3171424a7c335a4540437dbd78bd0309645c77beff7d0d21d99",
+      "raw_output_sha256": "f928f0fb059ef05d7809c6bbc426f2dd266c8c58d3cfbdbc5ef36e2ab317fb9a"
+    },
+    {
+      "chromosome": 15,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 30883231,
+      "physical_last_bp": 92362419,
+      "rec_length": 0.50593387,
+      "max_abs_switch_error": 6.14271991605797e-09,
+      "map_sha256": "c16bb19eba81e98e3da4770873ae3d4c9ef297652d79c3d36f9be602fb52449b",
+      "observed_sha256": "73f97512b9b6786d763e401d9824b006a65848e41ac8ce47a0db6f7f5a86da08",
+      "raw_output_sha256": "dc0e194e850d01cc252fab4c955e1d3b7941260f7f2a9d96618ef440befe70b0"
+    },
+    {
+      "chromosome": 16,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 9684353,
+      "physical_last_bp": 80670408,
+      "rec_length": 0.56108237,
+      "max_abs_switch_error": 5.101156580478161e-09,
+      "map_sha256": "0380347a0ef12693feb9d4052799869fdc1f5fa36f3381f9b8759e22b3597663",
+      "observed_sha256": "634d03aab34d77c1caa53489cc914ce2a76e53a3b65b60ed7fa8bc83cc16297a",
+      "raw_output_sha256": "0ef76bdfffd67992a242452cb200f839ca6b04a2aa99004dcfa4456ea0014a07"
+    },
+    {
+      "chromosome": 16,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 9684353,
+      "physical_last_bp": 80670408,
+      "rec_length": 0.56108237,
+      "max_abs_switch_error": 5.101156580478161e-09,
+      "map_sha256": "0380347a0ef12693feb9d4052799869fdc1f5fa36f3381f9b8759e22b3597663",
+      "observed_sha256": "a689fc811745a9e1537276454c2a2f271d49794ecd00e647b0c4a889137e76f7",
+      "raw_output_sha256": "22a7855aafdb52a6a11183461832ea2b00853606a10138c2bf7b5babca74d379"
+    },
+    {
+      "chromosome": 17,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 9639596,
+      "physical_last_bp": 71555674,
+      "rec_length": 0.50832162,
+      "max_abs_switch_error": 7.277672908756472e-09,
+      "map_sha256": "054798af5ede18bc6e521f53e239fda19f6364cfd68d9dddbec6b6e249cc3811",
+      "observed_sha256": "5a2de909bf9a43e6293905e40734142dd158b37356c3c51db9bc72b272d38e19",
+      "raw_output_sha256": "dcb135b29921cc1e151d863e5f25a89c2a969b854ef9ab1fd2189520ea4a6c1e"
+    },
+    {
+      "chromosome": 17,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 9639596,
+      "physical_last_bp": 71555674,
+      "rec_length": 0.50832162,
+      "max_abs_switch_error": 7.277672908756472e-09,
+      "map_sha256": "054798af5ede18bc6e521f53e239fda19f6364cfd68d9dddbec6b6e249cc3811",
+      "observed_sha256": "8ddd420080473202a0c0bf46b826e3caafc4050fc417446e5b5edd6fb1fd7b76",
+      "raw_output_sha256": "2dab3351345c24f0670b467f08bdda412c552a183781b8c079db1f444be2b346"
+    },
+    {
+      "chromosome": 18,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 9250375,
+      "physical_last_bp": 68827477,
+      "rec_length": 0.49265805,
+      "max_abs_switch_error": 4.6716531476587164e-09,
+      "map_sha256": "441974e7c88c541c5a72d90abcf23b3db949666d09cc4baa2479757390dbd2fa",
+      "observed_sha256": "01797f9de637cd6e1acc3a028d708086779adf45730ee162306c137646b9f727",
+      "raw_output_sha256": "c2f399c7be6c390b8510b2a8c77a963a11d62317d60078c82272192c53826a88"
+    },
+    {
+      "chromosome": 18,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 9250375,
+      "physical_last_bp": 68827477,
+      "rec_length": 0.49265805,
+      "max_abs_switch_error": 4.6716531476587164e-09,
+      "map_sha256": "441974e7c88c541c5a72d90abcf23b3db949666d09cc4baa2479757390dbd2fa",
+      "observed_sha256": "7368c2e6648c586c7b83bec8de7286a7e9c3bca10a05382c5fe66151a1b538f9",
+      "raw_output_sha256": "7084c020e8937601898d532a40fca96dc36d7c4c2c6f630a7e7b0e8785295546"
+    },
+    {
+      "chromosome": 19,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 5781219,
+      "physical_last_bp": 53347539,
+      "rec_length": 0.40161906,
+      "max_abs_switch_error": 3.276179744160501e-09,
+      "map_sha256": "be69d2c9e2f448522f9fb259d2d4ac69d7f3c89236b3e8ae3ae4aad5da889fa7",
+      "observed_sha256": "0f4acbfb0c18194ee7f4ff10ee64e96a92e78f7111b513e24fb59b6809cd58e8",
+      "raw_output_sha256": "32f2ca250a9fcf927d9885a2c11369bacf87d99d0d484a4019f2707f8d09be17"
+    },
+    {
+      "chromosome": 19,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 5781219,
+      "physical_last_bp": 53347539,
+      "rec_length": 0.40161906,
+      "max_abs_switch_error": 3.276179744160501e-09,
+      "map_sha256": "be69d2c9e2f448522f9fb259d2d4ac69d7f3c89236b3e8ae3ae4aad5da889fa7",
+      "observed_sha256": "efb11e7dc75d2227b71fad3d5c1387f93cb8ee936b947ffbd4a061c6aeff04a8",
+      "raw_output_sha256": "ac847e58bdd4280edbdba804b977038a0be9a6e5ab329b743a0df1ae9f6fa372"
+    },
+    {
+      "chromosome": 20,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 7343214,
+      "physical_last_bp": 55682267,
+      "rec_length": 0.41385429,
+      "max_abs_switch_error": 5.687930543230024e-09,
+      "map_sha256": "3c7160f4ffad054c6043d66215d53fbfe152b3398ce858656dc1feff8ae84bb6",
+      "observed_sha256": "8d996e1b30aa383c124ea50f117ac511ea2cad7d182cae3fa38a85a8e2529542",
+      "raw_output_sha256": "f1fe2b76341e155225e515c53823e2c1cae6656825e732ae6fd2ebf14b657d91"
+    },
+    {
+      "chromosome": 20,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 7343214,
+      "physical_last_bp": 55682267,
+      "rec_length": 0.41385429,
+      "max_abs_switch_error": 5.687930543230024e-09,
+      "map_sha256": "3c7160f4ffad054c6043d66215d53fbfe152b3398ce858656dc1feff8ae84bb6",
+      "observed_sha256": "f7b9c174c17f4fac5b9baef8a4942d155528b58f1cb083b16f5164143eb40833",
+      "raw_output_sha256": "157c4e8685cd4a50c1d640edf60b23236d45e6263e442d3ed9448445705a03c3"
+    },
+    {
+      "chromosome": 21,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 18468771,
+      "physical_last_bp": 43960911,
+      "rec_length": 0.23517797,
+      "max_abs_switch_error": 3.3663225679214648e-09,
+      "map_sha256": "fa813932f8ed0b47db1238cb121302d8b74e5f7afa658dbf7076094d92e7920d",
+      "observed_sha256": "3c0e7d51ff873b3958bde3690809eb683d869c9736c98bd2cd51e195157c7163",
+      "raw_output_sha256": "86b2d10c653819cdb1e9967b53c9c98666240133fb954e4b8ea98292ae5ffc51"
+    },
+    {
+      "chromosome": 21,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 18468771,
+      "physical_last_bp": 43960911,
+      "rec_length": 0.23517797,
+      "max_abs_switch_error": 3.3663225679214648e-09,
+      "map_sha256": "fa813932f8ed0b47db1238cb121302d8b74e5f7afa658dbf7076094d92e7920d",
+      "observed_sha256": "e7a79ee05fd801557c192912271d0f6c0119f9dc3158e26e5d79cd2354833ae7",
+      "raw_output_sha256": "54c77fd23605071f802f6ed130cc2d9178911a1e8182151116412f879be0c7be"
+    },
+    {
+      "chromosome": 22,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 22015771,
+      "physical_last_bp": 47188607,
+      "rec_length": 0.23247027,
+      "max_abs_switch_error": 1.977716046486222e-09,
+      "map_sha256": "197461bea2dbc2e5b1a229906386393e67a2e3fd648552c2e731a7e04475ccde",
+      "observed_sha256": "27c752c81d0e903708a696ed78598edb9310bf8bf73f6f3d471ff2eb9530d390",
+      "raw_output_sha256": "b062757a2ea3c013297b3b299e2853629704d55950d59dd86d44ccc7df1098e4"
+    },
+    {
+      "chromosome": 22,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 22015771,
+      "physical_last_bp": 47188607,
+      "rec_length": 0.23247027,
+      "max_abs_switch_error": 1.977716046486222e-09,
+      "map_sha256": "197461bea2dbc2e5b1a229906386393e67a2e3fd648552c2e731a7e04475ccde",
+      "observed_sha256": "702bcdc4e0e7779acc24360fb21042d229da857f8f35ffef18fa87af80a79349",
+      "raw_output_sha256": "7fdaffab864dfca2dcf4cf01b1bfd9ff0cc250e6b6399ee08803784ef6c40358"
+    }
+  ],
+  "map_policy": "physical_positions_same_total",
+  "predictions_sha256": "7f11ba048d4d0b0e95b4d5a557f8efcf007e8906ef6fb37036e47a98c7b00704"
+}

@@ -1,0 +1,2023 @@
+{
+  "packages": {
+    "AlphaPeel": "1.4.0",
+    "numpy": "2.2.6",
+    "numba": "0.61.2",
+    "llvmlite": "0.44.0"
+  },
+  "python": "3.12.14",
+  "map_module_sha256": "9d868ce4c0d1411c2db7c18a80d441c1975dcdcaf0b146e9afe6f9bd1f81b88c",
+  "pedigree_sha256": "4d0cdc5cb33bf4a9beab6bb442da96be838e69a6a27a954734c14fb3413be3e4",
+  "manifest_sha256": "43e3ae25f55160e64428ff2bbe1bf5693bcb1a724a92e6005ece65a89e1cd8b0",
+  "cohorts": {
+    "rich_extended": {
+      "seed": 74010,
+      "ids": [
+        "synthetic-olt-b01",
+        "synthetic-olt-b04",
+        "synthetic-olt-b08",
+        "synthetic-olt-b02-g1",
+        "synthetic-olt-b03-g1",
+        "synthetic-olt-b03-g2",
+        "synthetic-olt-b03-g3",
+        "synthetic-olt-b05-g1",
+        "synthetic-olt-b05-g2",
+        "synthetic-olt-b06-g1",
+        "synthetic-olt-b07-g1",
+        "synthetic-olt-b07-g2",
+        "synthetic-olt-b07-g3",
+        "synthetic-olt-b09-g1",
+        "synthetic-olt-b10-g1",
+        "synthetic-olt-b10-g2",
+        "synthetic-olt-b01-g1",
+        "synthetic-olt-b01-g2",
+        "synthetic-olt-b01-g3",
+        "synthetic-olt-b03-g4",
+        "synthetic-olt-b04-g1",
+        "synthetic-olt-b04-g2",
+        "synthetic-olt-b05-g3",
+        "synthetic-olt-b07-g4",
+        "synthetic-olt-b07-g5",
+        "synthetic-olt-b08-g1",
+        "synthetic-olt-b08-g2",
+        "synthetic-olt-b10-g3",
+        "synthetic-olt-b10-g4",
+        "synthetic-olt-b01-partner",
+        "synthetic-olt-b02-partner",
+        "synthetic-olt-b03-partner",
+        "synthetic-olt-b04-partner",
+        "synthetic-olt-b05-partner",
+        "synthetic-olt-b06-partner",
+        "synthetic-olt-b07-partner",
+        "synthetic-olt-b08-partner",
+        "synthetic-olt-b09-partner",
+        "synthetic-olt-b10-partner",
+        "synthetic-olt-left-1",
+        "synthetic-olt-left-next",
+        "synthetic-olt-left-2",
+        "synthetic-olt-left-3",
+        "synthetic-olt-right-1",
+        "synthetic-olt-right-next",
+        "synthetic-olt-right-2",
+        "synthetic-olt-other-1",
+        "synthetic-olt-other-next",
+        "synthetic-olt-other-2",
+        "synthetic-olt-other-3",
+        "synthetic-olt-b02",
+        "synthetic-olt-b03",
+        "synthetic-olt-b05",
+        "synthetic-olt-b06",
+        "synthetic-olt-b07",
+        "synthetic-olt-b09",
+        "synthetic-olt-b01-gg1",
+        "synthetic-olt-b01-gg2",
+        "synthetic-olt-b03-gg1",
+        "synthetic-olt-b03-gg2",
+        "synthetic-olt-b04-gg1",
+        "synthetic-olt-b05-gg1",
+        "synthetic-olt-b05-gg2",
+        "synthetic-olt-b07-gg1",
+        "synthetic-olt-b07-gg2",
+        "synthetic-olt-b08-gg1",
+        "synthetic-olt-b10-gg1",
+        "synthetic-olt-b01-g1-partner",
+        "synthetic-olt-b03-g1-partner",
+        "synthetic-olt-b04-g1-partner",
+        "synthetic-olt-b05-g1-partner",
+        "synthetic-olt-b07-g1-partner",
+        "synthetic-olt-b08-g1-partner",
+        "synthetic-olt-b10-g1-partner",
+        "synthetic-olt-ilie",
+        "synthetic-olt-ana",
+        "synthetic-olt-marin",
+        "synthetic-olt-left-partner",
+        "synthetic-olt-left-next-partner",
+        "synthetic-olt-right-partner",
+        "synthetic-olt-right-next-partner",
+        "synthetic-olt-other-partner",
+        "synthetic-olt-other-next-partner"
+      ],
+      "all_marker_observed_sha256": "b3bea3fc002d9f45482ee9fe2c5ecb31a290d4dddea87c0cb74672096e9f95c5",
+      "observer_missingness": [
+        {
+          "id": "synthetic-olt-b01",
+          "missingness_sha256": "526aee28cb187f6b465111df12332cacf3b09fe870a38d5756a467656799b991"
+        },
+        {
+          "id": "synthetic-olt-b04",
+          "missingness_sha256": "000b8a152ea2238c2c39a71d3b57c1660a4a7bc5c7f6a21bb2c65301642c90aa"
+        },
+        {
+          "id": "synthetic-olt-b08",
+          "missingness_sha256": "a3b1fff47a42708a72e9e7c6f02e7a7832429c5c639c8d5034178da557815f73"
+        },
+        {
+          "id": "synthetic-olt-b02-g1",
+          "missingness_sha256": "038ddf11f306df587c9d99e018bfd5d34deff0360afa074ac98685d25afa4c0f"
+        },
+        {
+          "id": "synthetic-olt-b03-g1",
+          "missingness_sha256": "6d6c9e364e1aa276cb4cf827cd466aa556f249f457ae35461f3a487a80ee483e"
+        },
+        {
+          "id": "synthetic-olt-b03-g2",
+          "missingness_sha256": "2bd6046d16d1aa05f32398dfbca81bd843d34f3a60b6314fc75c42e77905babe"
+        },
+        {
+          "id": "synthetic-olt-b03-g3",
+          "missingness_sha256": "00c8aecd0f632894e3fca5d064321612d568c00ac7016fd82071769b520effae"
+        },
+        {
+          "id": "synthetic-olt-b05-g1",
+          "missingness_sha256": "9ebb1501c1588f3cd44f9fa216d99b5476bc93ddf2888464866aa2692ecbdb65"
+        },
+        {
+          "id": "synthetic-olt-b05-g2",
+          "missingness_sha256": "b9a8d1d0fcae0ee72fc819bd0e21b9d722f73c2cae169a45a1ecd9a3337711f6"
+        },
+        {
+          "id": "synthetic-olt-b06-g1",
+          "missingness_sha256": "ef1575b7e6a8acf044a5d64fea8bb4d70798a3629dd9848fd6d3e1d08f059415"
+        },
+        {
+          "id": "synthetic-olt-b07-g1",
+          "missingness_sha256": "fa09d7ae137638ed990fc973e8b13fbf10b202766e1d0b03887dffe5052e5cd7"
+        },
+        {
+          "id": "synthetic-olt-b07-g2",
+          "missingness_sha256": "1c6f2f93c51691b4144eeaadd3c55aa36eb0f781dacee55666d5c87b1e3969f4"
+        },
+        {
+          "id": "synthetic-olt-b07-g3",
+          "missingness_sha256": "4b0881107124434edd9e2f18fb093cb7477fd6a1149fe2a53fa1ca84119bde52"
+        },
+        {
+          "id": "synthetic-olt-b09-g1",
+          "missingness_sha256": "6d2dcaa762c1ecd077c54a30ad02961d967474029e4c24ac75ff0d6e98d9fe65"
+        },
+        {
+          "id": "synthetic-olt-b10-g1",
+          "missingness_sha256": "d9e72b2296c4ff63b6f870e68c8680beb688a4d4f5c352b06cd92f297ccae310"
+        },
+        {
+          "id": "synthetic-olt-b10-g2",
+          "missingness_sha256": "eca22976986534d18bf4ffb38685e3520eca864c4d8f2756f9f022625f31922f"
+        },
+        {
+          "id": "synthetic-olt-b01-g1",
+          "missingness_sha256": "9943a1e2cc1943cb30c7cd4cb84b55f742de41e181950f06d0068418d41d199b"
+        },
+        {
+          "id": "synthetic-olt-b01-g2",
+          "missingness_sha256": "3a2ae8a3f0046be68c8f54041da2a8a76ecd5cb51c19b5432827ba327f7620cf"
+        },
+        {
+          "id": "synthetic-olt-b01-g3",
+          "missingness_sha256": "a36a6afe22133cfbc04ceed9e966a183645fc52533a5cfe0cd0d3093bb800a17"
+        },
+        {
+          "id": "synthetic-olt-b03-g4",
+          "missingness_sha256": "b59862d45646aeca4b0514eedb69388f075fb0afb678ac71eb7791dc1ec05ca8"
+        },
+        {
+          "id": "synthetic-olt-b04-g1",
+          "missingness_sha256": "57c509fe76cc02d6a9bc0f2f6138ca4d796b0526592c535ea4bb54a85d998dd4"
+        },
+        {
+          "id": "synthetic-olt-b04-g2",
+          "missingness_sha256": "3bcceb871ea2dea63aef2fe9e29900c865600544e858510f8e8e72878244a898"
+        },
+        {
+          "id": "synthetic-olt-b05-g3",
+          "missingness_sha256": "bd486cb73011c177c0fd20e0d8f19bdb4f9f915084b14e8fe5108349ca02e480"
+        },
+        {
+          "id": "synthetic-olt-b07-g4",
+          "missingness_sha256": "8dec5f18fd4a64b0419f4976b072450742c7d719db0e8a6ffc9d9fccd3fdd48f"
+        },
+        {
+          "id": "synthetic-olt-b07-g5",
+          "missingness_sha256": "df1bc6e4d570009c15d4856941bba9de10046a4645f67a555260cc4d5385146d"
+        },
+        {
+          "id": "synthetic-olt-b08-g1",
+          "missingness_sha256": "a7dcfa488afd88c1a3b0bf0b8903a59e6e189891f061cce591f6d72ef6cc5b7e"
+        },
+        {
+          "id": "synthetic-olt-b08-g2",
+          "missingness_sha256": "ceb29fd8e8ca35a8fbd916878fde281ff2d13a86b7a36e036da8cbb18c04da32"
+        },
+        {
+          "id": "synthetic-olt-b10-g3",
+          "missingness_sha256": "f250c0ce692a869acef9b19c54a09f3d47a11388278107856c24b2961a1e3020"
+        },
+        {
+          "id": "synthetic-olt-b10-g4",
+          "missingness_sha256": "e782b09fabed8a8ce05e88daef3a3a740a95c176bd1718fa35089446d771e8b1"
+        },
+        {
+          "id": "synthetic-olt-b01-partner",
+          "missingness_sha256": "318b791ab6604aa267dd469b1690004580c8166af1a6f4c648418de53508f5aa"
+        },
+        {
+          "id": "synthetic-olt-b02-partner",
+          "missingness_sha256": "52b72f2b2ca0f4ab54924bd550820fb2845dba1284e24129ece8127c416e0453"
+        },
+        {
+          "id": "synthetic-olt-b03-partner",
+          "missingness_sha256": "c9fd8157b422d0a741a6c828156a40b4792224a0ed3360e4bcd147c07894706f"
+        },
+        {
+          "id": "synthetic-olt-b04-partner",
+          "missingness_sha256": "a504f00c03361b90ee08087e4ba72b0fdcd8b37eb6408f2ace5ba2e7553be78f"
+        },
+        {
+          "id": "synthetic-olt-b05-partner",
+          "missingness_sha256": "492208aac984382b78e0f29a6d4572aac935de587ebaa6777d3bdeef5f62becf"
+        },
+        {
+          "id": "synthetic-olt-b06-partner",
+          "missingness_sha256": "faa6ef379ac3949a5ef4b5cbfcf94c2973c277198ce82fb335cd9bc446223705"
+        },
+        {
+          "id": "synthetic-olt-b07-partner",
+          "missingness_sha256": "4b8d28308cb014f9b08c92ce2910fe06fc6ea14c89eb82a308e185779259c9b4"
+        },
+        {
+          "id": "synthetic-olt-b08-partner",
+          "missingness_sha256": "210f773c7e71219fd402dba73e3e1bc5640c4056d8246838fe7844e2304805fa"
+        },
+        {
+          "id": "synthetic-olt-b09-partner",
+          "missingness_sha256": "736374a31aa65e21e4e9e131c2c9453baa7e96a2457f66a211e366046d043789"
+        },
+        {
+          "id": "synthetic-olt-b10-partner",
+          "missingness_sha256": "3d55cef23b2330a04434c5ca45cb135e15a7926f44f8d9067a22c0a879aa7d92"
+        },
+        {
+          "id": "synthetic-olt-left-1",
+          "missingness_sha256": "9df36a89080d7234308491c3752eb63abbcdf9407c3617b787dad59388ea943f"
+        },
+        {
+          "id": "synthetic-olt-left-next",
+          "missingness_sha256": "282c844bb776ae2a333d6d4a24113df0f03d51606bfc3f212a6da4ad5a7131d9"
+        },
+        {
+          "id": "synthetic-olt-left-2",
+          "missingness_sha256": "c1a0d8f1767ed7de9899ef0116d242b3e90783704f1a620fc396391eac4afe26"
+        },
+        {
+          "id": "synthetic-olt-left-3",
+          "missingness_sha256": "96ae9375a89eec4682d8fbcebf94b8b965846ebc76aeda4633c41dbe58c28773"
+        },
+        {
+          "id": "synthetic-olt-right-1",
+          "missingness_sha256": "eff2087720fa0b9505121e5c3feab616af601279f425e93fc1e8ef6e4d077c70"
+        },
+        {
+          "id": "synthetic-olt-right-next",
+          "missingness_sha256": "b0e15ff3b38eb3e98b49df542fba6fb9139fd8ad83fcac1b544070a1399815d6"
+        },
+        {
+          "id": "synthetic-olt-right-2",
+          "missingness_sha256": "ff7ed7479aeaed63b4eba7f22eaac16b748b27eaa05816311ae965711ce5ebbd"
+        },
+        {
+          "id": "synthetic-olt-other-1",
+          "missingness_sha256": "4e69d967272529ce1a99093af49190e79528887b08ee67f0f2f70c4cac604f00"
+        },
+        {
+          "id": "synthetic-olt-other-next",
+          "missingness_sha256": "60d8fda070b10b1e87c80634719ea6f420b4da6a34ae8d800cb7ca6ee10150e0"
+        },
+        {
+          "id": "synthetic-olt-other-2",
+          "missingness_sha256": "d13fc67667fd5c099a418a66843584b6d669f81598b9e65fc2af3aefb130fa63"
+        },
+        {
+          "id": "synthetic-olt-other-3",
+          "missingness_sha256": "5ce175fbc90ebe51a4a13cf844765fb5082c5d35464d314debe70638f9cf2c3f"
+        },
+        {
+          "id": "synthetic-olt-b02",
+          "missingness_sha256": "262b969b8cde9e924a7e552b75b7e88cc8c7ac837a2ddbb21a58ccb49435be37"
+        },
+        {
+          "id": "synthetic-olt-b03",
+          "missingness_sha256": "d02a6fd2247f61d33669c73ead39b2b479cfc0a608bdaa7ce9a0498bce628ff7"
+        },
+        {
+          "id": "synthetic-olt-b05",
+          "missingness_sha256": "5076db7a6c0f973d9e932f0515a3fd648c9bc95d952ad6e479fb1981f053eed3"
+        },
+        {
+          "id": "synthetic-olt-b06",
+          "missingness_sha256": "5b38cccdfa80f7a677087911273cb5a90fb6e5a5efbd982708a066ccd38360df"
+        },
+        {
+          "id": "synthetic-olt-b07",
+          "missingness_sha256": "29964608724ab0bfc16d341259d69039b7f11493504a46133e211255c46fc76f"
+        },
+        {
+          "id": "synthetic-olt-b09",
+          "missingness_sha256": "4399bd13f9ef38463dc5e3570c12602e5b8175460c53333e9f6c6c8a9c3168f2"
+        },
+        {
+          "id": "synthetic-olt-b01-gg1",
+          "missingness_sha256": "a0cbd93bd58590e5d722c034cfd92e2ed5c4948911177df9ba16eb42aaf65810"
+        },
+        {
+          "id": "synthetic-olt-b01-gg2",
+          "missingness_sha256": "c44f328ccc9d3bc77150eaddf4451d358f03c723550962c523610fbbc01d10e6"
+        },
+        {
+          "id": "synthetic-olt-b03-gg1",
+          "missingness_sha256": "4439aa9b99481dbeed02282c15c3ac6f733e27b3c018ad11d60c37f3efe31955"
+        },
+        {
+          "id": "synthetic-olt-b03-gg2",
+          "missingness_sha256": "d0af065ad90110be670aa45bdf1e7ddd17fd238ecb0b9339cea616f2b627db37"
+        },
+        {
+          "id": "synthetic-olt-b04-gg1",
+          "missingness_sha256": "fe071270126ecc77278a27308fcdca01a9c88fa0a5e349f483ba309c58ca2a21"
+        },
+        {
+          "id": "synthetic-olt-b05-gg1",
+          "missingness_sha256": "2a9fbae888f5c2664df51453ffa3f8c7122899659bd9cf5cf62e2f6009e78e66"
+        },
+        {
+          "id": "synthetic-olt-b05-gg2",
+          "missingness_sha256": "982c805eafacd2f6b03b69df31ad6eccfd1b76c59fc75c1835602644d6ba413c"
+        },
+        {
+          "id": "synthetic-olt-b07-gg1",
+          "missingness_sha256": "cfeffa385ac53300567b0fbe95fb8b5ab5d02bc67a30d90daab8629963558dce"
+        },
+        {
+          "id": "synthetic-olt-b07-gg2",
+          "missingness_sha256": "764c2b3ff98dea5ce7da23c969aad28acf3bb9eda10a6ba7e0274a57d9fb4bff"
+        },
+        {
+          "id": "synthetic-olt-b08-gg1",
+          "missingness_sha256": "e3366b96b40f2c299666de4f68e018bac403877a31e5e422b13cc51c58353e11"
+        },
+        {
+          "id": "synthetic-olt-b10-gg1",
+          "missingness_sha256": "d24764e8231fd64eab8d1965024caeb6bae5da346f75c6f489a7a2ee01e2bc7b"
+        },
+        {
+          "id": "synthetic-olt-b01-g1-partner",
+          "missingness_sha256": "48e7aa4b3bf2252714f9f5a393ebc72c6a08835248571a8c1c536f51b11492d0"
+        },
+        {
+          "id": "synthetic-olt-b03-g1-partner",
+          "missingness_sha256": "8e2908df43b7de1f85302a45479daf92a928162dece2846a97c9295f38c6304d"
+        },
+        {
+          "id": "synthetic-olt-b04-g1-partner",
+          "missingness_sha256": "d2147df9742e8ba35f142840ca37f01890c63aa36b0aac9df167b6be06478ab7"
+        },
+        {
+          "id": "synthetic-olt-b05-g1-partner",
+          "missingness_sha256": "3784c0225fc19e65d503e6a1f19bc86bcc5d26c53f8d3b6a6b11eb411071fa33"
+        },
+        {
+          "id": "synthetic-olt-b07-g1-partner",
+          "missingness_sha256": "57a559776deb98bfb8ba02a7aba7a4b9add9441bc6018da57d1595f6e5c735a1"
+        },
+        {
+          "id": "synthetic-olt-b08-g1-partner",
+          "missingness_sha256": "d2e8f8db57878a341014af3b50d264f9f8cf41d15f32da0f170eabad5152c65d"
+        },
+        {
+          "id": "synthetic-olt-b10-g1-partner",
+          "missingness_sha256": "547fc2a7eb55882e5583a3957372110bd05c79a95d080f21a7a921e91b9755ee"
+        },
+        {
+          "id": "synthetic-olt-ilie",
+          "missingness_sha256": "65c7e7ea527c8e5ba5592c8845ed5f8a014f86d8d8230afecebc24accb65297c"
+        },
+        {
+          "id": "synthetic-olt-ana",
+          "missingness_sha256": "fb10d3ffc00783b80af20b067a66929786f3199b68fc5e2a201b208af280e254"
+        },
+        {
+          "id": "synthetic-olt-marin",
+          "missingness_sha256": "5341a76e3c8d29653d7569cf6cab8c9ece37b1d185ef35633f2bccaf55e350b4"
+        },
+        {
+          "id": "synthetic-olt-left-partner",
+          "missingness_sha256": "d37e8dad39703ef4f8f294edec720e6739e2e5b752adb14bd70a01e3d61a6799"
+        },
+        {
+          "id": "synthetic-olt-left-next-partner",
+          "missingness_sha256": "38f69260e2610d19390949d3bff9935af80660dc0b31ea47ad433a3a5691e345"
+        },
+        {
+          "id": "synthetic-olt-right-partner",
+          "missingness_sha256": "b71d2efd05f3db38680eba6386350e724f9db41beb9ea7f51d14bf8cff336f6f"
+        },
+        {
+          "id": "synthetic-olt-right-next-partner",
+          "missingness_sha256": "b28f4bb2c04fec8e8ee5165272680e2a36a15b906fa0dfd03655d452448d607e"
+        },
+        {
+          "id": "synthetic-olt-other-partner",
+          "missingness_sha256": "a1c8bafabeeb77ff2aeaa9ea05a1cac1d6c719b36e7f0107c26824a6870b7105"
+        },
+        {
+          "id": "synthetic-olt-other-next-partner",
+          "missingness_sha256": "d9e65722ce5f3fc89e02ad0204d11570d3faad39931d5192d47e6dbb7f85013e"
+        }
+      ]
+    },
+    "best_case": {
+      "seed": 74010,
+      "ids": [
+        "synthetic-olt-b01",
+        "synthetic-olt-b04",
+        "synthetic-olt-b08",
+        "synthetic-olt-b02-g1",
+        "synthetic-olt-b03-g1",
+        "synthetic-olt-b03-g2",
+        "synthetic-olt-b03-g3",
+        "synthetic-olt-b05-g1",
+        "synthetic-olt-b05-g2",
+        "synthetic-olt-b06-g1",
+        "synthetic-olt-b07-g1",
+        "synthetic-olt-b07-g2",
+        "synthetic-olt-b07-g3",
+        "synthetic-olt-b09-g1",
+        "synthetic-olt-b10-g1",
+        "synthetic-olt-b10-g2",
+        "synthetic-olt-b01-g1",
+        "synthetic-olt-b01-g2",
+        "synthetic-olt-b01-g3",
+        "synthetic-olt-b03-g4",
+        "synthetic-olt-b04-g1",
+        "synthetic-olt-b04-g2",
+        "synthetic-olt-b05-g3",
+        "synthetic-olt-b07-g4",
+        "synthetic-olt-b07-g5",
+        "synthetic-olt-b08-g1",
+        "synthetic-olt-b08-g2",
+        "synthetic-olt-b10-g3",
+        "synthetic-olt-b10-g4",
+        "synthetic-olt-b01-partner",
+        "synthetic-olt-b02-partner",
+        "synthetic-olt-b03-partner",
+        "synthetic-olt-b04-partner",
+        "synthetic-olt-b05-partner",
+        "synthetic-olt-b06-partner",
+        "synthetic-olt-b07-partner",
+        "synthetic-olt-b08-partner",
+        "synthetic-olt-b09-partner",
+        "synthetic-olt-b10-partner",
+        "synthetic-olt-left-1",
+        "synthetic-olt-left-next",
+        "synthetic-olt-left-2",
+        "synthetic-olt-left-3",
+        "synthetic-olt-right-1",
+        "synthetic-olt-right-next",
+        "synthetic-olt-right-2",
+        "synthetic-olt-other-1",
+        "synthetic-olt-other-next",
+        "synthetic-olt-other-2",
+        "synthetic-olt-other-3",
+        "synthetic-olt-b02",
+        "synthetic-olt-b03",
+        "synthetic-olt-b05",
+        "synthetic-olt-b06",
+        "synthetic-olt-b07",
+        "synthetic-olt-b09",
+        "synthetic-olt-b01-gg1",
+        "synthetic-olt-b01-gg2",
+        "synthetic-olt-b03-gg1",
+        "synthetic-olt-b03-gg2",
+        "synthetic-olt-b04-gg1",
+        "synthetic-olt-b05-gg1",
+        "synthetic-olt-b05-gg2",
+        "synthetic-olt-b07-gg1",
+        "synthetic-olt-b07-gg2",
+        "synthetic-olt-b08-gg1",
+        "synthetic-olt-b10-gg1",
+        "synthetic-olt-b01-g1-partner",
+        "synthetic-olt-b03-g1-partner",
+        "synthetic-olt-b04-g1-partner",
+        "synthetic-olt-b05-g1-partner",
+        "synthetic-olt-b07-g1-partner",
+        "synthetic-olt-b08-g1-partner",
+        "synthetic-olt-b10-g1-partner",
+        "synthetic-olt-ilie",
+        "synthetic-olt-ana",
+        "synthetic-olt-marin",
+        "synthetic-olt-left-partner",
+        "synthetic-olt-left-next-partner",
+        "synthetic-olt-right-partner",
+        "synthetic-olt-right-next-partner",
+        "synthetic-olt-other-partner",
+        "synthetic-olt-other-next-partner",
+        "synthetic-olt-ion",
+        "synthetic-olt-target-father",
+        "synthetic-olt-target-mother"
+      ],
+      "all_marker_observed_sha256": "c00ae6bd6f2f12bbfbf45b94c1923bd94c36d9a5c6b2c72ba6f56763c0fa4a89",
+      "observer_missingness": [
+        {
+          "id": "synthetic-olt-b01",
+          "missingness_sha256": "526aee28cb187f6b465111df12332cacf3b09fe870a38d5756a467656799b991"
+        },
+        {
+          "id": "synthetic-olt-b04",
+          "missingness_sha256": "000b8a152ea2238c2c39a71d3b57c1660a4a7bc5c7f6a21bb2c65301642c90aa"
+        },
+        {
+          "id": "synthetic-olt-b08",
+          "missingness_sha256": "a3b1fff47a42708a72e9e7c6f02e7a7832429c5c639c8d5034178da557815f73"
+        },
+        {
+          "id": "synthetic-olt-b02-g1",
+          "missingness_sha256": "038ddf11f306df587c9d99e018bfd5d34deff0360afa074ac98685d25afa4c0f"
+        },
+        {
+          "id": "synthetic-olt-b03-g1",
+          "missingness_sha256": "6d6c9e364e1aa276cb4cf827cd466aa556f249f457ae35461f3a487a80ee483e"
+        },
+        {
+          "id": "synthetic-olt-b03-g2",
+          "missingness_sha256": "2bd6046d16d1aa05f32398dfbca81bd843d34f3a60b6314fc75c42e77905babe"
+        },
+        {
+          "id": "synthetic-olt-b03-g3",
+          "missingness_sha256": "00c8aecd0f632894e3fca5d064321612d568c00ac7016fd82071769b520effae"
+        },
+        {
+          "id": "synthetic-olt-b05-g1",
+          "missingness_sha256": "9ebb1501c1588f3cd44f9fa216d99b5476bc93ddf2888464866aa2692ecbdb65"
+        },
+        {
+          "id": "synthetic-olt-b05-g2",
+          "missingness_sha256": "b9a8d1d0fcae0ee72fc819bd0e21b9d722f73c2cae169a45a1ecd9a3337711f6"
+        },
+        {
+          "id": "synthetic-olt-b06-g1",
+          "missingness_sha256": "ef1575b7e6a8acf044a5d64fea8bb4d70798a3629dd9848fd6d3e1d08f059415"
+        },
+        {
+          "id": "synthetic-olt-b07-g1",
+          "missingness_sha256": "fa09d7ae137638ed990fc973e8b13fbf10b202766e1d0b03887dffe5052e5cd7"
+        },
+        {
+          "id": "synthetic-olt-b07-g2",
+          "missingness_sha256": "1c6f2f93c51691b4144eeaadd3c55aa36eb0f781dacee55666d5c87b1e3969f4"
+        },
+        {
+          "id": "synthetic-olt-b07-g3",
+          "missingness_sha256": "4b0881107124434edd9e2f18fb093cb7477fd6a1149fe2a53fa1ca84119bde52"
+        },
+        {
+          "id": "synthetic-olt-b09-g1",
+          "missingness_sha256": "6d2dcaa762c1ecd077c54a30ad02961d967474029e4c24ac75ff0d6e98d9fe65"
+        },
+        {
+          "id": "synthetic-olt-b10-g1",
+          "missingness_sha256": "d9e72b2296c4ff63b6f870e68c8680beb688a4d4f5c352b06cd92f297ccae310"
+        },
+        {
+          "id": "synthetic-olt-b10-g2",
+          "missingness_sha256": "eca22976986534d18bf4ffb38685e3520eca864c4d8f2756f9f022625f31922f"
+        },
+        {
+          "id": "synthetic-olt-b01-g1",
+          "missingness_sha256": "9943a1e2cc1943cb30c7cd4cb84b55f742de41e181950f06d0068418d41d199b"
+        },
+        {
+          "id": "synthetic-olt-b01-g2",
+          "missingness_sha256": "3a2ae8a3f0046be68c8f54041da2a8a76ecd5cb51c19b5432827ba327f7620cf"
+        },
+        {
+          "id": "synthetic-olt-b01-g3",
+          "missingness_sha256": "a36a6afe22133cfbc04ceed9e966a183645fc52533a5cfe0cd0d3093bb800a17"
+        },
+        {
+          "id": "synthetic-olt-b03-g4",
+          "missingness_sha256": "b59862d45646aeca4b0514eedb69388f075fb0afb678ac71eb7791dc1ec05ca8"
+        },
+        {
+          "id": "synthetic-olt-b04-g1",
+          "missingness_sha256": "57c509fe76cc02d6a9bc0f2f6138ca4d796b0526592c535ea4bb54a85d998dd4"
+        },
+        {
+          "id": "synthetic-olt-b04-g2",
+          "missingness_sha256": "3bcceb871ea2dea63aef2fe9e29900c865600544e858510f8e8e72878244a898"
+        },
+        {
+          "id": "synthetic-olt-b05-g3",
+          "missingness_sha256": "bd486cb73011c177c0fd20e0d8f19bdb4f9f915084b14e8fe5108349ca02e480"
+        },
+        {
+          "id": "synthetic-olt-b07-g4",
+          "missingness_sha256": "8dec5f18fd4a64b0419f4976b072450742c7d719db0e8a6ffc9d9fccd3fdd48f"
+        },
+        {
+          "id": "synthetic-olt-b07-g5",
+          "missingness_sha256": "df1bc6e4d570009c15d4856941bba9de10046a4645f67a555260cc4d5385146d"
+        },
+        {
+          "id": "synthetic-olt-b08-g1",
+          "missingness_sha256": "a7dcfa488afd88c1a3b0bf0b8903a59e6e189891f061cce591f6d72ef6cc5b7e"
+        },
+        {
+          "id": "synthetic-olt-b08-g2",
+          "missingness_sha256": "ceb29fd8e8ca35a8fbd916878fde281ff2d13a86b7a36e036da8cbb18c04da32"
+        },
+        {
+          "id": "synthetic-olt-b10-g3",
+          "missingness_sha256": "f250c0ce692a869acef9b19c54a09f3d47a11388278107856c24b2961a1e3020"
+        },
+        {
+          "id": "synthetic-olt-b10-g4",
+          "missingness_sha256": "e782b09fabed8a8ce05e88daef3a3a740a95c176bd1718fa35089446d771e8b1"
+        },
+        {
+          "id": "synthetic-olt-b01-partner",
+          "missingness_sha256": "318b791ab6604aa267dd469b1690004580c8166af1a6f4c648418de53508f5aa"
+        },
+        {
+          "id": "synthetic-olt-b02-partner",
+          "missingness_sha256": "52b72f2b2ca0f4ab54924bd550820fb2845dba1284e24129ece8127c416e0453"
+        },
+        {
+          "id": "synthetic-olt-b03-partner",
+          "missingness_sha256": "c9fd8157b422d0a741a6c828156a40b4792224a0ed3360e4bcd147c07894706f"
+        },
+        {
+          "id": "synthetic-olt-b04-partner",
+          "missingness_sha256": "a504f00c03361b90ee08087e4ba72b0fdcd8b37eb6408f2ace5ba2e7553be78f"
+        },
+        {
+          "id": "synthetic-olt-b05-partner",
+          "missingness_sha256": "492208aac984382b78e0f29a6d4572aac935de587ebaa6777d3bdeef5f62becf"
+        },
+        {
+          "id": "synthetic-olt-b06-partner",
+          "missingness_sha256": "faa6ef379ac3949a5ef4b5cbfcf94c2973c277198ce82fb335cd9bc446223705"
+        },
+        {
+          "id": "synthetic-olt-b07-partner",
+          "missingness_sha256": "4b8d28308cb014f9b08c92ce2910fe06fc6ea14c89eb82a308e185779259c9b4"
+        },
+        {
+          "id": "synthetic-olt-b08-partner",
+          "missingness_sha256": "210f773c7e71219fd402dba73e3e1bc5640c4056d8246838fe7844e2304805fa"
+        },
+        {
+          "id": "synthetic-olt-b09-partner",
+          "missingness_sha256": "736374a31aa65e21e4e9e131c2c9453baa7e96a2457f66a211e366046d043789"
+        },
+        {
+          "id": "synthetic-olt-b10-partner",
+          "missingness_sha256": "3d55cef23b2330a04434c5ca45cb135e15a7926f44f8d9067a22c0a879aa7d92"
+        },
+        {
+          "id": "synthetic-olt-left-1",
+          "missingness_sha256": "9df36a89080d7234308491c3752eb63abbcdf9407c3617b787dad59388ea943f"
+        },
+        {
+          "id": "synthetic-olt-left-next",
+          "missingness_sha256": "282c844bb776ae2a333d6d4a24113df0f03d51606bfc3f212a6da4ad5a7131d9"
+        },
+        {
+          "id": "synthetic-olt-left-2",
+          "missingness_sha256": "c1a0d8f1767ed7de9899ef0116d242b3e90783704f1a620fc396391eac4afe26"
+        },
+        {
+          "id": "synthetic-olt-left-3",
+          "missingness_sha256": "96ae9375a89eec4682d8fbcebf94b8b965846ebc76aeda4633c41dbe58c28773"
+        },
+        {
+          "id": "synthetic-olt-right-1",
+          "missingness_sha256": "eff2087720fa0b9505121e5c3feab616af601279f425e93fc1e8ef6e4d077c70"
+        },
+        {
+          "id": "synthetic-olt-right-next",
+          "missingness_sha256": "b0e15ff3b38eb3e98b49df542fba6fb9139fd8ad83fcac1b544070a1399815d6"
+        },
+        {
+          "id": "synthetic-olt-right-2",
+          "missingness_sha256": "ff7ed7479aeaed63b4eba7f22eaac16b748b27eaa05816311ae965711ce5ebbd"
+        },
+        {
+          "id": "synthetic-olt-other-1",
+          "missingness_sha256": "4e69d967272529ce1a99093af49190e79528887b08ee67f0f2f70c4cac604f00"
+        },
+        {
+          "id": "synthetic-olt-other-next",
+          "missingness_sha256": "60d8fda070b10b1e87c80634719ea6f420b4da6a34ae8d800cb7ca6ee10150e0"
+        },
+        {
+          "id": "synthetic-olt-other-2",
+          "missingness_sha256": "d13fc67667fd5c099a418a66843584b6d669f81598b9e65fc2af3aefb130fa63"
+        },
+        {
+          "id": "synthetic-olt-other-3",
+          "missingness_sha256": "5ce175fbc90ebe51a4a13cf844765fb5082c5d35464d314debe70638f9cf2c3f"
+        },
+        {
+          "id": "synthetic-olt-b02",
+          "missingness_sha256": "262b969b8cde9e924a7e552b75b7e88cc8c7ac837a2ddbb21a58ccb49435be37"
+        },
+        {
+          "id": "synthetic-olt-b03",
+          "missingness_sha256": "d02a6fd2247f61d33669c73ead39b2b479cfc0a608bdaa7ce9a0498bce628ff7"
+        },
+        {
+          "id": "synthetic-olt-b05",
+          "missingness_sha256": "5076db7a6c0f973d9e932f0515a3fd648c9bc95d952ad6e479fb1981f053eed3"
+        },
+        {
+          "id": "synthetic-olt-b06",
+          "missingness_sha256": "5b38cccdfa80f7a677087911273cb5a90fb6e5a5efbd982708a066ccd38360df"
+        },
+        {
+          "id": "synthetic-olt-b07",
+          "missingness_sha256": "29964608724ab0bfc16d341259d69039b7f11493504a46133e211255c46fc76f"
+        },
+        {
+          "id": "synthetic-olt-b09",
+          "missingness_sha256": "4399bd13f9ef38463dc5e3570c12602e5b8175460c53333e9f6c6c8a9c3168f2"
+        },
+        {
+          "id": "synthetic-olt-b01-gg1",
+          "missingness_sha256": "a0cbd93bd58590e5d722c034cfd92e2ed5c4948911177df9ba16eb42aaf65810"
+        },
+        {
+          "id": "synthetic-olt-b01-gg2",
+          "missingness_sha256": "c44f328ccc9d3bc77150eaddf4451d358f03c723550962c523610fbbc01d10e6"
+        },
+        {
+          "id": "synthetic-olt-b03-gg1",
+          "missingness_sha256": "4439aa9b99481dbeed02282c15c3ac6f733e27b3c018ad11d60c37f3efe31955"
+        },
+        {
+          "id": "synthetic-olt-b03-gg2",
+          "missingness_sha256": "d0af065ad90110be670aa45bdf1e7ddd17fd238ecb0b9339cea616f2b627db37"
+        },
+        {
+          "id": "synthetic-olt-b04-gg1",
+          "missingness_sha256": "fe071270126ecc77278a27308fcdca01a9c88fa0a5e349f483ba309c58ca2a21"
+        },
+        {
+          "id": "synthetic-olt-b05-gg1",
+          "missingness_sha256": "2a9fbae888f5c2664df51453ffa3f8c7122899659bd9cf5cf62e2f6009e78e66"
+        },
+        {
+          "id": "synthetic-olt-b05-gg2",
+          "missingness_sha256": "982c805eafacd2f6b03b69df31ad6eccfd1b76c59fc75c1835602644d6ba413c"
+        },
+        {
+          "id": "synthetic-olt-b07-gg1",
+          "missingness_sha256": "cfeffa385ac53300567b0fbe95fb8b5ab5d02bc67a30d90daab8629963558dce"
+        },
+        {
+          "id": "synthetic-olt-b07-gg2",
+          "missingness_sha256": "764c2b3ff98dea5ce7da23c969aad28acf3bb9eda10a6ba7e0274a57d9fb4bff"
+        },
+        {
+          "id": "synthetic-olt-b08-gg1",
+          "missingness_sha256": "e3366b96b40f2c299666de4f68e018bac403877a31e5e422b13cc51c58353e11"
+        },
+        {
+          "id": "synthetic-olt-b10-gg1",
+          "missingness_sha256": "d24764e8231fd64eab8d1965024caeb6bae5da346f75c6f489a7a2ee01e2bc7b"
+        },
+        {
+          "id": "synthetic-olt-b01-g1-partner",
+          "missingness_sha256": "48e7aa4b3bf2252714f9f5a393ebc72c6a08835248571a8c1c536f51b11492d0"
+        },
+        {
+          "id": "synthetic-olt-b03-g1-partner",
+          "missingness_sha256": "8e2908df43b7de1f85302a45479daf92a928162dece2846a97c9295f38c6304d"
+        },
+        {
+          "id": "synthetic-olt-b04-g1-partner",
+          "missingness_sha256": "d2147df9742e8ba35f142840ca37f01890c63aa36b0aac9df167b6be06478ab7"
+        },
+        {
+          "id": "synthetic-olt-b05-g1-partner",
+          "missingness_sha256": "3784c0225fc19e65d503e6a1f19bc86bcc5d26c53f8d3b6a6b11eb411071fa33"
+        },
+        {
+          "id": "synthetic-olt-b07-g1-partner",
+          "missingness_sha256": "57a559776deb98bfb8ba02a7aba7a4b9add9441bc6018da57d1595f6e5c735a1"
+        },
+        {
+          "id": "synthetic-olt-b08-g1-partner",
+          "missingness_sha256": "d2e8f8db57878a341014af3b50d264f9f8cf41d15f32da0f170eabad5152c65d"
+        },
+        {
+          "id": "synthetic-olt-b10-g1-partner",
+          "missingness_sha256": "547fc2a7eb55882e5583a3957372110bd05c79a95d080f21a7a921e91b9755ee"
+        },
+        {
+          "id": "synthetic-olt-ilie",
+          "missingness_sha256": "65c7e7ea527c8e5ba5592c8845ed5f8a014f86d8d8230afecebc24accb65297c"
+        },
+        {
+          "id": "synthetic-olt-ana",
+          "missingness_sha256": "fb10d3ffc00783b80af20b067a66929786f3199b68fc5e2a201b208af280e254"
+        },
+        {
+          "id": "synthetic-olt-marin",
+          "missingness_sha256": "5341a76e3c8d29653d7569cf6cab8c9ece37b1d185ef35633f2bccaf55e350b4"
+        },
+        {
+          "id": "synthetic-olt-left-partner",
+          "missingness_sha256": "d37e8dad39703ef4f8f294edec720e6739e2e5b752adb14bd70a01e3d61a6799"
+        },
+        {
+          "id": "synthetic-olt-left-next-partner",
+          "missingness_sha256": "38f69260e2610d19390949d3bff9935af80660dc0b31ea47ad433a3a5691e345"
+        },
+        {
+          "id": "synthetic-olt-right-partner",
+          "missingness_sha256": "b71d2efd05f3db38680eba6386350e724f9db41beb9ea7f51d14bf8cff336f6f"
+        },
+        {
+          "id": "synthetic-olt-right-next-partner",
+          "missingness_sha256": "b28f4bb2c04fec8e8ee5165272680e2a36a15b906fa0dfd03655d452448d607e"
+        },
+        {
+          "id": "synthetic-olt-other-partner",
+          "missingness_sha256": "a1c8bafabeeb77ff2aeaa9ea05a1cac1d6c719b36e7f0107c26824a6870b7105"
+        },
+        {
+          "id": "synthetic-olt-other-next-partner",
+          "missingness_sha256": "d9e65722ce5f3fc89e02ad0204d11570d3faad39931d5192d47e6dbb7f85013e"
+        },
+        {
+          "id": "synthetic-olt-ion",
+          "missingness_sha256": "8f8e050e8e0d33e6f0293e15f85e2872185f00d95c09f52b865a241c229d58b0"
+        },
+        {
+          "id": "synthetic-olt-target-father",
+          "missingness_sha256": "b61e8c3a4699f55c53c9648671fc8def07bba592934a002c0460ee7dd3ca7707"
+        },
+        {
+          "id": "synthetic-olt-target-mother",
+          "missingness_sha256": "ad00e8605a58cde1a08d8505e1ffe1a370bad8aaa272b25ff1faf3ac8b029c5c"
+        }
+      ]
+    }
+  },
+  "runs": [
+    {
+      "chromosome": 1,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 28458904,
+      "physical_last_bp": 220791536,
+      "rec_length": 1.07939736,
+      "max_abs_switch_error": 1.519836329011426e-08,
+      "map_sha256": "87c278e2ca6581c30ad1d5e597c56e210a07b83b11ad4335c2f87655f38d5bb9",
+      "observed_sha256": "cb571049a1f40c55c22da0dbfae22e0e4498113751243030691259924da299f8",
+      "raw_output_sha256": "508d06d7b75a6e607d2b75401a894fe46fb5040abc777fe165259e60a692e0be"
+    },
+    {
+      "chromosome": 1,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 28458904,
+      "physical_last_bp": 220791536,
+      "rec_length": 1.07939736,
+      "max_abs_switch_error": 1.519836329011426e-08,
+      "map_sha256": "87c278e2ca6581c30ad1d5e597c56e210a07b83b11ad4335c2f87655f38d5bb9",
+      "observed_sha256": "cb571049a1f40c55c22da0dbfae22e0e4498113751243030691259924da299f8",
+      "raw_output_sha256": "7af030dab06e9f00079d8829d4720c3a14ec5682ce81b5bc90674c7f1f46a815"
+    },
+    {
+      "chromosome": 1,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 28458904,
+      "physical_last_bp": 220791536,
+      "rec_length": 1.07939736,
+      "max_abs_switch_error": 1.519836329011426e-08,
+      "map_sha256": "87c278e2ca6581c30ad1d5e597c56e210a07b83b11ad4335c2f87655f38d5bb9",
+      "observed_sha256": "4d174f9c691518e0dcd0dda7a272acb2e4935155dc1984669593b7d83b316ef8",
+      "raw_output_sha256": "3e062d2ea6a0331579857d35b4a0194297a66faafbed3d0e22c65580232f41fe"
+    },
+    {
+      "chromosome": 1,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 28458904,
+      "physical_last_bp": 220791536,
+      "rec_length": 1.07939736,
+      "max_abs_switch_error": 1.519836329011426e-08,
+      "map_sha256": "87c278e2ca6581c30ad1d5e597c56e210a07b83b11ad4335c2f87655f38d5bb9",
+      "observed_sha256": "4d174f9c691518e0dcd0dda7a272acb2e4935155dc1984669593b7d83b316ef8",
+      "raw_output_sha256": "22b65a5fa3225b55b4ac00af5515085019763cc133b8c6742a5ddf6c88e73c6e"
+    },
+    {
+      "chromosome": 2,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 29552649,
+      "physical_last_bp": 213646275,
+      "rec_length": 1.06297246,
+      "max_abs_switch_error": 1.289065698628633e-08,
+      "map_sha256": "118a13edbb11b373d248314448e3fc7f2f140dc3e0371550ee94b5c9ab75170b",
+      "observed_sha256": "87f5103da94f7d76e6f6b15652ec5390131b21a74494dfa391b4cf4f9b6a83ad",
+      "raw_output_sha256": "55e6d24232ac043911bf8527dee76be6f70908d56f79313d78559363db4b073b"
+    },
+    {
+      "chromosome": 2,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 29552649,
+      "physical_last_bp": 213646275,
+      "rec_length": 1.06297246,
+      "max_abs_switch_error": 1.289065698628633e-08,
+      "map_sha256": "118a13edbb11b373d248314448e3fc7f2f140dc3e0371550ee94b5c9ab75170b",
+      "observed_sha256": "87f5103da94f7d76e6f6b15652ec5390131b21a74494dfa391b4cf4f9b6a83ad",
+      "raw_output_sha256": "b2318e8877ba58ecbd2ca0aa7712c412a488f6e0ee94cfa63330224a76940f77"
+    },
+    {
+      "chromosome": 2,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 29552649,
+      "physical_last_bp": 213646275,
+      "rec_length": 1.06297246,
+      "max_abs_switch_error": 1.289065698628633e-08,
+      "map_sha256": "118a13edbb11b373d248314448e3fc7f2f140dc3e0371550ee94b5c9ab75170b",
+      "observed_sha256": "6a1e75db2e6c4d7fdd4079d1c7f4a9fd3d13cb8cbb829812cac951bc2627aae0",
+      "raw_output_sha256": "87a19689e985aa12d27bed746c0f17dcd3d93e36098759232d24ce1ba1f3c05e"
+    },
+    {
+      "chromosome": 2,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 29552649,
+      "physical_last_bp": 213646275,
+      "rec_length": 1.06297246,
+      "max_abs_switch_error": 1.289065698628633e-08,
+      "map_sha256": "118a13edbb11b373d248314448e3fc7f2f140dc3e0371550ee94b5c9ab75170b",
+      "observed_sha256": "6a1e75db2e6c4d7fdd4079d1c7f4a9fd3d13cb8cbb829812cac951bc2627aae0",
+      "raw_output_sha256": "1365c153fc5b6910bc6d6be45fd6d7e8e517314092d04fa863ad9674117e0d66"
+    },
+    {
+      "chromosome": 3,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 23393004,
+      "physical_last_bp": 174629107,
+      "rec_length": 0.95315608,
+      "max_abs_switch_error": 1.5695684973948687e-08,
+      "map_sha256": "cf5c82b81740fedaa4535256c30b39b6d8af7c3033604e174ae97e0ab8023b60",
+      "observed_sha256": "babea0e0d2423246c2da0b7fa2c9251c0508fb77056032b70144d00d71fb8498",
+      "raw_output_sha256": "9dcf560e1df18347f04d3e21a0605fc9662f1d8cb9283ea03be19b45eccb249b"
+    },
+    {
+      "chromosome": 3,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 23393004,
+      "physical_last_bp": 174629107,
+      "rec_length": 0.95315608,
+      "max_abs_switch_error": 1.5695684973948687e-08,
+      "map_sha256": "cf5c82b81740fedaa4535256c30b39b6d8af7c3033604e174ae97e0ab8023b60",
+      "observed_sha256": "babea0e0d2423246c2da0b7fa2c9251c0508fb77056032b70144d00d71fb8498",
+      "raw_output_sha256": "53389c39f22f9df261c67f5368c78ff15082a6e91a43e319c28230b746c377ef"
+    },
+    {
+      "chromosome": 3,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 23393004,
+      "physical_last_bp": 174629107,
+      "rec_length": 0.95315608,
+      "max_abs_switch_error": 1.5695684973948687e-08,
+      "map_sha256": "cf5c82b81740fedaa4535256c30b39b6d8af7c3033604e174ae97e0ab8023b60",
+      "observed_sha256": "7ea85deb9ab4d7a9343be779cf3db2f57ebda31f0ec735342ebae8cdd4bd9359",
+      "raw_output_sha256": "1bce106feb8638758fa7e9f9763d6a9ad6769101559870dd134591f6306050df"
+    },
+    {
+      "chromosome": 3,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 23393004,
+      "physical_last_bp": 174629107,
+      "rec_length": 0.95315608,
+      "max_abs_switch_error": 1.5695684973948687e-08,
+      "map_sha256": "cf5c82b81740fedaa4535256c30b39b6d8af7c3033604e174ae97e0ab8023b60",
+      "observed_sha256": "7ea85deb9ab4d7a9343be779cf3db2f57ebda31f0ec735342ebae8cdd4bd9359",
+      "raw_output_sha256": "172d83e16fa26a06d1d81003fee79b3a5a22dc3081efefb42940cddb1fcf08af"
+    },
+    {
+      "chromosome": 4,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 23272197,
+      "physical_last_bp": 167882374,
+      "rec_length": 0.93043518,
+      "max_abs_switch_error": 1.5706369149715016e-08,
+      "map_sha256": "41a711fc0e302bd79c93f1af99ceea99a22af10ff914cedc9f0e7a4021ee1146",
+      "observed_sha256": "cbf9f9170a8c9abcb8d54394c5e5f876afc759d5be24daa42f4cd3450f66439d",
+      "raw_output_sha256": "c35fa0c205d0bb61be7a069ded8d0fcce8464865d029172e6644ba60b5ed67db"
+    },
+    {
+      "chromosome": 4,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 23272197,
+      "physical_last_bp": 167882374,
+      "rec_length": 0.93043518,
+      "max_abs_switch_error": 1.5706369149715016e-08,
+      "map_sha256": "41a711fc0e302bd79c93f1af99ceea99a22af10ff914cedc9f0e7a4021ee1146",
+      "observed_sha256": "cbf9f9170a8c9abcb8d54394c5e5f876afc759d5be24daa42f4cd3450f66439d",
+      "raw_output_sha256": "24792ca1184f9f06230eb7dc886c0cc8fa3a11baca603b511e3a0e1875a0dc95"
+    },
+    {
+      "chromosome": 4,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 23272197,
+      "physical_last_bp": 167882374,
+      "rec_length": 0.93043518,
+      "max_abs_switch_error": 1.5706369149715016e-08,
+      "map_sha256": "41a711fc0e302bd79c93f1af99ceea99a22af10ff914cedc9f0e7a4021ee1146",
+      "observed_sha256": "40183be7ea236a0840d917b5ebb2c7f77543d5230e9e12a683fb933e5c182951",
+      "raw_output_sha256": "e8a1e3b1b93cb9655f26d4af81d1cb44549a172e926a0cf9f60ed5a353cfffc4"
+    },
+    {
+      "chromosome": 4,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 23272197,
+      "physical_last_bp": 167882374,
+      "rec_length": 0.93043518,
+      "max_abs_switch_error": 1.5706369149715016e-08,
+      "map_sha256": "41a711fc0e302bd79c93f1af99ceea99a22af10ff914cedc9f0e7a4021ee1146",
+      "observed_sha256": "40183be7ea236a0840d917b5ebb2c7f77543d5230e9e12a683fb933e5c182951",
+      "raw_output_sha256": "0f5616f2ad5346f5c28c0a5d51d0fb1343a752d2634fb83da7578f43201a990a"
+    },
+    {
+      "chromosome": 5,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 21979497,
+      "physical_last_bp": 158935479,
+      "rec_length": 0.90032471,
+      "max_abs_switch_error": 9.625300001481207e-09,
+      "map_sha256": "62f1687a26a85948ef2235d2e2e52070896410ee53ca6617f9623cd308a7d035",
+      "observed_sha256": "f795ccfe78736b9048cda432a6d2c237fbc1f2ebecdfc832c43a36ad00e4e447",
+      "raw_output_sha256": "e830f830b01bd469212f1c8169778352d2f4d64b0b72ec2e7cb8335f50c2c72e"
+    },
+    {
+      "chromosome": 5,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 21979497,
+      "physical_last_bp": 158935479,
+      "rec_length": 0.90032471,
+      "max_abs_switch_error": 9.625300001481207e-09,
+      "map_sha256": "62f1687a26a85948ef2235d2e2e52070896410ee53ca6617f9623cd308a7d035",
+      "observed_sha256": "f795ccfe78736b9048cda432a6d2c237fbc1f2ebecdfc832c43a36ad00e4e447",
+      "raw_output_sha256": "31a57d3d953179ba5e9f944073b5aed94d1f6fc62c33224cce0bb5e9fef0afe6"
+    },
+    {
+      "chromosome": 5,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 21979497,
+      "physical_last_bp": 158935479,
+      "rec_length": 0.90032471,
+      "max_abs_switch_error": 9.625300001481207e-09,
+      "map_sha256": "62f1687a26a85948ef2235d2e2e52070896410ee53ca6617f9623cd308a7d035",
+      "observed_sha256": "5a3059efacc60c3978bf4238e123d7e788e7c440911fdebef6a082164783b579",
+      "raw_output_sha256": "b75fb5545a781f8376d8b729e58861f5435aebdf4e89df22102a1f21d3c28fdb"
+    },
+    {
+      "chromosome": 5,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 21979497,
+      "physical_last_bp": 158935479,
+      "rec_length": 0.90032471,
+      "max_abs_switch_error": 9.625300001481207e-09,
+      "map_sha256": "62f1687a26a85948ef2235d2e2e52070896410ee53ca6617f9623cd308a7d035",
+      "observed_sha256": "5a3059efacc60c3978bf4238e123d7e788e7c440911fdebef6a082164783b579",
+      "raw_output_sha256": "2887fde91363c5d37a2ca7576a1960e17185675dbafd497337f3b4b8505267c9"
+    },
+    {
+      "chromosome": 6,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 20754453,
+      "physical_last_bp": 150360484,
+      "rec_length": 0.86998463,
+      "max_abs_switch_error": 1.8598872442154857e-08,
+      "map_sha256": "8fffbb993e4befb820922c72703d7bd96f1873601d48b1b03ee52a229a86ced5",
+      "observed_sha256": "9ee0f5dc831f3c1365bc095c2a637a1e874d0ea5c98f37d9385b119ebfc53436",
+      "raw_output_sha256": "292b5c22a6d6b2e2693f546c0d08d1891182120fc7453fbc7d66ffbd0238c598"
+    },
+    {
+      "chromosome": 6,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 20754453,
+      "physical_last_bp": 150360484,
+      "rec_length": 0.86998463,
+      "max_abs_switch_error": 1.8598872442154857e-08,
+      "map_sha256": "8fffbb993e4befb820922c72703d7bd96f1873601d48b1b03ee52a229a86ced5",
+      "observed_sha256": "9ee0f5dc831f3c1365bc095c2a637a1e874d0ea5c98f37d9385b119ebfc53436",
+      "raw_output_sha256": "77b2eceb0851b840eaa124710d8c21976cb6e09261137fff7939ba3ca32c8b62"
+    },
+    {
+      "chromosome": 6,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 20754453,
+      "physical_last_bp": 150360484,
+      "rec_length": 0.86998463,
+      "max_abs_switch_error": 1.8598872442154857e-08,
+      "map_sha256": "8fffbb993e4befb820922c72703d7bd96f1873601d48b1b03ee52a229a86ced5",
+      "observed_sha256": "1c48e704383bb7c421b75ddb2a7de95a030848cef13622c2d5e0f1bc895bcdf9",
+      "raw_output_sha256": "876cb314cc3e25d6bfde1c0415d0083d64abc9675f56b724c840d5252d9d1cfc"
+    },
+    {
+      "chromosome": 6,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 20754453,
+      "physical_last_bp": 150360484,
+      "rec_length": 0.86998463,
+      "max_abs_switch_error": 1.8598872442154857e-08,
+      "map_sha256": "8fffbb993e4befb820922c72703d7bd96f1873601d48b1b03ee52a229a86ced5",
+      "observed_sha256": "1c48e704383bb7c421b75ddb2a7de95a030848cef13622c2d5e0f1bc895bcdf9",
+      "raw_output_sha256": "b0b44ff2d6e580c702d7a9dd99ad39a56f3a9ad57d18a645b86522cfc095ad84"
+    },
+    {
+      "chromosome": 7,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 19369899,
+      "physical_last_bp": 139768806,
+      "rec_length": 0.82981149,
+      "max_abs_switch_error": 1.333918692170144e-08,
+      "map_sha256": "0048316c878363d6854c9222a4664b0104f607ce2bbb1c4041f705ee7bb0a3f0",
+      "observed_sha256": "8a4879ee8083118c2f4d252ac795a98bd46b7cb0045984f38cf6567a152644a7",
+      "raw_output_sha256": "4c205b67fd7d4ea4e7cacaf648845f29172a4a9dcf87537cdc73260943739211"
+    },
+    {
+      "chromosome": 7,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 19369899,
+      "physical_last_bp": 139768806,
+      "rec_length": 0.82981149,
+      "max_abs_switch_error": 1.333918692170144e-08,
+      "map_sha256": "0048316c878363d6854c9222a4664b0104f607ce2bbb1c4041f705ee7bb0a3f0",
+      "observed_sha256": "8a4879ee8083118c2f4d252ac795a98bd46b7cb0045984f38cf6567a152644a7",
+      "raw_output_sha256": "dd8919eff186320a872a81bad094498490cfb1f040229289917e3da0463db142"
+    },
+    {
+      "chromosome": 7,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 19369899,
+      "physical_last_bp": 139768806,
+      "rec_length": 0.82981149,
+      "max_abs_switch_error": 1.333918692170144e-08,
+      "map_sha256": "0048316c878363d6854c9222a4664b0104f607ce2bbb1c4041f705ee7bb0a3f0",
+      "observed_sha256": "2a72e956b514df8f2baf2a577f0fa5433ece1d49b8869bb2e3ffb80517cc1b0d",
+      "raw_output_sha256": "f1485526e4a2670fff1ce4569dd3d54c1b2105442f7463a1cbce79278ee3cea2"
+    },
+    {
+      "chromosome": 7,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 19369899,
+      "physical_last_bp": 139768806,
+      "rec_length": 0.82981149,
+      "max_abs_switch_error": 1.333918692170144e-08,
+      "map_sha256": "0048316c878363d6854c9222a4664b0104f607ce2bbb1c4041f705ee7bb0a3f0",
+      "observed_sha256": "2a72e956b514df8f2baf2a577f0fa5433ece1d49b8869bb2e3ffb80517cc1b0d",
+      "raw_output_sha256": "9365a8e91f200bef9efaa0bde7de8bc735481fdb63e3e69c1f01e9fe7ec5430f"
+    },
+    {
+      "chromosome": 8,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 17610533,
+      "physical_last_bp": 128752241,
+      "rec_length": 0.78671266,
+      "max_abs_switch_error": 9.686655422225243e-09,
+      "map_sha256": "6dd1c5b7fe898097030c4a49ca78435f60f888144347c963411c32277c3e30c5",
+      "observed_sha256": "d0db9e9027a11ca66e24bb83beac9a991471c795caf503a45360509a5745f364",
+      "raw_output_sha256": "a097b21bed98be5e2287900676e8ad00ef8297506cff98c35660f6eb6ca571ad"
+    },
+    {
+      "chromosome": 8,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 17610533,
+      "physical_last_bp": 128752241,
+      "rec_length": 0.78671266,
+      "max_abs_switch_error": 9.686655422225243e-09,
+      "map_sha256": "6dd1c5b7fe898097030c4a49ca78435f60f888144347c963411c32277c3e30c5",
+      "observed_sha256": "d0db9e9027a11ca66e24bb83beac9a991471c795caf503a45360509a5745f364",
+      "raw_output_sha256": "1e37936e00bf9772b5a80ae2625fc4e1632804c05f938de3402de49a3ece1752"
+    },
+    {
+      "chromosome": 8,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 17610533,
+      "physical_last_bp": 128752241,
+      "rec_length": 0.78671266,
+      "max_abs_switch_error": 9.686655422225243e-09,
+      "map_sha256": "6dd1c5b7fe898097030c4a49ca78435f60f888144347c963411c32277c3e30c5",
+      "observed_sha256": "109dda7d4e89c9ee34bb46fe3e711f05e625f47c3583ecf72b1dd282fd9e544f",
+      "raw_output_sha256": "d31c32825ed1ae5fe061ee28ecd9ccf7dd01100e56c35c47f688ba226e373e86"
+    },
+    {
+      "chromosome": 8,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 17610533,
+      "physical_last_bp": 128752241,
+      "rec_length": 0.78671266,
+      "max_abs_switch_error": 9.686655422225243e-09,
+      "map_sha256": "6dd1c5b7fe898097030c4a49ca78435f60f888144347c963411c32277c3e30c5",
+      "observed_sha256": "109dda7d4e89c9ee34bb46fe3e711f05e625f47c3583ecf72b1dd282fd9e544f",
+      "raw_output_sha256": "b86778a5523aa9de456f8dc47d355052c7b55403e9bad9e58ea17a56b3117855"
+    },
+    {
+      "chromosome": 9,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 15267172,
+      "physical_last_bp": 125945673,
+      "rec_length": 0.77658171,
+      "max_abs_switch_error": 1.8764216014321988e-08,
+      "map_sha256": "c5d674bfa7bb7762b62450d29507a2079d1d34eb5a5128c591380b1bf60258a1",
+      "observed_sha256": "0ad7b80af8b650c26038f426a71a817990d4faae84fb8bb1126f496db19c2118",
+      "raw_output_sha256": "6b24e5b23fee854dbc79a53af86c30b2c7cccdf9f3515a278ed85ba9472d75ba"
+    },
+    {
+      "chromosome": 9,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 15267172,
+      "physical_last_bp": 125945673,
+      "rec_length": 0.77658171,
+      "max_abs_switch_error": 1.8764216014321988e-08,
+      "map_sha256": "c5d674bfa7bb7762b62450d29507a2079d1d34eb5a5128c591380b1bf60258a1",
+      "observed_sha256": "0ad7b80af8b650c26038f426a71a817990d4faae84fb8bb1126f496db19c2118",
+      "raw_output_sha256": "70df3604adba55af3231bc46e90fbac02d08f993ad4ef1fb0699124f80c85c9c"
+    },
+    {
+      "chromosome": 9,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 15267172,
+      "physical_last_bp": 125945673,
+      "rec_length": 0.77658171,
+      "max_abs_switch_error": 1.8764216014321988e-08,
+      "map_sha256": "c5d674bfa7bb7762b62450d29507a2079d1d34eb5a5128c591380b1bf60258a1",
+      "observed_sha256": "b70d86f3a4a6e6486507013fd8d24650e4193bdf2c82315eeba21f60d226312b",
+      "raw_output_sha256": "9d5a9f8301c2d9311d97376be949215e702e03a959f761653a843919b061e41b"
+    },
+    {
+      "chromosome": 9,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 15267172,
+      "physical_last_bp": 125945673,
+      "rec_length": 0.77658171,
+      "max_abs_switch_error": 1.8764216014321988e-08,
+      "map_sha256": "c5d674bfa7bb7762b62450d29507a2079d1d34eb5a5128c591380b1bf60258a1",
+      "observed_sha256": "b70d86f3a4a6e6486507013fd8d24650e4193bdf2c82315eeba21f60d226312b",
+      "raw_output_sha256": "9da47d87ecfcd115055d4acfd94f49aeb9229e283176bd32776f902c3668ff61"
+    },
+    {
+      "chromosome": 10,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 16344365,
+      "physical_last_bp": 119190112,
+      "rec_length": 0.7461033,
+      "max_abs_switch_error": 9.357185748459784e-09,
+      "map_sha256": "113f121e4858dff59d9106021c391cf8cba58afc1b9e1341fc80e1b8a07aaafb",
+      "observed_sha256": "6032df6dc5a1bfa5bf87161f3e9486614a8b79e08d109a900bc26fd289a9ade3",
+      "raw_output_sha256": "5344a7aaf6871bf809dbd7aaa23bfff0b7e91c973b7af9b44fb85f8da00f3676"
+    },
+    {
+      "chromosome": 10,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 16344365,
+      "physical_last_bp": 119190112,
+      "rec_length": 0.7461033,
+      "max_abs_switch_error": 9.357185748459784e-09,
+      "map_sha256": "113f121e4858dff59d9106021c391cf8cba58afc1b9e1341fc80e1b8a07aaafb",
+      "observed_sha256": "6032df6dc5a1bfa5bf87161f3e9486614a8b79e08d109a900bc26fd289a9ade3",
+      "raw_output_sha256": "4807815c17f64a09bbbde370f577cd820873a513f9d39d23e9c4698c0bec9090"
+    },
+    {
+      "chromosome": 10,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 16344365,
+      "physical_last_bp": 119190112,
+      "rec_length": 0.7461033,
+      "max_abs_switch_error": 9.357185748459784e-09,
+      "map_sha256": "113f121e4858dff59d9106021c391cf8cba58afc1b9e1341fc80e1b8a07aaafb",
+      "observed_sha256": "1a09bc181eb5475d0222a59fb0b2ced517c3fe61d96c4d982f50de8aa256c932",
+      "raw_output_sha256": "a3f94088927f96f50503a6cb7ab9d65f940deb972142591049b1e09cbdced2b3"
+    },
+    {
+      "chromosome": 10,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 16344365,
+      "physical_last_bp": 119190112,
+      "rec_length": 0.7461033,
+      "max_abs_switch_error": 9.357185748459784e-09,
+      "map_sha256": "113f121e4858dff59d9106021c391cf8cba58afc1b9e1341fc80e1b8a07aaafb",
+      "observed_sha256": "1a09bc181eb5475d0222a59fb0b2ced517c3fe61d96c4d982f50de8aa256c932",
+      "raw_output_sha256": "c1fc1125859fd9972e59da32e23798072aa8590e1992f2c3d7fc86ea0da4438a"
+    },
+    {
+      "chromosome": 11,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 16303359,
+      "physical_last_bp": 118703001,
+      "rec_length": 0.74389009,
+      "max_abs_switch_error": 1.9397236927787276e-08,
+      "map_sha256": "c8391bc96240c8148e294e8a4af9dd9512b9691d35c4dca5ec2b71ecb6d33af5",
+      "observed_sha256": "aab2c56fc8108bca837b6a13de2db592197678bdea24d94c6e1284ab50e8e4ed",
+      "raw_output_sha256": "74c17a991d40bc6786b04a1cdd64e127cdc0891dbeaf39b0ff9f53a7260694dc"
+    },
+    {
+      "chromosome": 11,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 16303359,
+      "physical_last_bp": 118703001,
+      "rec_length": 0.74389009,
+      "max_abs_switch_error": 1.9397236927787276e-08,
+      "map_sha256": "c8391bc96240c8148e294e8a4af9dd9512b9691d35c4dca5ec2b71ecb6d33af5",
+      "observed_sha256": "aab2c56fc8108bca837b6a13de2db592197678bdea24d94c6e1284ab50e8e4ed",
+      "raw_output_sha256": "7abd874d3ed5a37c7003fd69afeae5d8bf96548c75a43ac6f84476fd18e8ca98"
+    },
+    {
+      "chromosome": 11,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 16303359,
+      "physical_last_bp": 118703001,
+      "rec_length": 0.74389009,
+      "max_abs_switch_error": 1.9397236927787276e-08,
+      "map_sha256": "c8391bc96240c8148e294e8a4af9dd9512b9691d35c4dca5ec2b71ecb6d33af5",
+      "observed_sha256": "e8a209f73768fafb83ec4c1311a8e568efa04b9803bbee92b2520534a4397bd8",
+      "raw_output_sha256": "f071a18d63cf0a0c0ae4dc555e62e43522f150532e4d78dfc30e39467585251f"
+    },
+    {
+      "chromosome": 11,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 16303359,
+      "physical_last_bp": 118703001,
+      "rec_length": 0.74389009,
+      "max_abs_switch_error": 1.9397236927787276e-08,
+      "map_sha256": "c8391bc96240c8148e294e8a4af9dd9512b9691d35c4dca5ec2b71ecb6d33af5",
+      "observed_sha256": "e8a209f73768fafb83ec4c1311a8e568efa04b9803bbee92b2520534a4397bd8",
+      "raw_output_sha256": "e05d92542b5f8ddff0cfb791596e1850dd7a5387558546eb741695b3734656ed"
+    },
+    {
+      "chromosome": 12,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 16059066,
+      "physical_last_bp": 117792558,
+      "rec_length": 0.74026827,
+      "max_abs_switch_error": 9.446424220143989e-09,
+      "map_sha256": "111c4c7783ce09cbc0706f7df102da11b41b55ba84b9223f96277b9450702153",
+      "observed_sha256": "5459580af7b02ca4782a1f1caf29bcc2a66fc7a3ec8c602b57675bdf30219de7",
+      "raw_output_sha256": "0c590a7870c9e2581a17c6b875cb91ea4ee7ffa2f289c224ac62e6d1bb465fe1"
+    },
+    {
+      "chromosome": 12,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 16059066,
+      "physical_last_bp": 117792558,
+      "rec_length": 0.74026827,
+      "max_abs_switch_error": 9.446424220143989e-09,
+      "map_sha256": "111c4c7783ce09cbc0706f7df102da11b41b55ba84b9223f96277b9450702153",
+      "observed_sha256": "5459580af7b02ca4782a1f1caf29bcc2a66fc7a3ec8c602b57675bdf30219de7",
+      "raw_output_sha256": "47d3096e47ebba711e291afd7b3f9547d37da439e7d4a8c42a77383c47f97161"
+    },
+    {
+      "chromosome": 12,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 16059066,
+      "physical_last_bp": 117792558,
+      "rec_length": 0.74026827,
+      "max_abs_switch_error": 9.446424220143989e-09,
+      "map_sha256": "111c4c7783ce09cbc0706f7df102da11b41b55ba84b9223f96277b9450702153",
+      "observed_sha256": "2c1791e7f21ab4b37bf1f2ed47d2dfcb49ac400155e60a467aab06e199ad58e4",
+      "raw_output_sha256": "4bf56d48fa0ac4c8743521c24759bb6c1c1e76221a485a8f23b4f45aa2dfb966"
+    },
+    {
+      "chromosome": 12,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 16059066,
+      "physical_last_bp": 117792558,
+      "rec_length": 0.74026827,
+      "max_abs_switch_error": 9.446424220143989e-09,
+      "map_sha256": "111c4c7783ce09cbc0706f7df102da11b41b55ba84b9223f96277b9450702153",
+      "observed_sha256": "2c1791e7f21ab4b37bf1f2ed47d2dfcb49ac400155e60a467aab06e199ad58e4",
+      "raw_output_sha256": "749ce0897996e58efe06eab0f19c3017779f845034e131190202a9c8ea89c035"
+    },
+    {
+      "chromosome": 13,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 31399051,
+      "physical_last_bp": 103270765,
+      "rec_length": 0.57284309,
+      "max_abs_switch_error": 1.269077368193372e-08,
+      "map_sha256": "a834c9b2e7945eeb9f554327d0846147edba0d11862fb589b7618b9f86e858d7",
+      "observed_sha256": "a3b7ae77783ab05df958f2aa281fa24aa14e1c41c2718853a2bfc8abe086de23",
+      "raw_output_sha256": "e51c4b13a2849a1d69db403dc490fc5540d5cc524877fc78c70c0c5830d13bbd"
+    },
+    {
+      "chromosome": 13,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 31399051,
+      "physical_last_bp": 103270765,
+      "rec_length": 0.57284309,
+      "max_abs_switch_error": 1.269077368193372e-08,
+      "map_sha256": "a834c9b2e7945eeb9f554327d0846147edba0d11862fb589b7618b9f86e858d7",
+      "observed_sha256": "a3b7ae77783ab05df958f2aa281fa24aa14e1c41c2718853a2bfc8abe086de23",
+      "raw_output_sha256": "23675ddec56428ef3cc422be7c26e99977f42ee7cee55590a991f4629a9c1a1c"
+    },
+    {
+      "chromosome": 13,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 31399051,
+      "physical_last_bp": 103270765,
+      "rec_length": 0.57284309,
+      "max_abs_switch_error": 1.269077368193372e-08,
+      "map_sha256": "a834c9b2e7945eeb9f554327d0846147edba0d11862fb589b7618b9f86e858d7",
+      "observed_sha256": "bad3fd125c85b1aa2befb200a33a9a0e9c42255364f03b704e0715bbc0f6dd25",
+      "raw_output_sha256": "aff4541876e43743bd0a8ecfe61f735caa1588ca78563c614541512f0cd74c3f"
+    },
+    {
+      "chromosome": 13,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 31399051,
+      "physical_last_bp": 103270765,
+      "rec_length": 0.57284309,
+      "max_abs_switch_error": 1.269077368193372e-08,
+      "map_sha256": "a834c9b2e7945eeb9f554327d0846147edba0d11862fb589b7618b9f86e858d7",
+      "observed_sha256": "bad3fd125c85b1aa2befb200a33a9a0e9c42255364f03b704e0715bbc0f6dd25",
+      "raw_output_sha256": "802e1d8db9a2770e8aa9e51615b8234ccb06d54be88800cbd848d75c4f235175"
+    },
+    {
+      "chromosome": 14,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 30071321,
+      "physical_last_bp": 96378301,
+      "rec_length": 0.5376198,
+      "max_abs_switch_error": 9.982146553788596e-09,
+      "map_sha256": "940c9c8ff04bdddeb0dcbb5984f7041a8324068f5d0ec6a157353872b012aa4b",
+      "observed_sha256": "075b5f4a7a5f60ae22f296b3673f423791ae97e4d42ff880d84c76cf940b6a2b",
+      "raw_output_sha256": "f5dfd9cc744491154d1dfeb9c0e053b64bb30d017732c07bf1d978e410e32daa"
+    },
+    {
+      "chromosome": 14,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 30071321,
+      "physical_last_bp": 96378301,
+      "rec_length": 0.5376198,
+      "max_abs_switch_error": 9.982146553788596e-09,
+      "map_sha256": "940c9c8ff04bdddeb0dcbb5984f7041a8324068f5d0ec6a157353872b012aa4b",
+      "observed_sha256": "075b5f4a7a5f60ae22f296b3673f423791ae97e4d42ff880d84c76cf940b6a2b",
+      "raw_output_sha256": "a5a7215095fc25f75a6ce1f820710a66296279b997da0833cdc6a88f2cd6479d"
+    },
+    {
+      "chromosome": 14,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 30071321,
+      "physical_last_bp": 96378301,
+      "rec_length": 0.5376198,
+      "max_abs_switch_error": 9.982146553788596e-09,
+      "map_sha256": "940c9c8ff04bdddeb0dcbb5984f7041a8324068f5d0ec6a157353872b012aa4b",
+      "observed_sha256": "2783f2d69472da3eb90c81460acf7c0a61f368c2dd9a2efc8c5fe2db925e9fe2",
+      "raw_output_sha256": "8d6ffee5048cf4329305a95106c7f4f9ff5609cf71d78ae9aed1b68167421407"
+    },
+    {
+      "chromosome": 14,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 30071321,
+      "physical_last_bp": 96378301,
+      "rec_length": 0.5376198,
+      "max_abs_switch_error": 9.982146553788596e-09,
+      "map_sha256": "940c9c8ff04bdddeb0dcbb5984f7041a8324068f5d0ec6a157353872b012aa4b",
+      "observed_sha256": "2783f2d69472da3eb90c81460acf7c0a61f368c2dd9a2efc8c5fe2db925e9fe2",
+      "raw_output_sha256": "2896cd0bd7dc7e219fa5363a429a9ab23b7df17a5e6c279026222bedd5397669"
+    },
+    {
+      "chromosome": 15,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 30883231,
+      "physical_last_bp": 92362419,
+      "rec_length": 0.50593387,
+      "max_abs_switch_error": 9.28261526419148e-09,
+      "map_sha256": "613f5c6e72bbc03d303e084adf5296077b662798dd88a7dc27cfb67b085d1a79",
+      "observed_sha256": "9d01c8e3e23df7c3f5a760023f6803057e869fa0ba6c1618ac886d73f3127658",
+      "raw_output_sha256": "a3d566a0166483b17fcaeda4f9fce97c35ef1a470083e00cbc6f2bd2f5f490ba"
+    },
+    {
+      "chromosome": 15,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 30883231,
+      "physical_last_bp": 92362419,
+      "rec_length": 0.50593387,
+      "max_abs_switch_error": 9.28261526419148e-09,
+      "map_sha256": "613f5c6e72bbc03d303e084adf5296077b662798dd88a7dc27cfb67b085d1a79",
+      "observed_sha256": "9d01c8e3e23df7c3f5a760023f6803057e869fa0ba6c1618ac886d73f3127658",
+      "raw_output_sha256": "c94d8f716df23d1937d4cd3d0d421f0bcf1798a6ad153744e5796ad8258ac8b0"
+    },
+    {
+      "chromosome": 15,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 30883231,
+      "physical_last_bp": 92362419,
+      "rec_length": 0.50593387,
+      "max_abs_switch_error": 9.28261526419148e-09,
+      "map_sha256": "613f5c6e72bbc03d303e084adf5296077b662798dd88a7dc27cfb67b085d1a79",
+      "observed_sha256": "a93ccd6a62d2a78912010ae66f25d11e6197cfd6733cf3550ebef318b134afe9",
+      "raw_output_sha256": "9669cb5388e25f1572c1b3f41113d20c0a80d564055f660d704bc7e47077a88a"
+    },
+    {
+      "chromosome": 15,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 30883231,
+      "physical_last_bp": 92362419,
+      "rec_length": 0.50593387,
+      "max_abs_switch_error": 9.28261526419148e-09,
+      "map_sha256": "613f5c6e72bbc03d303e084adf5296077b662798dd88a7dc27cfb67b085d1a79",
+      "observed_sha256": "a93ccd6a62d2a78912010ae66f25d11e6197cfd6733cf3550ebef318b134afe9",
+      "raw_output_sha256": "42ed47995a2764e8995a2ac2277ce974e888a8a29eaaa62ba1b12ee0381aaa1c"
+    },
+    {
+      "chromosome": 16,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 9684353,
+      "physical_last_bp": 80670408,
+      "rec_length": 0.56108237,
+      "max_abs_switch_error": 9.332532261447643e-09,
+      "map_sha256": "d7525c044c66902920aca5a97fea3e14ce96fca0ff6c029f7fc6357bf2ce40eb",
+      "observed_sha256": "f4756572d531e03886b3f116fc6a90ea526f88ccf6c6106cae01f68379bac9b1",
+      "raw_output_sha256": "dceaed2e1c39193de840f785ef9824251bd351d3083ce97ed6e724b21e9040a0"
+    },
+    {
+      "chromosome": 16,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 9684353,
+      "physical_last_bp": 80670408,
+      "rec_length": 0.56108237,
+      "max_abs_switch_error": 9.332532261447643e-09,
+      "map_sha256": "d7525c044c66902920aca5a97fea3e14ce96fca0ff6c029f7fc6357bf2ce40eb",
+      "observed_sha256": "f4756572d531e03886b3f116fc6a90ea526f88ccf6c6106cae01f68379bac9b1",
+      "raw_output_sha256": "83ede439cca19a335abf9c5e6e56b3f4a8acc570a22ef402cae280a47316e7d9"
+    },
+    {
+      "chromosome": 16,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 9684353,
+      "physical_last_bp": 80670408,
+      "rec_length": 0.56108237,
+      "max_abs_switch_error": 9.332532261447643e-09,
+      "map_sha256": "d7525c044c66902920aca5a97fea3e14ce96fca0ff6c029f7fc6357bf2ce40eb",
+      "observed_sha256": "97ff027c51818cc1521c47edbdf1a9c9fad1a32e53e30263a82cc559ef5e6803",
+      "raw_output_sha256": "ed4c110baf3518c096e49ee4f86c5664534e6d5a279ef68704e52353731ea123"
+    },
+    {
+      "chromosome": 16,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 9684353,
+      "physical_last_bp": 80670408,
+      "rec_length": 0.56108237,
+      "max_abs_switch_error": 9.332532261447643e-09,
+      "map_sha256": "d7525c044c66902920aca5a97fea3e14ce96fca0ff6c029f7fc6357bf2ce40eb",
+      "observed_sha256": "97ff027c51818cc1521c47edbdf1a9c9fad1a32e53e30263a82cc559ef5e6803",
+      "raw_output_sha256": "318ffafa1fa999afdfa738bdead6224f5e160c52b17fbc58cee238fe11012bb4"
+    },
+    {
+      "chromosome": 17,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 9639596,
+      "physical_last_bp": 71555674,
+      "rec_length": 0.50832162,
+      "max_abs_switch_error": 1.3212081817481902e-08,
+      "map_sha256": "a0fe6804eabc2a9f5ad10d86372d32fd8bd1c8ebf7cd0dd1047545f2378eeeec",
+      "observed_sha256": "a4ffd542102d7d91aec7e1784c458e6a474e305ed13b99201866bb6d40e86278",
+      "raw_output_sha256": "d2a9d8fb50f7de896a6b057eede79ec81c8c79556aba2751e6d73d07ecc6aeb9"
+    },
+    {
+      "chromosome": 17,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 9639596,
+      "physical_last_bp": 71555674,
+      "rec_length": 0.50832162,
+      "max_abs_switch_error": 1.3212081817481902e-08,
+      "map_sha256": "a0fe6804eabc2a9f5ad10d86372d32fd8bd1c8ebf7cd0dd1047545f2378eeeec",
+      "observed_sha256": "a4ffd542102d7d91aec7e1784c458e6a474e305ed13b99201866bb6d40e86278",
+      "raw_output_sha256": "fe8cd71476b3fcdd861dda622c89cf782858e652034bceb32a6a753b6ba3bbac"
+    },
+    {
+      "chromosome": 17,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 9639596,
+      "physical_last_bp": 71555674,
+      "rec_length": 0.50832162,
+      "max_abs_switch_error": 1.3212081817481902e-08,
+      "map_sha256": "a0fe6804eabc2a9f5ad10d86372d32fd8bd1c8ebf7cd0dd1047545f2378eeeec",
+      "observed_sha256": "c48434e1fa187ac5c3f876ec2e67e1b441a1d738425421adae1340d9684ef168",
+      "raw_output_sha256": "ef503cd9b92b95fa345dee332d8fe982747b2e703f7c5f5d3ae0909f33394f78"
+    },
+    {
+      "chromosome": 17,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 9639596,
+      "physical_last_bp": 71555674,
+      "rec_length": 0.50832162,
+      "max_abs_switch_error": 1.3212081817481902e-08,
+      "map_sha256": "a0fe6804eabc2a9f5ad10d86372d32fd8bd1c8ebf7cd0dd1047545f2378eeeec",
+      "observed_sha256": "c48434e1fa187ac5c3f876ec2e67e1b441a1d738425421adae1340d9684ef168",
+      "raw_output_sha256": "b0b00e180edbec3b9f90d7871e7b03584d1aefae991a609430099c228b24ee99"
+    },
+    {
+      "chromosome": 18,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 9250375,
+      "physical_last_bp": 68827477,
+      "rec_length": 0.49265805,
+      "max_abs_switch_error": 9.375141882160884e-09,
+      "map_sha256": "4dba525939a23fd722dc25cf4b6bc62ee3002b1981246d5f92f39c881287f1ff",
+      "observed_sha256": "cb2e8936bb0bfe79f9b02f7ecb4b8f73c1b2ef911c879ca236ca704fd4e12fbf",
+      "raw_output_sha256": "c5be29de17df91fc5af567c17f182967134a0f06f0dd232d02954eed82be31e2"
+    },
+    {
+      "chromosome": 18,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 9250375,
+      "physical_last_bp": 68827477,
+      "rec_length": 0.49265805,
+      "max_abs_switch_error": 9.375141882160884e-09,
+      "map_sha256": "4dba525939a23fd722dc25cf4b6bc62ee3002b1981246d5f92f39c881287f1ff",
+      "observed_sha256": "cb2e8936bb0bfe79f9b02f7ecb4b8f73c1b2ef911c879ca236ca704fd4e12fbf",
+      "raw_output_sha256": "1897ecce8f0e182425e8fc808288f6ad51abe69ab6d171bc8a84b79d9b4b6078"
+    },
+    {
+      "chromosome": 18,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 9250375,
+      "physical_last_bp": 68827477,
+      "rec_length": 0.49265805,
+      "max_abs_switch_error": 9.375141882160884e-09,
+      "map_sha256": "4dba525939a23fd722dc25cf4b6bc62ee3002b1981246d5f92f39c881287f1ff",
+      "observed_sha256": "074ed90c43b82b86a92196d35a01117e6dcbe185d0dba491f016f573b7a1b676",
+      "raw_output_sha256": "16d9f3ee9265dab17115869ef0bd45c57c565ea015ed6abc6bb0159cb65b26e7"
+    },
+    {
+      "chromosome": 18,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 9250375,
+      "physical_last_bp": 68827477,
+      "rec_length": 0.49265805,
+      "max_abs_switch_error": 9.375141882160884e-09,
+      "map_sha256": "4dba525939a23fd722dc25cf4b6bc62ee3002b1981246d5f92f39c881287f1ff",
+      "observed_sha256": "074ed90c43b82b86a92196d35a01117e6dcbe185d0dba491f016f573b7a1b676",
+      "raw_output_sha256": "8dcc06aa7b9f8b6280afb0372b59f11aa157748292bb679b8218fdc07f6acd65"
+    },
+    {
+      "chromosome": 19,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 5781219,
+      "physical_last_bp": 53347539,
+      "rec_length": 0.40161906,
+      "max_abs_switch_error": 1.285624451341505e-08,
+      "map_sha256": "f0342d225b58d2390b95e0e93f1d256a6e6937b69b6dfbc9e05efc07553d4a62",
+      "observed_sha256": "fbfffb83533617eb1c642d366d79a248957283f0cd5c357a2f5400927cce1e29",
+      "raw_output_sha256": "5781d623b81a5e27caee484da6804f8ee88deea2b458456ebd674ac39ba0e453"
+    },
+    {
+      "chromosome": 19,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 5781219,
+      "physical_last_bp": 53347539,
+      "rec_length": 0.40161906,
+      "max_abs_switch_error": 1.285624451341505e-08,
+      "map_sha256": "f0342d225b58d2390b95e0e93f1d256a6e6937b69b6dfbc9e05efc07553d4a62",
+      "observed_sha256": "fbfffb83533617eb1c642d366d79a248957283f0cd5c357a2f5400927cce1e29",
+      "raw_output_sha256": "9753e0789bfc644b6bf700b9d4a9e2eee7eda69164ee55c7b3a7e3ac5773cd3c"
+    },
+    {
+      "chromosome": 19,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 5781219,
+      "physical_last_bp": 53347539,
+      "rec_length": 0.40161906,
+      "max_abs_switch_error": 1.285624451341505e-08,
+      "map_sha256": "f0342d225b58d2390b95e0e93f1d256a6e6937b69b6dfbc9e05efc07553d4a62",
+      "observed_sha256": "53f5a1e3254bed9a41680937875d35c94dd4cc904d4a923f42df7d2a1b1b4bfa",
+      "raw_output_sha256": "192cb2577c8f935de3ee9d19882881bcd1d803a426e6289c2be3b62f3dcc3fd8"
+    },
+    {
+      "chromosome": 19,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 5781219,
+      "physical_last_bp": 53347539,
+      "rec_length": 0.40161906,
+      "max_abs_switch_error": 1.285624451341505e-08,
+      "map_sha256": "f0342d225b58d2390b95e0e93f1d256a6e6937b69b6dfbc9e05efc07553d4a62",
+      "observed_sha256": "53f5a1e3254bed9a41680937875d35c94dd4cc904d4a923f42df7d2a1b1b4bfa",
+      "raw_output_sha256": "f64acc82b684dfaca512bf628d69672ffbafe66fa14cbc8e2ad1c6956f409605"
+    },
+    {
+      "chromosome": 20,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 7343214,
+      "physical_last_bp": 55682267,
+      "rec_length": 0.41385429,
+      "max_abs_switch_error": 9.07478170364588e-09,
+      "map_sha256": "a3635f8f380f204d60c00357e42add45f40f3be764bae555829b5add3fbbcdd4",
+      "observed_sha256": "2ef85e412f5cb64fd2ac42ae3609ff82be470567de485512e82bacf184e0ebbc",
+      "raw_output_sha256": "67d6a1a20038b99082a4547f583acab61dbb2dc14fd4f95ce1a1968e0e14dd36"
+    },
+    {
+      "chromosome": 20,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 7343214,
+      "physical_last_bp": 55682267,
+      "rec_length": 0.41385429,
+      "max_abs_switch_error": 9.07478170364588e-09,
+      "map_sha256": "a3635f8f380f204d60c00357e42add45f40f3be764bae555829b5add3fbbcdd4",
+      "observed_sha256": "2ef85e412f5cb64fd2ac42ae3609ff82be470567de485512e82bacf184e0ebbc",
+      "raw_output_sha256": "bd9118167194dc0ae0bb0c7234f4069d406bc3eb9809abf860ed7bc60ab6bb5b"
+    },
+    {
+      "chromosome": 20,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 7343214,
+      "physical_last_bp": 55682267,
+      "rec_length": 0.41385429,
+      "max_abs_switch_error": 9.07478170364588e-09,
+      "map_sha256": "a3635f8f380f204d60c00357e42add45f40f3be764bae555829b5add3fbbcdd4",
+      "observed_sha256": "001c3c0801659596c94d73fd9920d3d1f0537fdbe63077968c8e158c1bfca301",
+      "raw_output_sha256": "403d700c071b5684edb9e76e86a99cd70ed97511c2e585026b2e06db2933985f"
+    },
+    {
+      "chromosome": 20,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 7343214,
+      "physical_last_bp": 55682267,
+      "rec_length": 0.41385429,
+      "max_abs_switch_error": 9.07478170364588e-09,
+      "map_sha256": "a3635f8f380f204d60c00357e42add45f40f3be764bae555829b5add3fbbcdd4",
+      "observed_sha256": "001c3c0801659596c94d73fd9920d3d1f0537fdbe63077968c8e158c1bfca301",
+      "raw_output_sha256": "3fd961f6f90b519f2f266a8f28493b949f5ea8201b73f20d944af6a139e19e68"
+    },
+    {
+      "chromosome": 21,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 18468771,
+      "physical_last_bp": 43960911,
+      "rec_length": 0.23517797,
+      "max_abs_switch_error": 9.147753839341413e-09,
+      "map_sha256": "915cd6caee8f7f4be51d0474cfab3f71f66382c54676a655235ac8fba4bb81b5",
+      "observed_sha256": "372817da0ac2bf0c8f760138df90ff3def912e23639be5297bf421b77dc5ceea",
+      "raw_output_sha256": "83b80d5727ca5e48b62a58317d1ef45a2b0b8460c7a88b6ccddb437d638b6fc1"
+    },
+    {
+      "chromosome": 21,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 18468771,
+      "physical_last_bp": 43960911,
+      "rec_length": 0.23517797,
+      "max_abs_switch_error": 9.147753839341413e-09,
+      "map_sha256": "915cd6caee8f7f4be51d0474cfab3f71f66382c54676a655235ac8fba4bb81b5",
+      "observed_sha256": "372817da0ac2bf0c8f760138df90ff3def912e23639be5297bf421b77dc5ceea",
+      "raw_output_sha256": "b5f89b30a5537ca331da5076c4cf13f14da39f52c899424886636c04e1b25c2f"
+    },
+    {
+      "chromosome": 21,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 18468771,
+      "physical_last_bp": 43960911,
+      "rec_length": 0.23517797,
+      "max_abs_switch_error": 9.147753839341413e-09,
+      "map_sha256": "915cd6caee8f7f4be51d0474cfab3f71f66382c54676a655235ac8fba4bb81b5",
+      "observed_sha256": "fc7083c22775407ca7cf889b54d8e1bc278bfb9998c1bd4a4e4fe94dd8a60d3e",
+      "raw_output_sha256": "8293c6d77c734c29728777f8ae8e741ac3c204c0c819fe3eb93c8035b3653475"
+    },
+    {
+      "chromosome": 21,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 18468771,
+      "physical_last_bp": 43960911,
+      "rec_length": 0.23517797,
+      "max_abs_switch_error": 9.147753839341413e-09,
+      "map_sha256": "915cd6caee8f7f4be51d0474cfab3f71f66382c54676a655235ac8fba4bb81b5",
+      "observed_sha256": "fc7083c22775407ca7cf889b54d8e1bc278bfb9998c1bd4a4e4fe94dd8a60d3e",
+      "raw_output_sha256": "cb3946d8f77d07d02df5caf91fd41928cf53957f4a2d374a9188a222aa2f4ca9"
+    },
+    {
+      "chromosome": 22,
+      "arm": "rich_extended",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 22015771,
+      "physical_last_bp": 47188607,
+      "rec_length": 0.23247027,
+      "max_abs_switch_error": 8.57520935074234e-09,
+      "map_sha256": "f5e2f73cb1673d7f4f22912cff4609d8b74fd7c111e52388b2baf37790c86aee",
+      "observed_sha256": "846ac25fe34dd3115b52ff00bd6cdde24c6205a20bb027099e01c6b64ccf5a70",
+      "raw_output_sha256": "cfbe1e93e90e574cb3a1007cc42dfac562636279cdeecc01539e66f109c4ec4c"
+    },
+    {
+      "chromosome": 22,
+      "arm": "rich_extended",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 22015771,
+      "physical_last_bp": 47188607,
+      "rec_length": 0.23247027,
+      "max_abs_switch_error": 8.57520935074234e-09,
+      "map_sha256": "f5e2f73cb1673d7f4f22912cff4609d8b74fd7c111e52388b2baf37790c86aee",
+      "observed_sha256": "846ac25fe34dd3115b52ff00bd6cdde24c6205a20bb027099e01c6b64ccf5a70",
+      "raw_output_sha256": "59ed38482b8db0cbc27b6df51904f960ed625a217d25cfe3fd470506fe36b7c1"
+    },
+    {
+      "chromosome": 22,
+      "arm": "best_case",
+      "method": "single",
+      "n_markers": 112,
+      "physical_first_bp": 22015771,
+      "physical_last_bp": 47188607,
+      "rec_length": 0.23247027,
+      "max_abs_switch_error": 8.57520935074234e-09,
+      "map_sha256": "f5e2f73cb1673d7f4f22912cff4609d8b74fd7c111e52388b2baf37790c86aee",
+      "observed_sha256": "ef7389aa41235c1e243f213fa4365658ac348dca55ee5a4c77924d57d9b677cd",
+      "raw_output_sha256": "5d8c5f3c1e020b4846d6aba3370bed9bbd0abf7a56b111b915d14c205622ce9f"
+    },
+    {
+      "chromosome": 22,
+      "arm": "best_case",
+      "method": "multi",
+      "n_markers": 112,
+      "physical_first_bp": 22015771,
+      "physical_last_bp": 47188607,
+      "rec_length": 0.23247027,
+      "max_abs_switch_error": 8.57520935074234e-09,
+      "map_sha256": "f5e2f73cb1673d7f4f22912cff4609d8b74fd7c111e52388b2baf37790c86aee",
+      "observed_sha256": "ef7389aa41235c1e243f213fa4365658ac348dca55ee5a4c77924d57d9b677cd",
+      "raw_output_sha256": "caa67dae197972fb10ce683bd6c12479040ccf7bc954e15b36c2eb7c6d39b981"
+    }
+  ],
+  "map_policy": "simulator_haldane_intervals",
+  "predictions_sha256": "16fb97a18a904a20291e64c9c5ccb2172c0799d6b1293677fea1fe5d1df06bb8"
+}

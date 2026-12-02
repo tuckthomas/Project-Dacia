@@ -1,0 +1,6 @@
+seed,base_arm,new_arm,method,both_complete,agree,disagree,gained,correct_gained,lost,correct_lost
+33001,baseline,child3,multi,160,142,18,542,489,28,21
+33001,baseline,mother1,multi,128,125,3,243,193,60,32
+33001,baseline,mother2,multi,128,126,2,65,56,60,37
+33001,baseline,mothers,multi,123,120,3,360,296,65,35
+33001,baseline,mother1_child3,multi,163,144,19,706,638,25,17

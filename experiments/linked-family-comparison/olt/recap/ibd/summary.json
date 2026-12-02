@@ -1,0 +1,136 @@
+{
+  "marker_count": 2464,
+  "fixture_files": {
+    "markers.tsv": "349c481ead3ce4616982476507c2ff57a79f6f4616c3665658490c0c5fbeaa88",
+    "manifest.json": "048cd1d9766ff2281ee8c0eb962fbd23ca1c2054178a2bb167962dabb71cf0cb",
+    "pedigree.json": "9069e75557fc6e4459b98bfdcf68e8e6b4362af711cc9233ae2d243c1de31f0c"
+  },
+  "hapi2_phase_sha256": "4fce20cb1bcbf2090025478983bfcbbd9e73ce324a3ff2112d7e35ec53dd308e",
+  "ibdseq_sha256": "6b750f46f5557e8c5e2f612449d34510c14392d427632ee850de5e96e5d0c2e1",
+  "island_count": 88,
+  "max_within_island_span_cm": 0.484347,
+  "island_sizes": [
+    28
+  ],
+  "map_hashes": {
+    "male.map": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063",
+    "catalog.tsv": "646f6b7a55a82f487d14ba41e49ddeaf9a90b8227b501c281477650f557f4feb",
+    "sex_average.map": "2108f11d2f8cd1c5fb9147d98be1e134298e3b01a5fe653635971917a35166a9",
+    "female.map": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063"
+  },
+  "arm_results": {
+    "rich_extended": {
+      "cohort_observed": 83,
+      "detector_observed_assays": 37,
+      "eligible_donors": 14,
+      "unrelated_controls": 23,
+      "slot_full_calls": {
+        "101": 1983,
+        "102": 1972
+      },
+      "variants": {
+        "default": {
+          "all_detector_segments": 0,
+          "slot_to_eligible": 0,
+          "slot_to_negative_control": 0,
+          "eligible_over_6cm": 0,
+          "eligible_over_9cm": 0,
+          "eligible_spanning_gaps": 0,
+          "eligible_with_parent_ambiguity_sites": 0,
+          "control_over_9cm": 0,
+          "feather_rows": 0,
+          "filtered_R2": 2001,
+          "input_vcf_sha256": "9992458da522da3627c779c18ffc81baabed90b78026432ce7c5156ff33a19a9",
+          "raw_ibdseq_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "gap_supported": {
+          "all_detector_segments": 0,
+          "slot_to_eligible": 0,
+          "slot_to_negative_control": 0,
+          "eligible_over_6cm": 0,
+          "eligible_over_9cm": 0,
+          "eligible_spanning_gaps": 0,
+          "eligible_with_parent_ambiguity_sites": 0,
+          "control_over_9cm": 0,
+          "feather_rows": 0,
+          "filtered_R2": 1360,
+          "input_vcf_sha256": "ecd9ada14ae72598fce98baccdd1f1d5a188248c28cdbe7d80fb75cfc188413d",
+          "raw_ibdseq_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "no_ld_thinning": {
+          "all_detector_segments": 804,
+          "slot_to_eligible": 79,
+          "slot_to_negative_control": 0,
+          "eligible_over_6cm": 79,
+          "eligible_over_9cm": 79,
+          "eligible_spanning_gaps": 79,
+          "eligible_with_parent_ambiguity_sites": 24,
+          "control_over_9cm": 0,
+          "feather_rows": 79,
+          "filtered_R2": 0,
+          "input_vcf_sha256": "9992458da522da3627c779c18ffc81baabed90b78026432ce7c5156ff33a19a9",
+          "raw_ibdseq_output_sha256": "902b7783a4041793fafc58ee8e4a84674984b084257c9d0a5ae32726113a0212"
+        }
+      }
+    },
+    "best_case": {
+      "cohort_observed": 86,
+      "detector_observed_assays": 39,
+      "eligible_donors": 16,
+      "unrelated_controls": 23,
+      "slot_full_calls": {
+        "101": 1983,
+        "102": 1972
+      },
+      "variants": {
+        "default": {
+          "all_detector_segments": 0,
+          "slot_to_eligible": 0,
+          "slot_to_negative_control": 0,
+          "eligible_over_6cm": 0,
+          "eligible_over_9cm": 0,
+          "eligible_spanning_gaps": 0,
+          "eligible_with_parent_ambiguity_sites": 0,
+          "control_over_9cm": 0,
+          "feather_rows": 0,
+          "filtered_R2": 1959,
+          "input_vcf_sha256": "a1ec9e3a20a79529ab8a452a4436896c5a8b194acaf209b87bc37d1043a63c02",
+          "raw_ibdseq_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "gap_supported": {
+          "all_detector_segments": 0,
+          "slot_to_eligible": 0,
+          "slot_to_negative_control": 0,
+          "eligible_over_6cm": 0,
+          "eligible_over_9cm": 0,
+          "eligible_spanning_gaps": 0,
+          "eligible_with_parent_ambiguity_sites": 0,
+          "control_over_9cm": 0,
+          "feather_rows": 0,
+          "filtered_R2": 1317,
+          "input_vcf_sha256": "08d49d71da3cfd3d00c44c543535f838d42458880c2f5fd2b9d3c50bfe327bef",
+          "raw_ibdseq_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "no_ld_thinning": {
+          "all_detector_segments": 991,
+          "slot_to_eligible": 94,
+          "slot_to_negative_control": 0,
+          "eligible_over_6cm": 94,
+          "eligible_over_9cm": 94,
+          "eligible_spanning_gaps": 94,
+          "eligible_with_parent_ambiguity_sites": 29,
+          "control_over_9cm": 0,
+          "feather_rows": 94,
+          "filtered_R2": 0,
+          "input_vcf_sha256": "a1ec9e3a20a79529ab8a452a4436896c5a8b194acaf209b87bc37d1043a63c02",
+          "raw_ibdseq_output_sha256": "5b8cc7ceec1b25e78ee1b23ffe806db38b22cb3411a5e40ce5769e94ded9cd39"
+        }
+      }
+    }
+  },
+  "interisland_gaps": {
+    "n": 66,
+    "minimum_cM": 8.231763,
+    "maximum_cM": 78.018196
+  }
+}

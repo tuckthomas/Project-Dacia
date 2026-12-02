@@ -1,0 +1,49 @@
+# Olt pedigree imputation with GIGI and MORGAN
+
+This experiment imputes the untyped fictional grandmother Elena Popescu in the Olt family with **GIGI 1.06.1**, using inheritance vectors sampled by **MORGAN 3.4 gl_auto**. The 83-observer cohort withholds Elena, her husband and both her parents. The 86-observer cohort adds her husband and her parents. Exactly the same 95-person pedigree, simulated genome realization, marker catalog and array choice for each returning observer apply throughout. The 2,464 markers span 22 autosomes. Six target markers lack a usable comparison genotype.
+
+## Framework, maps and calls
+
+* Each chromosome contains four observed marker islands separated by gaps larger than 0.3 cM. Among 88 islands, 87 have end-to-end spans below 0.3 cM. The narrowest spans 0.081786 cM and the widest 0.484347 cM. The GIGI manual recommends avoiding excessively dense framework SNPs and gives one SNP per 0.3 cM as an example. This experiment uses **one common framework SNP per island**, 88 in total. It chooses the SNP maximizing the number of typed people times expected heterozygosity, 2p(1−p), estimated from the shared 83 observers. Ties go to the earliest catalog marker. This yields identical framework markers in both arms and both runs.
+* MORGAN samples the framework with the complete biological pedigree and the framework genotypes of observed relatives only. GIGI uses frozen observed dosages on the dense panel, including the framework markers. Those markers condition inheritance and their target estimates are in-sample with respect to the framework. The target genotype is withheld at every marker. A numeric ID map preserves pedigree order. Parental roles supply parental sex codes. Other individuals have unknown sex. All transmissions use one sex-averaged autosomal map.
+* Both programs use the simulator's Haldane map, one cM per million base pairs within each chromosome, relative to the first catalog locus. The script verifies every interval against the frozen simulator recombination fractions. All-locus founder priors are fixed at 0.5 for each allele. The input codings are allele 1 for the reference and allele 2 for the alternate. A missing genotype is 0 0, including both alleles for Elena throughout. Allele frequencies use a neutral fixed prior without access to founder truth.
+* Each independent MORGAN run uses 100 burn-in scans and 3,000 scored scans. The primary chain retains every 30th scan (100 inheritance vectors per chromosome and cohort). The second chain changes the two MORGAN seeds and retains every third scan (1,000 vectors). GIGI uses the same chromosome-specific seed in both arms and chains. Every panel has its actual saved seeds and all generated input hashes. The retained draws are autocorrelated. A third GIGI pass selects every tenth stored realization of chain two, yielding its 100 samples at the identical scored iterations used for chain one. This allows a matched comparison of the two seeds at 100 draws and of the two depths on chain two. GIGI uses the same fixed seed to interpolate dense-site inheritance for both depths. It runs this interpolation afresh for each invocation. The larger sample came in response to sparse consistency at the blinded pilot stage.
+* The target's raw GIGI genotype probabilities are ordered P(ref/ref), P(ref/alt), P(alt/alt). Full calls use maximum reported genotype probability ≥0.90. At remaining sites, a one-copy claim requires probability ≥0.90 that the target carries its nominated allele. If zero inheritance vectors fit a marker's observed relatives, GIGI emits all-zero probabilities and this study abstains. No other model fills those cases. The target-only archive preserves all zero-support rows, the three raw GPs and the compatible-vector count per marker. The score report splits sites with 0, 1–9 or ≥10 compatible vectors. A GP of 1 calculated from one surviving vector is sensitive to Monte Carlo sampling.
+* Inference and scoring run as separate commands. The freeze step validates the two binaries’ output, the numeric target row, GP shape and sums, and the observed number of meiosis records per saved vector. The score script verifies all frozen panels, marker order, observed-input hashes and the historical 2,458-site comparison-mask hash before comparing against the union of the withheld target’s two synthetic arrays. The simulation and two fixed chains measure behavior on this specific family. They do not establish calibration or clinical accuracy.
+
+## Programs and acknowledgment
+
+This simulation used MORGAN 3.4, developed by Elizabeth A. Thompson and colleagues at the University of Washington, and GIGI 1.06.1 by Charles Y. K. Cheung, Elizabeth A. Thompson and Ellen M. Wijsman. The gl_auto release cites E. A. Thompson (2011), “The structure of genetic linkage data: from LIPED to 1M SNPs,” *Human Heredity* **71**, 88–98. GIGI is described by Cheung, Thompson and Wijsman (2013), “GIGI: An approach to effective imputation of dense genotypes on large pedigrees,” *American Journal of Human Genetics* **92**, 504–516. [MORGAN program](https://sites.stat.washington.edu/thompson/Genepi/MORGAN/Morgan.shtml) · [GIGI program and article](https://faculty.washington.edu/wijsman/progdists/gigi/software/GIGI/GIGI.html) · [GIGI manual](https://faculty.washington.edu/wijsman/progdists/gigi/software/GIGI/GIGI_v1_06.1_Documentation.pdf)
+
+The UW page for MORGAN versions published since 2006 requests acknowledgment in publications, web pages and distributions, citation of the relevant work and a courtesy email to Elizabeth Thompson. GIGI’s source header identifies LGPL-3.0-or-later and states free academic and noncommercial use. The bundled Mersenne Twister implementation has its own attribution terms. This checkpoint contains original integration scripts, synthetic inputs, engine-generated research outputs and provenance. Obtain any external program separately under the terms applicable to your use. [MORGAN terms](https://sites.stat.washington.edu/thompson/Genepi/open_source.shtml) · [GIGI source package](https://faculty.washington.edu/wijsman/progdists/gigi/software/GIGI/GIGI_v1.06.1.zip) · [MORGAN source package](https://faculty.washington.edu/eathomp/Anonftp/PANGAEA/MORGAN/morgan_v34_release.tar.gz)
+
+| Artifact | SHA-256 |
+| --- | --- |
+| UW GIGI 1.06.1 ZIP | ce7a428e9398b3b94a3499010c1c82d77898481797a115cd5083e33bd83e23c8 |
+| UW GIGI 1.06.1 manual PDF | 8aef0e2a5898ab34ca6150bbe7423380dc617472d9ba38e20c29049c1d9b6b70 |
+| UW MORGAN 3.4 December 2017 tarball | 195a84d877413a83de15a20da45d92d2441303b8373b47727ed2e3ab92dc2e6a |
+| UW MORGAN terms page retrieved for this run | 3b8256d74c1d83c134ada676088becc1c9e96c59eac8e94ccd6e2e351da3b355 |
+| Local GIGI executable, GCC 14.2.0, Linux x86-64 | 58239ceecbcb432f611a8afcb2aaf5aeba8d6797507afe9479bef219b6f09b4f |
+| Local gl_auto executable, GCC 14.2.0, Linux x86-64 | e3cbaf963e0640559f700b0d0c4df5f3ddcaaba506418c4b40f085ff212e0be3 |
+
+Both programs used the available unmodified upstream sources. Within GIGI’s source directory, the compiler command was `g++ -O2 -std=gnu++11 -fstack-reuse=none GIGI.cpp -o GIGI`. GCC’s normal optimized stack reuse corrupted GIGI’s probability/consistency output filenames. Disabling stack reuse restored the documented names. Within a fresh MORGAN tree, the command was `make morgan.gcc CFLAGS='-fcommon -std=gnu99 -Wno-error=incompatible-pointer-types -Wno-error=implicit-function-declaration -Wno-error=int-conversion'`. MORGAN 3.4 uses the `output extra file` directive for meiosis indicators. gl_auto reports the expected no-proband-gametes warning for this all-meioses invocation.
+
+The compact repository copy keeps the target-only predictions, input designs with their per-file hashes and freeze receipts including engine/output hashes. Full engine-generated all-person matrices, raw inheritance vectors and generated dosage inputs are held in the local study checkpoint and can be regenerated from the compact copy.
+
+## Replay
+
+From a Dacia checkout, set `OLT_FIXTURE=fixtures/synthetic/olt`, `GIGI_STUDY=experiments/linked-family-comparison/olt/gigi` and `MULTILOCUS_PREPARE=experiments/linked-family-comparison/olt/multilocus/prepare.py`. Set `SCRATCH` to a **new** working directory and supply both independently obtained executables. The wrapper accepts `--gl-auto` and `--gigi` or the `GL_AUTO_BINARY` and `GIGI_BINARY` environment variables. This example runs both chains, recomputes the alternate 100-draw posterior, then scores the frozen panels. The first command recreates the 83/86 observed dosage panels from the published synthetic relatives. Prefix Python commands with `PYTHONDONTWRITEBYTECODE=1` if you need to leave source directories untouched.
+
+```sh
+python "$MULTILOCUS_PREPARE" "$OLT_FIXTURE" "$SCRATCH/observed"
+python "$GIGI_STUDY/run.py" prepare --fixture "$OLT_FIXTURE" --source "$SCRATCH/observed" --destination "$SCRATCH/study" --chain 1
+python "$GIGI_STUDY/run.py" prepare --fixture "$OLT_FIXTURE" --source "$SCRATCH/observed" --destination "$SCRATCH/study/chain2" --chain 2
+python "$GIGI_STUDY/run.py" run --destination "$SCRATCH/study" --work "$SCRATCH/jobs1" --jobs 4
+python "$GIGI_STUDY/run.py" run --destination "$SCRATCH/study/chain2" --work "$SCRATCH/jobs2" --jobs 4
+python "$GIGI_STUDY/freeze.py" "$SCRATCH/study"
+python "$GIGI_STUDY/freeze.py" "$SCRATCH/study/chain2"
+python "$GIGI_STUDY/sensitivity.py" "$SCRATCH/study" "$SCRATCH/alternate100"
+python "$GIGI_STUDY/score.py" "$OLT_FIXTURE" "$SCRATCH/study"
+```
+
+The saved target predictions and freeze receipts can also be scored directly with `python "$GIGI_STUDY/score.py" "$OLT_FIXTURE" "$GIGI_STUDY"`. Run receipts hash the local executables, logs, IV realizations and all-person GP outputs. Process logs contain machine paths, host and elapsed time. Target prediction hashes and score counts provide stable replay comparisons.

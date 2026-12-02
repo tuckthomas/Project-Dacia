@@ -1,0 +1,12 @@
+[
+  {
+    "seed": 33001,
+    "scorable": 2454,
+    "archived_panels_byte_matched": 0,
+    "comparison_sha256": "0e1e7dfcf0d9fb9d67c25662c0a59624263ada52d8f65049590a6bf4e4628db9",
+    "comparison_mask_sha256": "77eb7e086f46ba9a196da460adecedfa507324d672979bf9f413c43dd6a11aeb",
+    "n_fits": 270,
+    "panel_sha256": "408c4e0a5bc61552398bf6d849172f93998011e08adb799bf1be80bb5097b493",
+    "max_switch_error": 1.9397236927787276e-08
+  }
+]

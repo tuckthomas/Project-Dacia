@@ -1,0 +1,2250 @@
+{
+  "schema_version": 1,
+  "hapi2": {
+    "hapi2_executable_sha256": "3b1da8f5cb2f4e836922c88ba4894c988fd3e6fce2f11a064e6e97c1a4671556",
+    "assembly": "GRCh37/hg19",
+    "marker_catalog_sha256": "349c481ead3ce4616982476507c2ff57a79f6f4616c3665658490c0c5fbeaa88",
+    "marker_count": 2464,
+    "haplotype_slots": [
+      101,
+      102
+    ],
+    "child_ids": [
+      "201",
+      "202",
+      "203",
+      "204",
+      "205",
+      "206",
+      "207",
+      "208",
+      "209"
+    ],
+    "parent_phase_sha256": "4fce20cb1bcbf2090025478983bfcbbd9e73ce324a3ff2112d7e35ec53dd308e",
+    "full_phase_sha256": "a572a817d31789bf353669ebd3962047490066e1ed63a6a0ccb2d72404866ede",
+    "input_sha256": {
+      "bed": "179e87f07e3034326fa70befd2cfed1a1a51485858ff2635bf45583adebda750",
+      "bim": "1e08f341e1436f793edb39037390e27de47fa90161b68f626f3482c841dfbc20",
+      "fam": "d8513df2f8ad2b073e29361a4b0465c2d76df37afb1fdf864b4523009aaa65c2"
+    },
+    "crossover_detection_informative_markers": 5,
+    "crossover_background_informative_markers": 5,
+    "crossover_counts": {
+      "events": 230,
+      "span_at_most_45_marker_steps": 230,
+      "slot_1_events": 112,
+      "slot_0_events": 118
+    },
+    "chromosomes_with_minimum_width_phase_blocks": 17,
+    "chromosomes": [
+      {
+        "chromosome": 1,
+        "phase_segment_start_indices": [
+          0,
+          1
+        ],
+        "blocks_meeting_minimum_index_width": [
+          [
+            1,
+            111
+          ]
+        ],
+        "crossover_filename": "co-101-102.1",
+        "crossover_sha256": "228abbe86a2ce72451a315f29b51b2b041e7bc76ee29954690637ff94b611d8b",
+        "event_summary": {
+          "events": 8,
+          "span_at_most_45_marker_steps": 8,
+          "slot_1_events": 2,
+          "slot_0_events": 6
+        }
+      },
+      {
+        "chromosome": 2,
+        "phase_segment_start_indices": [
+          0,
+          48,
+          50,
+          52,
+          53,
+          55,
+          57,
+          58,
+          59,
+          60,
+          61
+        ],
+        "blocks_meeting_minimum_index_width": [],
+        "crossover_filename": "co-101-102.2",
+        "crossover_sha256": "db7d6174149e602659d0e3cab6408c6c4c42d02898cd1c5376675edac078df3a",
+        "event_summary": {
+          "events": 16,
+          "span_at_most_45_marker_steps": 16,
+          "slot_1_events": 9,
+          "slot_0_events": 7
+        }
+      },
+      {
+        "chromosome": 3,
+        "phase_segment_start_indices": [
+          0,
+          1
+        ],
+        "blocks_meeting_minimum_index_width": [
+          [
+            1,
+            111
+          ]
+        ],
+        "crossover_filename": "co-101-102.3",
+        "crossover_sha256": "8daa896dec566aa3ba739968aa7fced4c5aababbc7d1cbd3f0797c6ebad26ac8",
+        "event_summary": {
+          "events": 14,
+          "span_at_most_45_marker_steps": 14,
+          "slot_0_events": 7,
+          "slot_1_events": 7
+        }
+      },
+      {
+        "chromosome": 4,
+        "phase_segment_start_indices": [
+          1,
+          27,
+          28,
+          29,
+          30,
+          50,
+          52,
+          88,
+          91,
+          92,
+          93,
+          95,
+          96,
+          97,
+          100
+        ],
+        "blocks_meeting_minimum_index_width": [],
+        "crossover_filename": "co-101-102.4",
+        "crossover_sha256": "1f87d8010aef0db5a72c6e309d3acf0ce641bf31c0ab5d5a0622df7242398332",
+        "event_summary": {
+          "events": 13,
+          "span_at_most_45_marker_steps": 13,
+          "slot_0_events": 5,
+          "slot_1_events": 8
+        }
+      },
+      {
+        "chromosome": 5,
+        "phase_segment_start_indices": [
+          0
+        ],
+        "blocks_meeting_minimum_index_width": [
+          [
+            0,
+            111
+          ]
+        ],
+        "crossover_filename": "co-101-102.5",
+        "crossover_sha256": "e03a1c03105cd593bd7e1c5f0051d02614b05b2d731eb527b716726d018309e8",
+        "event_summary": {
+          "events": 16,
+          "span_at_most_45_marker_steps": 16,
+          "slot_0_events": 7,
+          "slot_1_events": 9
+        }
+      },
+      {
+        "chromosome": 6,
+        "phase_segment_start_indices": [
+          0
+        ],
+        "blocks_meeting_minimum_index_width": [
+          [
+            0,
+            111
+          ]
+        ],
+        "crossover_filename": "co-101-102.6",
+        "crossover_sha256": "d66eac101c7a52ef2402951be0cb786b35635c06ce46070167edeba0c7d8d725",
+        "event_summary": {
+          "events": 14,
+          "span_at_most_45_marker_steps": 14,
+          "slot_1_events": 5,
+          "slot_0_events": 9
+        }
+      },
+      {
+        "chromosome": 7,
+        "phase_segment_start_indices": [
+          1,
+          2
+        ],
+        "blocks_meeting_minimum_index_width": [
+          [
+            2,
+            111
+          ]
+        ],
+        "crossover_filename": "co-101-102.7",
+        "crossover_sha256": "ba196258b1d4dccb4730b35ab9cde54cf8427f1077fc727a90f3407c59679dbc",
+        "event_summary": {
+          "events": 11,
+          "span_at_most_45_marker_steps": 11,
+          "slot_1_events": 5,
+          "slot_0_events": 6
+        }
+      },
+      {
+        "chromosome": 8,
+        "phase_segment_start_indices": [
+          1,
+          3
+        ],
+        "blocks_meeting_minimum_index_width": [
+          [
+            3,
+            111
+          ]
+        ],
+        "crossover_filename": "co-101-102.8",
+        "crossover_sha256": "31be3a1c6925946f141d228e3f1f62d8835c5af34a6e1025038028a6f7974413",
+        "event_summary": {
+          "events": 16,
+          "span_at_most_45_marker_steps": 16,
+          "slot_0_events": 8,
+          "slot_1_events": 8
+        }
+      },
+      {
+        "chromosome": 9,
+        "phase_segment_start_indices": [
+          0,
+          1
+        ],
+        "blocks_meeting_minimum_index_width": [
+          [
+            1,
+            111
+          ]
+        ],
+        "crossover_filename": "co-101-102.9",
+        "crossover_sha256": "561dee3d574b7761245c4799ad996ee5bff16f874ffdb7ff3ef0b680f8b60721",
+        "event_summary": {
+          "events": 15,
+          "span_at_most_45_marker_steps": 15,
+          "slot_1_events": 6,
+          "slot_0_events": 9
+        }
+      },
+      {
+        "chromosome": 10,
+        "phase_segment_start_indices": [
+          0
+        ],
+        "blocks_meeting_minimum_index_width": [
+          [
+            0,
+            111
+          ]
+        ],
+        "crossover_filename": "co-101-102.10",
+        "crossover_sha256": "dfbf034736c339399bf69510bde9c3d0df948c0e909a430a5009dff54b9e2915",
+        "event_summary": {
+          "events": 11,
+          "span_at_most_45_marker_steps": 11,
+          "slot_0_events": 8,
+          "slot_1_events": 3
+        }
+      },
+      {
+        "chromosome": 11,
+        "phase_segment_start_indices": [
+          0,
+          5,
+          7,
+          9,
+          10,
+          13,
+          16,
+          17,
+          18,
+          20,
+          21,
+          22,
+          25,
+          26,
+          27,
+          29,
+          54,
+          57
+        ],
+        "blocks_meeting_minimum_index_width": [],
+        "crossover_filename": "co-101-102.11",
+        "crossover_sha256": "bbe4b83bb217c07803c6b0eb5aa6ab39239725818fbb783672542217130c8a45",
+        "event_summary": {
+          "events": 7,
+          "span_at_most_45_marker_steps": 7,
+          "slot_0_events": 3,
+          "slot_1_events": 4
+        }
+      },
+      {
+        "chromosome": 12,
+        "phase_segment_start_indices": [
+          1,
+          2,
+          55,
+          57
+        ],
+        "blocks_meeting_minimum_index_width": [],
+        "crossover_filename": "co-101-102.12",
+        "crossover_sha256": "b04d0edf0f9ecc4ef1ecf9ddf42d2578024509ab9251763880db613e3d1d15df",
+        "event_summary": {
+          "events": 15,
+          "span_at_most_45_marker_steps": 15,
+          "slot_1_events": 8,
+          "slot_0_events": 7
+        }
+      },
+      {
+        "chromosome": 13,
+        "phase_segment_start_indices": [
+          0,
+          2
+        ],
+        "blocks_meeting_minimum_index_width": [
+          [
+            2,
+            111
+          ]
+        ],
+        "crossover_filename": "co-101-102.13",
+        "crossover_sha256": "d3ae1096ab4abf4e85f723c02a2072c0c4c30741326bb724978ff82fdfa16659",
+        "event_summary": {
+          "events": 10,
+          "span_at_most_45_marker_steps": 10,
+          "slot_0_events": 6,
+          "slot_1_events": 4
+        }
+      },
+      {
+        "chromosome": 14,
+        "phase_segment_start_indices": [
+          4,
+          5
+        ],
+        "blocks_meeting_minimum_index_width": [
+          [
+            5,
+            111
+          ]
+        ],
+        "crossover_filename": "co-101-102.14",
+        "crossover_sha256": "115823623247a2ca6e1ef34fdc869c1df85e610e2d4e1607c176f7f00aa7a256",
+        "event_summary": {
+          "events": 9,
+          "span_at_most_45_marker_steps": 9,
+          "slot_0_events": 2,
+          "slot_1_events": 7
+        }
+      },
+      {
+        "chromosome": 15,
+        "phase_segment_start_indices": [
+          0,
+          1
+        ],
+        "blocks_meeting_minimum_index_width": [
+          [
+            1,
+            111
+          ]
+        ],
+        "crossover_filename": "co-101-102.15",
+        "crossover_sha256": "0aa9ef8febfa20e8cc9d018a20c67ca5083f8959286bccdbf32f1bed41a2e829",
+        "event_summary": {
+          "events": 8,
+          "span_at_most_45_marker_steps": 8,
+          "slot_1_events": 3,
+          "slot_0_events": 5
+        }
+      },
+      {
+        "chromosome": 16,
+        "phase_segment_start_indices": [
+          0,
+          28,
+          29,
+          30
+        ],
+        "blocks_meeting_minimum_index_width": [],
+        "crossover_filename": "co-101-102.16",
+        "crossover_sha256": "2a922a2a61d76f4fa82df50bd578b1ef5c122e7fb0aee93ffdbe7c2cba80e281",
+        "event_summary": {
+          "events": 9,
+          "span_at_most_45_marker_steps": 9,
+          "slot_1_events": 3,
+          "slot_0_events": 6
+        }
+      },
+      {
+        "chromosome": 17,
+        "phase_segment_start_indices": [
+          0
+        ],
+        "blocks_meeting_minimum_index_width": [
+          [
+            0,
+            111
+          ]
+        ],
+        "crossover_filename": "co-101-102.17",
+        "crossover_sha256": "f77ca09b8a6325d0c6c9823070c8e870e9dd658495ab8025ee82263040cf66f4",
+        "event_summary": {
+          "events": 11,
+          "span_at_most_45_marker_steps": 11,
+          "slot_0_events": 3,
+          "slot_1_events": 8
+        }
+      },
+      {
+        "chromosome": 18,
+        "phase_segment_start_indices": [
+          0,
+          3
+        ],
+        "blocks_meeting_minimum_index_width": [
+          [
+            3,
+            111
+          ]
+        ],
+        "crossover_filename": "co-101-102.18",
+        "crossover_sha256": "9bebc35395d6fc70d9a4c3b29d0146930bc21e5c6a8f105d3201715978aa570f",
+        "event_summary": {
+          "events": 6,
+          "span_at_most_45_marker_steps": 6,
+          "slot_1_events": 3,
+          "slot_0_events": 3
+        }
+      },
+      {
+        "chromosome": 19,
+        "phase_segment_start_indices": [
+          0,
+          1
+        ],
+        "blocks_meeting_minimum_index_width": [
+          [
+            1,
+            111
+          ]
+        ],
+        "crossover_filename": "co-101-102.19",
+        "crossover_sha256": "7c3ef392c75cdd15eab86259afc4a8b0a09ceb5518fdfbe34ab3549d6493990a",
+        "event_summary": {
+          "events": 6,
+          "span_at_most_45_marker_steps": 6,
+          "slot_1_events": 4,
+          "slot_0_events": 2
+        }
+      },
+      {
+        "chromosome": 20,
+        "phase_segment_start_indices": [
+          3
+        ],
+        "blocks_meeting_minimum_index_width": [
+          [
+            3,
+            111
+          ]
+        ],
+        "crossover_filename": "co-101-102.20",
+        "crossover_sha256": "2919561cefcfd2fba5c093f3f30eb6cdd9b9760d8b741d34344f0af5514091a7",
+        "event_summary": {
+          "events": 5,
+          "span_at_most_45_marker_steps": 5,
+          "slot_0_events": 4,
+          "slot_1_events": 1
+        }
+      },
+      {
+        "chromosome": 21,
+        "phase_segment_start_indices": [
+          0,
+          3
+        ],
+        "blocks_meeting_minimum_index_width": [
+          [
+            3,
+            111
+          ]
+        ],
+        "crossover_filename": "co-101-102.21",
+        "crossover_sha256": "4f090e9e603dc9471a6f6cad28dbe17fdffbe04229505ff52e6ef41ed88b1c48",
+        "event_summary": {
+          "events": 4,
+          "span_at_most_45_marker_steps": 4,
+          "slot_0_events": 3,
+          "slot_1_events": 1
+        }
+      },
+      {
+        "chromosome": 22,
+        "phase_segment_start_indices": [
+          2,
+          4
+        ],
+        "blocks_meeting_minimum_index_width": [
+          [
+            4,
+            110
+          ]
+        ],
+        "crossover_filename": "co-101-102.22",
+        "crossover_sha256": "151a876929d8679d3ae5d4bc741fda98ae1d32f033d1c1f44fa223d141931fcc",
+        "event_summary": {
+          "events": 6,
+          "span_at_most_45_marker_steps": 6,
+          "slot_0_events": 2,
+          "slot_1_events": 4
+        }
+      }
+    ],
+    "parent_phase_artifact": {
+      "file": "hapi2-parent-phase.json.gz",
+      "sha256_uncompressed": "4fce20cb1bcbf2090025478983bfcbbd9e73ce324a3ff2112d7e35ec53dd308e"
+    }
+  },
+  "hapi2_source_revisions": {
+    "hapi2": "9571f3e7b7d8a8245cac7f53c8231e63132d377b",
+    "genetio": "5a099c2dd4c4df0177676e1a19315d8ce43c3edb"
+  },
+  "recap": {
+    "revision": "a8b0807c3c19f1c6c505154c3ac9cc47d382e7d6",
+    "unmodified_sha256": "78f27ffee49b740445eae0f3a9ce29d6d4fab42fcc9ceb866bf0ef2bdacb068b",
+    "license_sha256": "85af80107611faecacc940362f8fc1777329b70ad29dc184bcf4b64de36d4a1d",
+    "private_empty_compatibility_sha256": "e82a80269367b3440ad0cc4dcb5e675e5018b2aaba44459eb5f32b7100d66512"
+  },
+  "detector": {
+    "marker_count": 2464,
+    "fixture_files": {
+      "markers.tsv": "349c481ead3ce4616982476507c2ff57a79f6f4616c3665658490c0c5fbeaa88",
+      "manifest.json": "048cd1d9766ff2281ee8c0eb962fbd23ca1c2054178a2bb167962dabb71cf0cb",
+      "pedigree.json": "9069e75557fc6e4459b98bfdcf68e8e6b4362af711cc9233ae2d243c1de31f0c"
+    },
+    "hapi2_phase_sha256": "4fce20cb1bcbf2090025478983bfcbbd9e73ce324a3ff2112d7e35ec53dd308e",
+    "ibdseq_sha256": "6b750f46f5557e8c5e2f612449d34510c14392d427632ee850de5e96e5d0c2e1",
+    "island_count": 88,
+    "max_within_island_span_cm": 0.484347,
+    "island_sizes": [
+      28
+    ],
+    "map_hashes": {
+      "male.map": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063",
+      "catalog.tsv": "646f6b7a55a82f487d14ba41e49ddeaf9a90b8227b501c281477650f557f4feb",
+      "sex_average.map": "2108f11d2f8cd1c5fb9147d98be1e134298e3b01a5fe653635971917a35166a9",
+      "female.map": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063"
+    },
+    "arm_results": {
+      "rich_extended": {
+        "cohort_observed": 83,
+        "detector_observed_assays": 37,
+        "eligible_donors": 14,
+        "unrelated_controls": 23,
+        "slot_full_calls": {
+          "101": 1983,
+          "102": 1972
+        },
+        "variants": {
+          "default": {
+            "all_detector_segments": 0,
+            "slot_to_eligible": 0,
+            "slot_to_negative_control": 0,
+            "eligible_over_6cm": 0,
+            "eligible_over_9cm": 0,
+            "eligible_spanning_gaps": 0,
+            "eligible_with_parent_ambiguity_sites": 0,
+            "control_over_9cm": 0,
+            "feather_rows": 0,
+            "filtered_R2": 2001,
+            "input_vcf_sha256": "9992458da522da3627c779c18ffc81baabed90b78026432ce7c5156ff33a19a9",
+            "raw_ibdseq_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "gap_supported": {
+            "all_detector_segments": 0,
+            "slot_to_eligible": 0,
+            "slot_to_negative_control": 0,
+            "eligible_over_6cm": 0,
+            "eligible_over_9cm": 0,
+            "eligible_spanning_gaps": 0,
+            "eligible_with_parent_ambiguity_sites": 0,
+            "control_over_9cm": 0,
+            "feather_rows": 0,
+            "filtered_R2": 1360,
+            "input_vcf_sha256": "ecd9ada14ae72598fce98baccdd1f1d5a188248c28cdbe7d80fb75cfc188413d",
+            "raw_ibdseq_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "no_ld_thinning": {
+            "all_detector_segments": 804,
+            "slot_to_eligible": 79,
+            "slot_to_negative_control": 0,
+            "eligible_over_6cm": 79,
+            "eligible_over_9cm": 79,
+            "eligible_spanning_gaps": 79,
+            "eligible_with_parent_ambiguity_sites": 24,
+            "control_over_9cm": 0,
+            "feather_rows": 79,
+            "filtered_R2": 0,
+            "input_vcf_sha256": "9992458da522da3627c779c18ffc81baabed90b78026432ce7c5156ff33a19a9",
+            "raw_ibdseq_output_sha256": "902b7783a4041793fafc58ee8e4a84674984b084257c9d0a5ae32726113a0212"
+          }
+        }
+      },
+      "best_case": {
+        "cohort_observed": 86,
+        "detector_observed_assays": 39,
+        "eligible_donors": 16,
+        "unrelated_controls": 23,
+        "slot_full_calls": {
+          "101": 1983,
+          "102": 1972
+        },
+        "variants": {
+          "default": {
+            "all_detector_segments": 0,
+            "slot_to_eligible": 0,
+            "slot_to_negative_control": 0,
+            "eligible_over_6cm": 0,
+            "eligible_over_9cm": 0,
+            "eligible_spanning_gaps": 0,
+            "eligible_with_parent_ambiguity_sites": 0,
+            "control_over_9cm": 0,
+            "feather_rows": 0,
+            "filtered_R2": 1959,
+            "input_vcf_sha256": "a1ec9e3a20a79529ab8a452a4436896c5a8b194acaf209b87bc37d1043a63c02",
+            "raw_ibdseq_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "gap_supported": {
+            "all_detector_segments": 0,
+            "slot_to_eligible": 0,
+            "slot_to_negative_control": 0,
+            "eligible_over_6cm": 0,
+            "eligible_over_9cm": 0,
+            "eligible_spanning_gaps": 0,
+            "eligible_with_parent_ambiguity_sites": 0,
+            "control_over_9cm": 0,
+            "feather_rows": 0,
+            "filtered_R2": 1317,
+            "input_vcf_sha256": "08d49d71da3cfd3d00c44c543535f838d42458880c2f5fd2b9d3c50bfe327bef",
+            "raw_ibdseq_output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "no_ld_thinning": {
+            "all_detector_segments": 991,
+            "slot_to_eligible": 94,
+            "slot_to_negative_control": 0,
+            "eligible_over_6cm": 94,
+            "eligible_over_9cm": 94,
+            "eligible_spanning_gaps": 94,
+            "eligible_with_parent_ambiguity_sites": 29,
+            "control_over_9cm": 0,
+            "feather_rows": 94,
+            "filtered_R2": 0,
+            "input_vcf_sha256": "a1ec9e3a20a79529ab8a452a4436896c5a8b194acaf209b87bc37d1043a63c02",
+            "raw_ibdseq_output_sha256": "5b8cc7ceec1b25e78ee1b23ffe806db38b22cb3411a5e40ce5769e94ded9cd39"
+          }
+        }
+      }
+    },
+    "interisland_gaps": {
+      "n": 66,
+      "minimum_cM": 8.231763,
+      "maximum_cM": 78.018196
+    }
+  },
+  "python_dependencies": [
+    "contourpy==1.4.0",
+    "cycler==0.12.1",
+    "fonttools==4.69.1",
+    "kiwisolver==1.5.1",
+    "matplotlib==3.11.2",
+    "numpy==2.2.6",
+    "packaging==26.4",
+    "pandas==2.2.3",
+    "pillow==13.0.0",
+    "piso==1.3.0",
+    "pyarrow==26.0.1",
+    "pyparsing==3.3.3",
+    "pysam==0.24.1",
+    "python-dateutil==4.0.0",
+    "pytz==2026.6",
+    "staircase==2.8.0",
+    "typing_extensions==4.16.0",
+    "tzdata==2026.6"
+  ],
+  "python_wheel_sha256": {
+    "contourpy-1.4.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "875f42444c9cf48d56f724f2637e60d0f73b3b12c9041e1484580a233edf9591",
+    "cycler-0.12.1-py3-none-any.whl": "85cef7cff222d8644161529808465972e51340599459b8ac3ccbac5a854e0d30",
+    "fonttools-4.69.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "b5d90b9fac1989a85661c3e4b2a9d482f98b62b7fdc817178f117a26e7329118",
+    "kiwisolver-1.5.1-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "34633ecf50d16187ab8e5528b7a2530f2feb4e23f300db4672538b51cfc5cd38",
+    "matplotlib-3.11.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "df4f7784aca81a94f254c0a2767d592ee25f407e488f5fa7203e51093fb6ca27",
+    "numpy-2.2.6-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "fd83c01228a688733f1ded5201c678f0c53ecc1006ffbc404db9f7a899ac6249",
+    "packaging-26.4-py3-none-any.whl": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2",
+    "pandas-2.2.3-cp312-cp312-manylinux_2_17_x86_64.manylinux2014_x86_64.whl": "fffb8ae78d8af97f849404f21411c95062db1496aeb3e56f146f0355c9989319",
+    "pillow-13.0.0-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca",
+    "piso-1.3.0-py3-none-any.whl": "d909bb5511a07e1412490f188e80c5a3e203005474b3b73d41914e3776fa90c1",
+    "pyarrow-26.0.1-cp312-cp312-manylinux_2_28_x86_64.whl": "c718bf97a92a6dea97fd1062c3b9f9e2e83cb9cc926e752289fa4ffff41738f9",
+    "pyparsing-3.3.3-py3-none-any.whl": "ece8c00a69cf01b45d0b1dedabb469c90d8caf996d4fda40f147627a122849a4",
+    "pysam-0.24.1-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl": "06eabdc8f7c3894b73d2c4365ea6197d6ba5308e203dd2887b5df635fe6e249b",
+    "python_dateutil-4.0.0-py3-none-any.whl": "a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c",
+    "pytz-2026.6-py2.py3-none-any.whl": "7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3",
+    "staircase-2.8.0-py3-none-any.whl": "848653b1381e2b7059d92b2a47bd05c6eb8b198c435167de67cf57af6c50d194",
+    "typing_extensions-4.16.0-py3-none-any.whl": "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8",
+    "tzdata-2026.6-py2.py3-none-any.whl": "0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec"
+  },
+  "runs": {
+    "unmodified/best_case/default": {
+      "scenario": "best_case",
+      "evidence_variant": "default",
+      "revision": "a8b0807c3c19f1c6c505154c3ac9cc47d382e7d6",
+      "software_sha256": "78f27ffee49b740445eae0f3a9ce29d6d4fab42fcc9ceb866bf0ef2bdacb068b",
+      "license_sha256": "85af80107611faecacc940362f8fc1777329b70ad29dc184bcf4b64de36d4a1d",
+      "status": "engine_error",
+      "exit_code": 1,
+      "elapsed_seconds": 5.298,
+      "raw_output_sha256": null,
+      "map_sha256": {
+        "sex_averaged_cm": "2108f11d2f8cd1c5fb9147d98be1e134298e3b01a5fe653635971917a35166a9",
+        "male_morgans": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063",
+        "female_morgans": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063"
+      },
+      "observed_candidate_segment_count": 0,
+      "neutral_sex_maps": true,
+      "input_files": [
+        {
+          "chromosome": 1,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 2,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 3,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 4,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 5,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 6,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 7,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 8,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 9,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 10,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 11,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 12,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 13,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 14,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 15,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 16,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 17,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 18,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 19,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 20,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 21,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 22,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        }
+      ],
+      "detector_summary_sha256": "cd30b311e47e796c118310d233e1fdf48763babe30d951480c9c3694d1253f73",
+      "stderr_sha256": "82a93b43f5ceafaac5d4e6f476b943fe43389ebcb38a9cd74f34d299e1f59c68",
+      "error": "ValueError: No objects to concatenate"
+    },
+    "unmodified/best_case/gap_supported": {
+      "scenario": "best_case",
+      "evidence_variant": "gap_supported",
+      "revision": "a8b0807c3c19f1c6c505154c3ac9cc47d382e7d6",
+      "software_sha256": "78f27ffee49b740445eae0f3a9ce29d6d4fab42fcc9ceb866bf0ef2bdacb068b",
+      "license_sha256": "85af80107611faecacc940362f8fc1777329b70ad29dc184bcf4b64de36d4a1d",
+      "status": "engine_error",
+      "exit_code": 1,
+      "elapsed_seconds": 3.812,
+      "raw_output_sha256": null,
+      "map_sha256": {
+        "sex_averaged_cm": "2108f11d2f8cd1c5fb9147d98be1e134298e3b01a5fe653635971917a35166a9",
+        "male_morgans": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063",
+        "female_morgans": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063"
+      },
+      "observed_candidate_segment_count": 0,
+      "neutral_sex_maps": true,
+      "input_files": [
+        {
+          "chromosome": 1,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 2,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 3,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 4,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 5,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 6,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 7,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 8,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 9,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 10,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 11,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 12,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 13,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 14,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 15,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 16,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 17,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 18,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 19,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 20,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 21,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 22,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        }
+      ],
+      "detector_summary_sha256": "cd30b311e47e796c118310d233e1fdf48763babe30d951480c9c3694d1253f73",
+      "stderr_sha256": "e9572045fedafa4112171364617ea9845318ce0cdc140f500718cfc20626775e",
+      "error": "ValueError: No objects to concatenate"
+    },
+    "unmodified/best_case/no_ld_thinning": {
+      "scenario": "best_case",
+      "evidence_variant": "no_ld_thinning",
+      "revision": "a8b0807c3c19f1c6c505154c3ac9cc47d382e7d6",
+      "software_sha256": "78f27ffee49b740445eae0f3a9ce29d6d4fab42fcc9ceb866bf0ef2bdacb068b",
+      "license_sha256": "85af80107611faecacc940362f8fc1777329b70ad29dc184bcf4b64de36d4a1d",
+      "status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 6.123,
+      "raw_output_sha256": "99d2469eac8e42169b6fc06f52b6de99edd26201f259955b38100847891539aa",
+      "map_sha256": {
+        "sex_averaged_cm": "2108f11d2f8cd1c5fb9147d98be1e134298e3b01a5fe653635971917a35166a9",
+        "male_morgans": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063",
+        "female_morgans": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063"
+      },
+      "observed_candidate_segment_count": 94,
+      "neutral_sex_maps": true,
+      "input_files": [
+        {
+          "chromosome": 1,
+          "segment_count": 3,
+          "sha256": "4930ec6847d11c798c66114828063e2d39e4d55b07abbb746924ff735b4bc58a"
+        },
+        {
+          "chromosome": 2,
+          "segment_count": 3,
+          "sha256": "c2921e04811de32db58b5a7bb48bd9aac52b44748bd16ab3bdcc8fac55866f96"
+        },
+        {
+          "chromosome": 3,
+          "segment_count": 2,
+          "sha256": "c86c46dd6061af39c996444012ac747275534b91be6d0696cdf5eca4c47937bd"
+        },
+        {
+          "chromosome": 4,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 5,
+          "segment_count": 2,
+          "sha256": "595b82e2ed7925f862963a8835379143ebd1bd0677d23a4088783f6fc922fd66"
+        },
+        {
+          "chromosome": 6,
+          "segment_count": 3,
+          "sha256": "dc87d254f8fde63b048a8c7e9ece1094f7ff464e595dacfa1fecb86c8b573a05"
+        },
+        {
+          "chromosome": 7,
+          "segment_count": 3,
+          "sha256": "aeeb3fac1b7b79512bd084c647865927642ca7d64bc61ea226a1a86892cc5564"
+        },
+        {
+          "chromosome": 8,
+          "segment_count": 5,
+          "sha256": "a06112f2a3e3b06ae34e36f81376eda6d39d1f48b2f9de294ce0f99694e7f1c3"
+        },
+        {
+          "chromosome": 9,
+          "segment_count": 4,
+          "sha256": "ea6238cf4b75c1a65012e8c093c158309d2e75b9c5e62073148100026e68713c"
+        },
+        {
+          "chromosome": 10,
+          "segment_count": 7,
+          "sha256": "a6d0a67b91f969ce2a1e160276c5bab34b9e6eaada434208feac3d18c4f10423"
+        },
+        {
+          "chromosome": 11,
+          "segment_count": 2,
+          "sha256": "fdc510ae8919ffdced90c43da55a492c95c0242c9cdaef8cd3a82fe4fab0cb1e"
+        },
+        {
+          "chromosome": 12,
+          "segment_count": 4,
+          "sha256": "6eac5755bc0a74a5f42028c581f28dac0ddc50f48b84f5684e902133750cdd54"
+        },
+        {
+          "chromosome": 13,
+          "segment_count": 7,
+          "sha256": "0e45e15a6c9ff0f80f6c637a1d1155ac7c3a7da73bdb4a20212335e20195d550"
+        },
+        {
+          "chromosome": 14,
+          "segment_count": 6,
+          "sha256": "8c3cccd557377b58389f1f00c971a2db9ccea6cc339c7c27dcddffb3f40d6275"
+        },
+        {
+          "chromosome": 15,
+          "segment_count": 6,
+          "sha256": "540f78a2f32d88e3ac892c1758d9970b7223b3d5c894183e121aee62367c79ac"
+        },
+        {
+          "chromosome": 16,
+          "segment_count": 5,
+          "sha256": "c3eaf483b12ac8caa490452147d95893078bc2e52de1e18e02caf0c28caa163f"
+        },
+        {
+          "chromosome": 17,
+          "segment_count": 8,
+          "sha256": "06403f013bbb28e3cd50c661c31fad225a4c4e9c80235629adcb9cecde3a0ca9"
+        },
+        {
+          "chromosome": 18,
+          "segment_count": 4,
+          "sha256": "0df9d7dd776b276f51ef7b15bbb44f2abf162fa25244e8c03d19d5343a8995fd"
+        },
+        {
+          "chromosome": 19,
+          "segment_count": 5,
+          "sha256": "da6339954972f68a85f20cbc23dd24962e5343d5ded5f690145424a8f2f09445"
+        },
+        {
+          "chromosome": 20,
+          "segment_count": 6,
+          "sha256": "669b496f9635a26fc6763ee142c575a293ab09479fcc422364a459ca2491758f"
+        },
+        {
+          "chromosome": 21,
+          "segment_count": 3,
+          "sha256": "55717127e8f44b26dfe77c5e6c8f8a3e0b76275e30c674cf334471c720641823"
+        },
+        {
+          "chromosome": 22,
+          "segment_count": 6,
+          "sha256": "832abd9a57598ea5d068de5a476a9a3024d8622eefab9d360089e5cdacf23b01"
+        }
+      ],
+      "detector_summary_sha256": "6ba6ef8bc9cf9106460928a49114e49d96b8987bfb898a58fda0d3172370bc6a",
+      "stderr_sha256": "a5b331a5d61689d5b9a3d565ce52b27cfb5adef54368734a8c3014f1644284cc",
+      "vcf_artifact": {
+        "file": "best_case-no-ld.vcf.txt.gz",
+        "sha256_uncompressed": "99d2469eac8e42169b6fc06f52b6de99edd26201f259955b38100847891539aa"
+      },
+      "site_provenance_artifact": {
+        "file": "best_case-source-mask.csv.gz",
+        "sha256_uncompressed": "b94949fb9c4adb3b25ca491152da0bd89b307a537ec675bb97c6aa38990ada5e"
+      },
+      "donor_diagnostics_artifact": {
+        "file": "best_case-donor-candidates.tsv.gz",
+        "sha256_uncompressed": "8bb8b44496ff28ee3e4967e1e5299bce72220ccefed968df1ce46baac9c7101e"
+      },
+      "upstream_orientation_intervals": [
+        {
+          "chromosome": 1,
+          "start_index": 1,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 101
+        },
+        {
+          "chromosome": 3,
+          "start_index": 1,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 101
+        },
+        {
+          "chromosome": 6,
+          "start_index": 0,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 101
+        },
+        {
+          "chromosome": 7,
+          "start_index": 2,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 101
+        },
+        {
+          "chromosome": 9,
+          "start_index": 1,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 102
+        },
+        {
+          "chromosome": 10,
+          "start_index": 0,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 101
+        },
+        {
+          "chromosome": 13,
+          "start_index": 2,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 101
+        },
+        {
+          "chromosome": 14,
+          "start_index": 5,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 102
+        },
+        {
+          "chromosome": 15,
+          "start_index": 1,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 102
+        },
+        {
+          "chromosome": 17,
+          "start_index": 0,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 101
+        },
+        {
+          "chromosome": 18,
+          "start_index": 3,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 101
+        },
+        {
+          "chromosome": 19,
+          "start_index": 1,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 101
+        },
+        {
+          "chromosome": 20,
+          "start_index": 3,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 102
+        },
+        {
+          "chromosome": 22,
+          "start_index": 4,
+          "end_index_inclusive": 110,
+          "nominal_maternal_slot": 101
+        }
+      ]
+    },
+    "unmodified/rich_extended/default": {
+      "scenario": "rich_extended",
+      "evidence_variant": "default",
+      "revision": "a8b0807c3c19f1c6c505154c3ac9cc47d382e7d6",
+      "software_sha256": "78f27ffee49b740445eae0f3a9ce29d6d4fab42fcc9ceb866bf0ef2bdacb068b",
+      "license_sha256": "85af80107611faecacc940362f8fc1777329b70ad29dc184bcf4b64de36d4a1d",
+      "status": "engine_error",
+      "exit_code": 1,
+      "elapsed_seconds": 5.238,
+      "raw_output_sha256": null,
+      "map_sha256": {
+        "sex_averaged_cm": "2108f11d2f8cd1c5fb9147d98be1e134298e3b01a5fe653635971917a35166a9",
+        "male_morgans": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063",
+        "female_morgans": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063"
+      },
+      "observed_candidate_segment_count": 0,
+      "neutral_sex_maps": true,
+      "input_files": [
+        {
+          "chromosome": 1,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 2,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 3,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 4,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 5,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 6,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 7,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 8,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 9,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 10,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 11,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 12,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 13,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 14,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 15,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 16,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 17,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 18,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 19,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 20,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 21,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 22,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        }
+      ],
+      "detector_summary_sha256": "cd30b311e47e796c118310d233e1fdf48763babe30d951480c9c3694d1253f73",
+      "stderr_sha256": "b186b67b2a64c5e4ecbfd5633dfa73f97fe6e4fe007bbea1eb997d431439b7e1",
+      "error": "ValueError: No objects to concatenate"
+    },
+    "unmodified/rich_extended/gap_supported": {
+      "scenario": "rich_extended",
+      "evidence_variant": "gap_supported",
+      "revision": "a8b0807c3c19f1c6c505154c3ac9cc47d382e7d6",
+      "software_sha256": "78f27ffee49b740445eae0f3a9ce29d6d4fab42fcc9ceb866bf0ef2bdacb068b",
+      "license_sha256": "85af80107611faecacc940362f8fc1777329b70ad29dc184bcf4b64de36d4a1d",
+      "status": "engine_error",
+      "exit_code": 1,
+      "elapsed_seconds": 3.698,
+      "raw_output_sha256": null,
+      "map_sha256": {
+        "sex_averaged_cm": "2108f11d2f8cd1c5fb9147d98be1e134298e3b01a5fe653635971917a35166a9",
+        "male_morgans": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063",
+        "female_morgans": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063"
+      },
+      "observed_candidate_segment_count": 0,
+      "neutral_sex_maps": true,
+      "input_files": [
+        {
+          "chromosome": 1,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 2,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 3,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 4,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 5,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 6,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 7,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 8,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 9,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 10,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 11,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 12,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 13,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 14,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 15,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 16,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 17,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 18,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 19,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 20,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 21,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 22,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        }
+      ],
+      "detector_summary_sha256": "cd30b311e47e796c118310d233e1fdf48763babe30d951480c9c3694d1253f73",
+      "stderr_sha256": "84140cb2e23e1d0642ea4016a7215180d9c95b84eecee8c386cd3a5a4a26b7e9",
+      "error": "ValueError: No objects to concatenate"
+    },
+    "unmodified/rich_extended/no_ld_thinning": {
+      "scenario": "rich_extended",
+      "evidence_variant": "no_ld_thinning",
+      "revision": "a8b0807c3c19f1c6c505154c3ac9cc47d382e7d6",
+      "software_sha256": "78f27ffee49b740445eae0f3a9ce29d6d4fab42fcc9ceb866bf0ef2bdacb068b",
+      "license_sha256": "85af80107611faecacc940362f8fc1777329b70ad29dc184bcf4b64de36d4a1d",
+      "status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 9.42,
+      "raw_output_sha256": "5ecb721bd14e7a7a49d69ef78bfdb8564ad66fc1223e943376106af625e10973",
+      "map_sha256": {
+        "sex_averaged_cm": "2108f11d2f8cd1c5fb9147d98be1e134298e3b01a5fe653635971917a35166a9",
+        "male_morgans": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063",
+        "female_morgans": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063"
+      },
+      "observed_candidate_segment_count": 79,
+      "neutral_sex_maps": true,
+      "input_files": [
+        {
+          "chromosome": 1,
+          "segment_count": 2,
+          "sha256": "d203eefe098a05bc1f70b6ef8a6783474923729d47020bf4d3c6fde87f45798d"
+        },
+        {
+          "chromosome": 2,
+          "segment_count": 2,
+          "sha256": "a9e9919dc9c29b231fecd462619f63ab5c9109401f98b5362d5e1a7aa90634c8"
+        },
+        {
+          "chromosome": 3,
+          "segment_count": 2,
+          "sha256": "c86c46dd6061af39c996444012ac747275534b91be6d0696cdf5eca4c47937bd"
+        },
+        {
+          "chromosome": 4,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 5,
+          "segment_count": 2,
+          "sha256": "a9f1aed04c6e110ad986a28284e20493f2850a0b35526672d4a9148cae34af8c"
+        },
+        {
+          "chromosome": 6,
+          "segment_count": 3,
+          "sha256": "0536465f043ec069821c64e9d3f64f62fd1f7b75a64bd71722e19ade4c90c311"
+        },
+        {
+          "chromosome": 7,
+          "segment_count": 3,
+          "sha256": "aeeb3fac1b7b79512bd084c647865927642ca7d64bc61ea226a1a86892cc5564"
+        },
+        {
+          "chromosome": 8,
+          "segment_count": 4,
+          "sha256": "a48be0502856f4870eca009286cb3aa4e299854347dc90d1ecbc4ca0d0820237"
+        },
+        {
+          "chromosome": 9,
+          "segment_count": 3,
+          "sha256": "c176732e820b95f2654a483a337cbbb289a88ccad9a6157cb930963d430fd374"
+        },
+        {
+          "chromosome": 10,
+          "segment_count": 6,
+          "sha256": "2d6724ee83424ce918213043fd3934f87f441efbc52bc4aa38d07bad4f7a5bc6"
+        },
+        {
+          "chromosome": 11,
+          "segment_count": 2,
+          "sha256": "fdc510ae8919ffdced90c43da55a492c95c0242c9cdaef8cd3a82fe4fab0cb1e"
+        },
+        {
+          "chromosome": 12,
+          "segment_count": 3,
+          "sha256": "e26987c96c508e1c23df6abdd926078b1e2872f7bae474810624f8ec00e58316"
+        },
+        {
+          "chromosome": 13,
+          "segment_count": 6,
+          "sha256": "b82b3346b8bbc010dc10c67cf7eae152b1f30761285c149b6eb310123d977a11"
+        },
+        {
+          "chromosome": 14,
+          "segment_count": 5,
+          "sha256": "549a050b97cbc78ad04e5f1616d5741433f2f809dfdc085c7099087a947f9162"
+        },
+        {
+          "chromosome": 15,
+          "segment_count": 6,
+          "sha256": "9f8a759747b522f5d41ea15642660a3c44668fe468665aa735e8aa98a7d093be"
+        },
+        {
+          "chromosome": 16,
+          "segment_count": 5,
+          "sha256": "ca71f0f9614a9edb238c43896ed396d1ef64f2bc4b5dacbee0001e9a4ae54474"
+        },
+        {
+          "chromosome": 17,
+          "segment_count": 6,
+          "sha256": "7dfebf6d86371e81a99201ddde10e3f9b55d2042c1459ee55c2cc82d45a44762"
+        },
+        {
+          "chromosome": 18,
+          "segment_count": 3,
+          "sha256": "50b4937de6eb0b8b0a79181805f1dddd5235e34a5cbaf8ebaa2587695e809cdb"
+        },
+        {
+          "chromosome": 19,
+          "segment_count": 4,
+          "sha256": "ccff4aa0de7caa88ec6ca6108c8423286d87328f4b6bf93cff7b0071829625b3"
+        },
+        {
+          "chromosome": 20,
+          "segment_count": 5,
+          "sha256": "c3866c6759f1763f0091f568faa37a23488cb830d9e7d05f636f0faaae8fbe4d"
+        },
+        {
+          "chromosome": 21,
+          "segment_count": 3,
+          "sha256": "e288b6201156f7c4bed8ef5e5f407a05101e9decd54321b8d2d7488890d2b40a"
+        },
+        {
+          "chromosome": 22,
+          "segment_count": 4,
+          "sha256": "f27dc8563091581a9b73c132c3ceb393dce4c88c147e3032a14405f3f1072c5e"
+        }
+      ],
+      "detector_summary_sha256": "6ba6ef8bc9cf9106460928a49114e49d96b8987bfb898a58fda0d3172370bc6a",
+      "stderr_sha256": "13f53c8c3f36debcf1ea7c247decccc17a3bafb1968282331616598722bafd93",
+      "vcf_artifact": {
+        "file": "rich_extended-no-ld.vcf.txt.gz",
+        "sha256_uncompressed": "5ecb721bd14e7a7a49d69ef78bfdb8564ad66fc1223e943376106af625e10973"
+      },
+      "site_provenance_artifact": {
+        "file": "rich_extended-source-mask.csv.gz",
+        "sha256_uncompressed": "437de212a07e27cc57edac8773668b4cfd1549094c9db3238d305a291861b2a1"
+      },
+      "donor_diagnostics_artifact": {
+        "file": "rich_extended-donor-candidates.tsv.gz",
+        "sha256_uncompressed": "2a595df799f43f3c39f9526b68a097c8a70c0fb72a47c1bda2ff01f5ae2f195f"
+      },
+      "upstream_orientation_intervals": [
+        {
+          "chromosome": 1,
+          "start_index": 1,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 101
+        },
+        {
+          "chromosome": 3,
+          "start_index": 1,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 101
+        },
+        {
+          "chromosome": 5,
+          "start_index": 0,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 101
+        },
+        {
+          "chromosome": 6,
+          "start_index": 0,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 101
+        },
+        {
+          "chromosome": 7,
+          "start_index": 2,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 101
+        },
+        {
+          "chromosome": 9,
+          "start_index": 1,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 102
+        },
+        {
+          "chromosome": 10,
+          "start_index": 0,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 101
+        },
+        {
+          "chromosome": 13,
+          "start_index": 2,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 101
+        },
+        {
+          "chromosome": 14,
+          "start_index": 5,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 102
+        },
+        {
+          "chromosome": 15,
+          "start_index": 1,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 102
+        },
+        {
+          "chromosome": 17,
+          "start_index": 0,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 101
+        },
+        {
+          "chromosome": 18,
+          "start_index": 3,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 101
+        },
+        {
+          "chromosome": 19,
+          "start_index": 1,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 101
+        },
+        {
+          "chromosome": 20,
+          "start_index": 3,
+          "end_index_inclusive": 111,
+          "nominal_maternal_slot": 102
+        },
+        {
+          "chromosome": 22,
+          "start_index": 4,
+          "end_index_inclusive": 110,
+          "nominal_maternal_slot": 101
+        }
+      ]
+    },
+    "empty_compatibility/best_case/default": {
+      "scenario": "best_case",
+      "evidence_variant": "default",
+      "revision": "a8b0807c3c19f1c6c505154c3ac9cc47d382e7d6",
+      "software_sha256": "e82a80269367b3440ad0cc4dcb5e675e5018b2aaba44459eb5f32b7100d66512",
+      "license_sha256": "85af80107611faecacc940362f8fc1777329b70ad29dc184bcf4b64de36d4a1d",
+      "status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 5.808,
+      "raw_output_sha256": "ae5165dbee0065d3241613809c4bbfbacb003c7dae35a8430f39bd4754bd7a9c",
+      "map_sha256": {
+        "sex_averaged_cm": "2108f11d2f8cd1c5fb9147d98be1e134298e3b01a5fe653635971917a35166a9",
+        "male_morgans": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063",
+        "female_morgans": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063"
+      },
+      "observed_candidate_segment_count": 0,
+      "neutral_sex_maps": true,
+      "input_files": [
+        {
+          "chromosome": 1,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 2,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 3,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 4,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 5,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 6,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 7,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 8,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 9,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 10,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 11,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 12,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 13,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 14,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 15,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 16,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 17,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 18,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 19,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 20,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 21,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 22,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        }
+      ],
+      "detector_summary_sha256": "6ba6ef8bc9cf9106460928a49114e49d96b8987bfb898a58fda0d3172370bc6a",
+      "stderr_sha256": "8154a6b19239ef78e3d3af36b73a41b335ac221a65a721bc768279be977a2030",
+      "vcf_artifact": {
+        "file": "empty-compatibility.vcf.txt.gz",
+        "sha256_uncompressed": "ae5165dbee0065d3241613809c4bbfbacb003c7dae35a8430f39bd4754bd7a9c"
+      }
+    },
+    "empty_compatibility/best_case/gap_supported": {
+      "scenario": "best_case",
+      "evidence_variant": "gap_supported",
+      "revision": "a8b0807c3c19f1c6c505154c3ac9cc47d382e7d6",
+      "software_sha256": "e82a80269367b3440ad0cc4dcb5e675e5018b2aaba44459eb5f32b7100d66512",
+      "license_sha256": "85af80107611faecacc940362f8fc1777329b70ad29dc184bcf4b64de36d4a1d",
+      "status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 4.929,
+      "raw_output_sha256": "ae5165dbee0065d3241613809c4bbfbacb003c7dae35a8430f39bd4754bd7a9c",
+      "map_sha256": {
+        "sex_averaged_cm": "2108f11d2f8cd1c5fb9147d98be1e134298e3b01a5fe653635971917a35166a9",
+        "male_morgans": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063",
+        "female_morgans": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063"
+      },
+      "observed_candidate_segment_count": 0,
+      "neutral_sex_maps": true,
+      "input_files": [
+        {
+          "chromosome": 1,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 2,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 3,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 4,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 5,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 6,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 7,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 8,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 9,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 10,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 11,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 12,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 13,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 14,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 15,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 16,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 17,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 18,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 19,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 20,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 21,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 22,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        }
+      ],
+      "detector_summary_sha256": "6ba6ef8bc9cf9106460928a49114e49d96b8987bfb898a58fda0d3172370bc6a",
+      "stderr_sha256": "324c55fe3c98883292b29607f98f7ea7c9e6767d94f7d5f5aa21981a33b06e54",
+      "vcf_artifact": {
+        "file": "empty-compatibility.vcf.txt.gz",
+        "sha256_uncompressed": "ae5165dbee0065d3241613809c4bbfbacb003c7dae35a8430f39bd4754bd7a9c"
+      }
+    },
+    "empty_compatibility/rich_extended/default": {
+      "scenario": "rich_extended",
+      "evidence_variant": "default",
+      "revision": "a8b0807c3c19f1c6c505154c3ac9cc47d382e7d6",
+      "software_sha256": "e82a80269367b3440ad0cc4dcb5e675e5018b2aaba44459eb5f32b7100d66512",
+      "license_sha256": "85af80107611faecacc940362f8fc1777329b70ad29dc184bcf4b64de36d4a1d",
+      "status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 4.398,
+      "raw_output_sha256": "ae5165dbee0065d3241613809c4bbfbacb003c7dae35a8430f39bd4754bd7a9c",
+      "map_sha256": {
+        "sex_averaged_cm": "2108f11d2f8cd1c5fb9147d98be1e134298e3b01a5fe653635971917a35166a9",
+        "male_morgans": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063",
+        "female_morgans": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063"
+      },
+      "observed_candidate_segment_count": 0,
+      "neutral_sex_maps": true,
+      "input_files": [
+        {
+          "chromosome": 1,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 2,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 3,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 4,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 5,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 6,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 7,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 8,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 9,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 10,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 11,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 12,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 13,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 14,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 15,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 16,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 17,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 18,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 19,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 20,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 21,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 22,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        }
+      ],
+      "detector_summary_sha256": "6ba6ef8bc9cf9106460928a49114e49d96b8987bfb898a58fda0d3172370bc6a",
+      "stderr_sha256": "0265b504c5182c315ae981ae07c38891d46ff52801dddcbed48828dc1dbbc327",
+      "vcf_artifact": {
+        "file": "empty-compatibility.vcf.txt.gz",
+        "sha256_uncompressed": "ae5165dbee0065d3241613809c4bbfbacb003c7dae35a8430f39bd4754bd7a9c"
+      }
+    },
+    "empty_compatibility/rich_extended/gap_supported": {
+      "scenario": "rich_extended",
+      "evidence_variant": "gap_supported",
+      "revision": "a8b0807c3c19f1c6c505154c3ac9cc47d382e7d6",
+      "software_sha256": "e82a80269367b3440ad0cc4dcb5e675e5018b2aaba44459eb5f32b7100d66512",
+      "license_sha256": "85af80107611faecacc940362f8fc1777329b70ad29dc184bcf4b64de36d4a1d",
+      "status": "completed",
+      "exit_code": 0,
+      "elapsed_seconds": 4.059,
+      "raw_output_sha256": "ae5165dbee0065d3241613809c4bbfbacb003c7dae35a8430f39bd4754bd7a9c",
+      "map_sha256": {
+        "sex_averaged_cm": "2108f11d2f8cd1c5fb9147d98be1e134298e3b01a5fe653635971917a35166a9",
+        "male_morgans": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063",
+        "female_morgans": "d874870c6c939524837b06cea29665dec86eb8703b353906abdfa7da92ff0063"
+      },
+      "observed_candidate_segment_count": 0,
+      "neutral_sex_maps": true,
+      "input_files": [
+        {
+          "chromosome": 1,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 2,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 3,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 4,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 5,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 6,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 7,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 8,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 9,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 10,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 11,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 12,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 13,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 14,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 15,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 16,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 17,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 18,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 19,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 20,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 21,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        },
+        {
+          "chromosome": 22,
+          "segment_count": 0,
+          "sha256": "0ed906617c0f1302d957a794563407254541a9bb459a4be37e13179d9282ff45"
+        }
+      ],
+      "detector_summary_sha256": "6ba6ef8bc9cf9106460928a49114e49d96b8987bfb898a58fda0d3172370bc6a",
+      "stderr_sha256": "13e991e8a06e11132a7c4b5669ee6f5ecf4e7b21e73f37c2aa0ba139fdd08459",
+      "vcf_artifact": {
+        "file": "empty-compatibility.vcf.txt.gz",
+        "sha256_uncompressed": "ae5165dbee0065d3241613809c4bbfbacb003c7dae35a8430f39bd4754bd7a9c"
+      }
+    }
+  }
+}

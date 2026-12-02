@@ -1,0 +1,157 @@
+{
+  "seed": 1476,
+  "reference_manifest_sha256": "fdb80ec1e7ddd177391ddbb248e4b4816e954650da1dab5ea8018df9902d9ba3",
+  "reference_catalog_sha256": "349c481ead3ce4616982476507c2ff57a79f6f4616c3665658490c0c5fbeaa88",
+  "target": "synthetic-claudine-rhedey",
+  "pedigree_sha256": "9cf39cb7ab9a2604e003ad077f5ddfbdf751aaaf1e401d6e95c20065424d989a",
+  "cohorts": {
+    "children_only": {
+      "seed": 1476,
+      "ids": [
+        "synthetic-amalie-of-teck",
+        "synthetic-claudine-of-teck",
+        "synthetic-francis-of-teck"
+      ],
+      "observed_sha256": "a265f4d2381f205b04dd2103f70b09faa775471449a30b2d170d4687cac50e94",
+      "observer_mask_sha256": {
+        "synthetic-amalie-of-teck": "734fa74d0cada19dddd19c0748b7635bf966cedd65d3efd949805ffb62f2fb35",
+        "synthetic-claudine-of-teck": "43715ead64add73cae22f4fca2d159cec77cda62e780650952a4534ed43092d1",
+        "synthetic-francis-of-teck": "58ebc16626931523b8a17f62be74d60f0bbc95a183792fe8e6de32a7590ed343"
+      }
+    },
+    "add_coparent": {
+      "seed": 1476,
+      "ids": [
+        "synthetic-amalie-of-teck",
+        "synthetic-claudine-of-teck",
+        "synthetic-francis-of-teck",
+        "synthetic-alexander-wurttemberg"
+      ],
+      "observed_sha256": "5a8aac10c8647843df24d410989fca81825b11d5efc44d337b64846b5c79e574",
+      "observer_mask_sha256": {
+        "synthetic-amalie-of-teck": "734fa74d0cada19dddd19c0748b7635bf966cedd65d3efd949805ffb62f2fb35",
+        "synthetic-claudine-of-teck": "43715ead64add73cae22f4fca2d159cec77cda62e780650952a4534ed43092d1",
+        "synthetic-francis-of-teck": "58ebc16626931523b8a17f62be74d60f0bbc95a183792fe8e6de32a7590ed343",
+        "synthetic-alexander-wurttemberg": "d5b74105df8c7d250dd2384749984e935b58bd5dd8eb802777728b09bf3c5bf5"
+      }
+    },
+    "add_target_parents": {
+      "seed": 1476,
+      "ids": [
+        "synthetic-amalie-of-teck",
+        "synthetic-claudine-of-teck",
+        "synthetic-francis-of-teck",
+        "synthetic-alexander-wurttemberg",
+        "synthetic-laszlo-rhedey",
+        "synthetic-agnes-inczedy"
+      ],
+      "observed_sha256": "d3b43e0bd99255e970b4c9e3052b805929bdf1356dbfc4bc442e9cc9b90e4fbb",
+      "observer_mask_sha256": {
+        "synthetic-amalie-of-teck": "734fa74d0cada19dddd19c0748b7635bf966cedd65d3efd949805ffb62f2fb35",
+        "synthetic-claudine-of-teck": "43715ead64add73cae22f4fca2d159cec77cda62e780650952a4534ed43092d1",
+        "synthetic-francis-of-teck": "58ebc16626931523b8a17f62be74d60f0bbc95a183792fe8e6de32a7590ed343",
+        "synthetic-alexander-wurttemberg": "d5b74105df8c7d250dd2384749984e935b58bd5dd8eb802777728b09bf3c5bf5",
+        "synthetic-laszlo-rhedey": "6211c5ed4848f65afbbb413332a8a7a94362c648f4c85d4508c4cecc8e8e0ff9",
+        "synthetic-agnes-inczedy": "af1ad225904392c4b4b6cee194e472a07e2fb2f055ef086257975aefe664576b"
+      }
+    }
+  },
+  "per_chromosome_observed_sha256": {
+    "children_only": {
+      "1": "19d192bbf10082f0314fef3dcaa7f7657ac11c0dab1707fa41ac9b290ea1f783",
+      "2": "3263758d9c01954214900899da4ab7f0f6622277cc25757c38f8e0be91fc8534",
+      "3": "464cee5b6dad72997ed84567971927563b39115cfba2db831f490cb8417bdf02",
+      "4": "2592231d9e9bc8a787b8296baa5e6c28d02eb1326d73eba57997bec5e6291b07",
+      "5": "88bfe2c5e7e439d54641a6f75927af78345e7a94067b954000b95f57beefc02e",
+      "6": "64fcfad9be46d87642710ec1fca572aa0f5385797e846979396fe821e601f700",
+      "7": "860739c09f4d0ca2302f1443f93fae6b7da65e693d1f07eedd86b6cf0cc8e08d",
+      "8": "642a8eb370dbd7b419ba17aae69087dedc728340541c9820e1d85cf780a361cd",
+      "9": "a02d2bf04b8a20382d136e2c8be27198ef4d416d108e12aeb90a522b57e2263f",
+      "10": "7fdc717b52f5c3bbd0b432ea20699294ab982c9fd5383bfb031c37f512e20db3",
+      "11": "e21af29f98f6bf6a051e785f7feb99456638663d68b2b6e2aa3fe13a8fa539b8",
+      "12": "bfc747347adca18fc6657481578f4bff72e2b55b10eb74414748e786b11430ee",
+      "13": "d6fec4860dc0b4a800c9dab79ce52416718db3081377d760197f1997e8c5cc3e",
+      "14": "0f069daca781235a8adee5678b457e3e87f94624bb2457ff1de1720b9af62019",
+      "15": "e60858795425f4d5d2999d28ce12874557e369f59e3dcaff022389654886f0e7",
+      "16": "adcd5da5cfb2d403591ab0e324c0eb6238d11817025b42219bf9b9bd67b05214",
+      "17": "4f652a5bca83237ae3640506150e0d10cf4ad954a0c025979d4702f85966e3f9",
+      "18": "a8cf2ef0f8ac61f7fb540c0219f22a594a4b703729df6e2e869bfc7eac109aac",
+      "19": "4e98512cc1fe71543f210cd1f0a5cd296e9895d6f25037a5d3cfb766bcdc8784",
+      "20": "eb690451e65ab92b12b07d094d58d5d36bfab56ee256b53f87d8f186c19c46f5",
+      "21": "be5767a3d598f0a66d59d90b444007bb3b5706e4f051e6c0834d4fa4a586cfb0",
+      "22": "46c8e176c267ed66cc8a43ba7c83e3126ea7a37064a2ca278519e48386674d33"
+    },
+    "add_coparent": {
+      "1": "61cee1fdb620c691b181efb1f0988d985562943e0c4e5647bec9983be3e94727",
+      "2": "6fdac37b171da06ae5af6a3e3d616405fb5084a06d0a50ced9e0e8f3674bce58",
+      "3": "7e861c77f64b70e589e9c9eda4d109834288268a3e0d762eafe1aed191439919",
+      "4": "b9d2d3c96ae2c00f0fee3211a0ce1446fcae4229a03864f94f81da09229a53b4",
+      "5": "8cb3373723dc81a5cbec5f9a3b4c95ffd665daaccd2e869e38548d400c3f49db",
+      "6": "c96589411a19a2624a2a396b8d364d6f2591b6ddf74ee892f1606f70a96b0e45",
+      "7": "c41baf7b1f75266ee9d3a468b08d0c112d6b0363d6b1571e5091c082e44b520e",
+      "8": "d5a9dde0679934881fcd5853d4cbac2825dc63a4edd28df70c5e76625e0d6441",
+      "9": "79e6f79272b245ac48a5db100c312cb2def8c8f359e61691aa9e4ce08e4f2b9a",
+      "10": "3ee382b9cf6c62fe8c48b8edae46461f01f1aec0989f00f894e2ab78e7e241b0",
+      "11": "8897ff848b238e7dba7e62618c5e4fbf3b6c5f078e8a15041eb1674a11bb2e22",
+      "12": "4fe8ce8adce172bc7369a11d84e7233f3ded07a7b3f294264c66ebadffa72648",
+      "13": "7e3f08b059aaa8d9410e6f88e7747fd97dbe66bde2f32146d243d18fde0498fe",
+      "14": "30483805374fb68cf6e1ddcfaa33c1568e25087d0d2eece84214a8777583a0b1",
+      "15": "47232b801019c3a4a41d9c6643fb76535f3c5f8c3ade7aa27b62251026e29fe0",
+      "16": "a591f3f1d3ea28c11a95c00a990ce5c1701e175c0539c961ccb7b1053ad9d7d8",
+      "17": "99d37a11cfa58499119faddaea9666c399115898ebb3b31748610684a815f77d",
+      "18": "e0c86d5d0201e06ebc94d310b4c8e383340637620d5e5ffb15c744665451a434",
+      "19": "1f5c3fd4d4334f202ce3a61af7691016b39f5a409aab5d76e0f6ac9d2130e5b6",
+      "20": "65cbd1820c7af17db8a83c37e22ad45c5d59da850e0be23ec94b82ef0b84ba9c",
+      "21": "8ef90c217798f5dfdb75bebe5fef664b08490f318353ead71e597ef4990c32df",
+      "22": "def0a138a224a5ba2c91ce98c75da0591694ce8cc66fce3076f83678b7739c2a"
+    },
+    "add_target_parents": {
+      "1": "27b668b7c9d4bc0fc54f2dd0ea3461217a54c0a9951c0c384d728bab388e4f9a",
+      "2": "910faa07649ec7a4021aecc1eb2914cddc2757c2322d4f893d8d2ec96998754d",
+      "3": "c817ec360bb5e8370e7161a2c838360d228f0986d404b4b2ef3eb868ec60c6f0",
+      "4": "2ac98de983aec55eea6737fffa658d00b9eb6de6e94474210de0cf5df202c072",
+      "5": "927e8bd2c7e9d189425eef0d9a43626adf0f78c7be5d7cfad3ff8a60a82d015f",
+      "6": "23c2955a1c1ec4c89623fe04cb9a0ef5ea61e89319998628573e6fc752cb5097",
+      "7": "08b9c0c991feb2153f2509aeabba1bab2ce0fdda95a4ab6e02f7dabb79da03fc",
+      "8": "282a58078fb3704cb4121fe2eabcb106f849e47c62d2d0923648b3dd0a4057af",
+      "9": "3a89d5847c9c215b0d2561c2858f79416d9eb482960ff0e3a68387dd99c981e4",
+      "10": "db9e60d9b26981bcd33e25cf5ec08d85190f4f77e19aa5af6cc07657888c96a0",
+      "11": "ec0e512550ac905c7ad910a02c875b519c41da52e57a7daab3f4eb791053fda9",
+      "12": "bca2d1c6934145eddd848f9ad7929b0cc170170cf6f28dd4d6b6126280ccf75a",
+      "13": "5f56e8d4fe19d612971afb7f3a3060ed386ab1f667ba9fe2709c6939920e67bb",
+      "14": "6f084adbe5dedd68e30b8488458430d85dde1e611bf3dcdb514c0304941d4ae3",
+      "15": "babff303ba4a330b19c76424485ea5465a5971c362ba7043a32c777d66046cc7",
+      "16": "35e9ee289735934691dec59d73f993284b3582e83fa3e11622b04542303633ed",
+      "17": "01435256b75b36efaff98cf85915ba3439bca4e0d40944bf426c893d62562abb",
+      "18": "8f0abbbe5ac9f0b3666e64c00252e1e6effa6e08774982d26f4a442c866ee3c6",
+      "19": "9bd315437d7ed3624eca32b67a080d8e9c3f815e1065dcdd61370320a8284876",
+      "20": "26347b441f933e16c3c008bf68e2f89ae0db89bdbfb93e7f155145a5a2545bf2",
+      "21": "83960f7a8a9f76bc90a535a38709e749ffea892de03a999bc40b4accbeadaedf",
+      "22": "3a64fe31e49cf726095e1f924a6c4ea73e12c2fbffd6b0ac5a9b456abfe46965"
+    }
+  },
+  "per_chromosome_matched_map_sha256": {
+    "1": "87c278e2ca6581c30ad1d5e597c56e210a07b83b11ad4335c2f87655f38d5bb9",
+    "2": "118a13edbb11b373d248314448e3fc7f2f140dc3e0371550ee94b5c9ab75170b",
+    "3": "cf5c82b81740fedaa4535256c30b39b6d8af7c3033604e174ae97e0ab8023b60",
+    "4": "41a711fc0e302bd79c93f1af99ceea99a22af10ff914cedc9f0e7a4021ee1146",
+    "5": "62f1687a26a85948ef2235d2e2e52070896410ee53ca6617f9623cd308a7d035",
+    "6": "8fffbb993e4befb820922c72703d7bd96f1873601d48b1b03ee52a229a86ced5",
+    "7": "0048316c878363d6854c9222a4664b0104f607ce2bbb1c4041f705ee7bb0a3f0",
+    "8": "6dd1c5b7fe898097030c4a49ca78435f60f888144347c963411c32277c3e30c5",
+    "9": "c5d674bfa7bb7762b62450d29507a2079d1d34eb5a5128c591380b1bf60258a1",
+    "10": "113f121e4858dff59d9106021c391cf8cba58afc1b9e1341fc80e1b8a07aaafb",
+    "11": "c8391bc96240c8148e294e8a4af9dd9512b9691d35c4dca5ec2b71ecb6d33af5",
+    "12": "111c4c7783ce09cbc0706f7df102da11b41b55ba84b9223f96277b9450702153",
+    "13": "a834c9b2e7945eeb9f554327d0846147edba0d11862fb589b7618b9f86e858d7",
+    "14": "940c9c8ff04bdddeb0dcbb5984f7041a8324068f5d0ec6a157353872b012aa4b",
+    "15": "613f5c6e72bbc03d303e084adf5296077b662798dd88a7dc27cfb67b085d1a79",
+    "16": "d7525c044c66902920aca5a97fea3e14ce96fca0ff6c029f7fc6357bf2ce40eb",
+    "17": "a0fe6804eabc2a9f5ad10d86372d32fd8bd1c8ebf7cd0dd1047545f2378eeeec",
+    "18": "4dba525939a23fd722dc25cf4b6bc62ee3002b1981246d5f92f39c881287f1ff",
+    "19": "f0342d225b58d2390b95e0e93f1d256a6e6937b69b6dfbc9e05efc07553d4a62",
+    "20": "a3635f8f380f204d60c00357e42add45f40f3be764bae555829b5add3fbbcdd4",
+    "21": "915cd6caee8f7f4be51d0474cfab3f71f66382c54676a655235ac8fba4bb81b5",
+    "22": "f5e2f73cb1673d7f4f22912cff4609d8b74fd7c111e52388b2baf37790c86aee"
+  }
+}

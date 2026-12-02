@@ -1,0 +1,3 @@
+# Prospective confirmation on an unused genome
+
+After completing the twelve archived independent genomes, select new seed 33001 in advance for a separately labeled confirmation. Reuse the six frozen augmented-family observation arms, all 22 chromosomes, original assay and gene-drop code, AlphaPeel parameters, three model configurations and scoring definitions from the main protocol. Generate and fit all arms before scoring. This seed is outside the original twelve-seed pooled endpoint and has no historical-run probabilities or performance comparator. The simultaneous whole-panel single-locus fit is its comparator. Report its results even if direction, coverage or concordance differ.

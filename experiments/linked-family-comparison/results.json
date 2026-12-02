@@ -1,0 +1,194 @@
+{
+  "schema": 1,
+  "cases": {
+    "wallachia": {
+      "rows": [
+        {
+          "label": "18 relatives · original",
+          "mode": "AlphaPeel · single site",
+          "scorable": 2452,
+          "accepted": 71,
+          "correct": 70
+        },
+        {
+          "label": "18 relatives · original",
+          "mode": "AlphaPeel · linked sites",
+          "scorable": 2452,
+          "accepted": 172,
+          "correct": 115
+        },
+        {
+          "label": "Add a child and one mother · original",
+          "mode": "AlphaPeel · single site",
+          "scorable": 2452,
+          "accepted": 300,
+          "correct": 299
+        },
+        {
+          "label": "Add a child and one mother · original",
+          "mode": "AlphaPeel · linked sites",
+          "scorable": 2452,
+          "accepted": 991,
+          "correct": 859
+        },
+        {
+          "label": "18 relatives · 12 repeats",
+          "mode": "AlphaPeel · single site",
+          "scorable": 29456,
+          "accepted": 1302,
+          "correct": 1297
+        },
+        {
+          "label": "18 relatives · 12 repeats",
+          "mode": "AlphaPeel · linked sites",
+          "scorable": 29456,
+          "accepted": 2782,
+          "correct": 2192
+        },
+        {
+          "label": "Add a child and one mother · 12 repeats",
+          "mode": "AlphaPeel · single site",
+          "scorable": 29456,
+          "accepted": 3885,
+          "correct": 3877
+        },
+        {
+          "label": "Add a child and one mother · 12 repeats",
+          "mode": "AlphaPeel · linked sites",
+          "scorable": 29456,
+          "accepted": 10257,
+          "correct": 9311
+        }
+      ],
+      "note": "Vlad’s two tested sons had different mothers. Reading nearby spots together recovered more correct pairs, but it also made more wrong calls above the 90% cutoff. The first two groups use the original genome. The other two pool 12 fresh simulations."
+    },
+    "transylvania": {
+      "rows": [
+        {
+          "label": "Three children",
+          "mode": "AlphaPeel · single site",
+          "scorable": 2454,
+          "accepted": 120,
+          "correct": 120
+        },
+        {
+          "label": "Three children",
+          "mode": "AlphaPeel · linked sites",
+          "scorable": 2454,
+          "accepted": 134,
+          "correct": 128
+        },
+        {
+          "label": "Add their father",
+          "mode": "AlphaPeel · single site",
+          "scorable": 2454,
+          "accepted": 462,
+          "correct": 462
+        },
+        {
+          "label": "Add their father",
+          "mode": "AlphaPeel · linked sites",
+          "scorable": 2454,
+          "accepted": 638,
+          "correct": 591
+        },
+        {
+          "label": "Add Claudine’s parents",
+          "mode": "AlphaPeel · single site",
+          "scorable": 2454,
+          "accepted": 1037,
+          "correct": 1037
+        },
+        {
+          "label": "Add Claudine’s parents",
+          "mode": "AlphaPeel · linked sites",
+          "scorable": 2454,
+          "accepted": 1804,
+          "correct": 1802
+        }
+      ],
+      "note": "All three groups use the same 2,454 spots. With six relatives the linked method also recovered correct complete pairs at 70.3% and 71.8% of the panel in two fresh simulations. In the children-only group the chromosome-by-chromosome single-site control made the same complete predictions as the linked method."
+    },
+    "olt": {
+      "rows": [
+        {
+          "label": "83 relatives",
+          "mode": "AlphaPeel · single site",
+          "scorable": 2458,
+          "accepted": 1113,
+          "correct": 1091
+        },
+        {
+          "label": "83 relatives",
+          "mode": "AlphaPeel · linked sites",
+          "scorable": 2458,
+          "accepted": 2405,
+          "correct": 2354
+        },
+        {
+          "label": "86 relatives",
+          "mode": "AlphaPeel · single site",
+          "scorable": 2458,
+          "accepted": 2087,
+          "correct": 2066
+        },
+        {
+          "label": "86 relatives",
+          "mode": "AlphaPeel · linked sites",
+          "scorable": 2458,
+          "accepted": 2431,
+          "correct": 2430
+        }
+      ],
+      "note": "The 83-relative group withholds Elena, her husband, and her parents. The 86-relative group adds the husband and both parents. All methods score Elena’s same 2,458 withheld positions.",
+      "external": {
+        "rows": [
+          {
+            "label": "83 relatives",
+            "mode": "GIGI/MORGAN · 100 inheritance samples",
+            "scorable": 2458,
+            "accepted": 536,
+            "correct": 508
+          },
+          {
+            "label": "83 relatives",
+            "mode": "GIGI/MORGAN · 1,000 inheritance samples",
+            "scorable": 2458,
+            "accepted": 816,
+            "correct": 770
+          },
+          {
+            "label": "83 relatives",
+            "mode": "HAPI2 + RECAP · keep nearby markers",
+            "scorable": 2458,
+            "accepted": 649,
+            "correct": 645
+          },
+          {
+            "label": "86 relatives",
+            "mode": "GIGI/MORGAN · 100 inheritance samples",
+            "scorable": 2458,
+            "accepted": 585,
+            "correct": 576
+          },
+          {
+            "label": "86 relatives",
+            "mode": "GIGI/MORGAN · 1,000 inheritance samples",
+            "scorable": 2458,
+            "accepted": 919,
+            "correct": 909
+          },
+          {
+            "label": "86 relatives",
+            "mode": "HAPI2 + RECAP · keep nearby markers",
+            "scorable": 2458,
+            "accepted": 1180,
+            "correct": 1173
+          }
+        ],
+        "guide_note": "GIGI tried different ways DNA could have passed through the family. We show two runs with different amounts of sampling. Even in the larger run, at about six in ten spots none of its sampled patterns fit the relatives. HAPI2 and RECAP first used nine siblings to reconstruct their parents. Under the standard settings the software stopped when it found no matching stretches. Keeping more nearby markers let it finish. For that run we counted a pair when the answer was the same for either parent, or when the tested relatives identified Elena at that spot. All candidate stretches crossed gaps with no measurements.",
+        "technical_note": "GIGI 1.06.1 used MORGAN 3.4 gl_auto inheritance vectors and a genotype probability cutoff of 0.90. At 1,000 draws, 1,514 and 1,519 sites had zero compatible vectors and counted as abstentions in the 83- and 86-relative cohorts, respectively. The two runs used different seeds and sample depths. A matched-depth sensitivity is available in the study data. For HAPI2 + HAPI-RECAP we supplied shared segments from IBDseq on unphased relatives. The published RECAP experiment used TPBWT on phased data. Default IBDseq detected no qualifying segments in either cohort. Unmodified RECAP exited before writing a VCF. An empty-input compatibility run emitted zero sites. Disabling LD thinning yielded 79 and 94 segments, all spanning gaps of at least 8.23 cM. RECAP emits hard calls. We required two distinct source copies plus an answer invariant to parent labels, or unique orientation at the site using the observed spouse and parents. The 86-relative cohort added 575 uniquely oriented calls to 605 invariant calls. No orientation was propagated between sites."
+      }
+    }
+  }
+}
