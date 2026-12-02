@@ -1,27 +1,75 @@
-# Project Dacia
+<div align="center">
 
-An early, synthetic-only development scaffold for an independent genetic genealogy and ancestral genome reconstruction platform. The API serves a deterministic demo pedigree; genetic uploads, inference, authentication, and production operation are not implemented.
+  <p><em>[Project Dacia logo placeholder]</em></p>
+  <h1>Project Dacia</h1>
+  <p><strong>How much of an ancestor’s DNA can we recover from the relatives they left behind?</strong></p>
 
-## Run locally
+  <p>
+    <a href="https://www.rust-lang.org/"><img alt="Rust" src="https://img.shields.io/badge/Rust-92442F?style=for-the-badge&amp;logo=rust&amp;logoColor=white"></a>
+    <a href="https://docs.rs/axum/"><img alt="Axum 0.8" src="https://img.shields.io/badge/Axum_0.8-41354A?style=for-the-badge&amp;logo=rust&amp;logoColor=white"></a>
+    <a href="https://www.postgresql.org/docs/17/"><img alt="PostgreSQL 17" src="https://img.shields.io/badge/PostgreSQL_17-416481?style=for-the-badge&amp;logo=postgresql&amp;logoColor=white"></a>
+    <a href="https://react.dev/"><img alt="React 19" src="https://img.shields.io/badge/React_19-164B63?style=for-the-badge&amp;logo=react&amp;logoColor=white"></a>
+    <a href="https://www.typescriptlang.org/"><img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&amp;logo=typescript&amp;logoColor=white"></a>
+    <a href="https://vite.dev/"><img alt="Vite" src="https://img.shields.io/badge/Vite-654BA4?style=for-the-badge&amp;logo=vite&amp;logoColor=white"></a>
+    <a href="https://www.python.org/"><img alt="Python" src="https://img.shields.io/badge/Python-35698C?style=for-the-badge&amp;logo=python&amp;logoColor=white"></a>
+    <a href="https://docs.docker.com/compose/"><img alt="Docker Compose" src="https://img.shields.io/badge/Docker_Compose-1769A2?style=for-the-badge&amp;logo=docker&amp;logoColor=white"></a>
+  </p>
 
-With Docker Compose v2 and Python 3 installed, run from the repository root:
+  <p><a href="#family-studies">Explore the families</a> · <a href="#quick-start">Run locally</a> · <a href="#architecture">See how it works</a></p>
+
+</div>
+
+## Overview
+
+Project Dacia is a self-hosted genetic genealogy research project. Each study starts with a family tree and a simulated genome for every person. We hide one ancestor’s DNA, give the reconstruction software selected relatives’ DNA, and compare its predictions with the hidden answer. Because we know what the ancestor inherited in the simulation, we can count exactly where the software was right, where it guessed wrong, and where the family leaves a question open.
+
+The local app includes a read-only pedigree browser and a library of completed studies. Search 24 fictional profiles, follow their 35 relationships in the interactive tree, or switch to the keyboard-accessible table. In **Research reports**, choose a **Family guide** for a plain-language account or a **Technical report** for methods, counts, and limitations. Each edition has its own downloadable PDF.
+
+## Family studies
+
+The Wallachian and Transylvanian trees draw on historical sources. The Popescu family is entirely fictional. All three use simulated DNA and include a GEDCOM pedigree plus AncestryDNA-style and MyHeritage-style example files. You can read the PDFs here before starting the app.
+
+| Family and example files | What the study asks | Reports |
+| --- | --- | --- |
+| [Vlad III Țepeș · Wallachia](fixtures/synthetic/wallachia/README.md) | What can two sons with different mothers reveal about their father? Follow ten generations of the Wallachian dynasty. | [Family guide](apps/web/public/reports/wallachia-guide.pdf) · [Technical report](apps/web/public/reports/wallachia-technical.pdf) |
+| [Countess Claudine Rhédey · Transylvania](fixtures/synthetic/transylvania/README.md) | Start with three children’s DNA. How much more can we recover when we add their father, then both of Claudine’s parents? | [Family guide](apps/web/public/reports/transylvania-guide.pdf) · [Technical report](apps/web/public/reports/transylvania-technical.pdf) |
+| [Elena Popescu · Olt](fixtures/synthetic/olt/README.md) | A grandmother, eleven children, and a 95-person pedigree. Which parts of Elena’s DNA can the family recover when 83 relatives contribute? What changes when her husband and parents join them? | [Family guide](apps/web/public/reports/olt-guide.pdf) · [Technical report](apps/web/public/reports/olt-technical.pdf) |
+
+**One result from Elena’s study.** With the same 86 relatives, AlphaPeel recovered both DNA letters correctly at **2,066 of 2,458 tested positions (84.1%)** when it considered each position separately. When it followed nearby markers inherited together, that rose to **2,430 of 2,458 (98.9%)**. The linked model made 2,431 complete predictions, got one wrong, and left 27 positions without a complete prediction. The study also compares GIGI/MORGAN and HAPI2 + HAPI-RECAP on those same positions. [Results, methods, and reproducible inputs](experiments/linked-family-comparison/README.md)
+
+## Quick start
+
+With Docker Compose v2 and Python 3 installed, start the app from the repository root.
 
 ```sh
 bash scripts/dev.sh
 ```
 
-The script creates a local `.env` with a random password if needed, starts the Compose stack, and checks the web UI and API via the Vite proxy. It does not display the password. Open <http://127.0.0.1:5173>; the API is at <http://127.0.0.1:8100> by default. Stop with `docker compose down`.
+The script creates a local database password on first run, starts the services, and checks the web app and API. Open the [pedigree browser](http://127.0.0.1:5173) or go straight to [Research reports](http://127.0.0.1:5173/reports). The API exposes a [readiness check](http://127.0.0.1:8100/readyz).
 
-For native setup, tool requirements, checks, and current limitations, see [Local development](docs/operations/development.md). Synthetic fixture details are in [fixtures/synthetic](fixtures/synthetic/README.md).
+To stop the stack and keep its local database, run `docker compose down`. For a native setup, environment options, and test commands, see the [development guide](docs/operations/development.md).
 
-## Example data
+## Architecture
 
-Open **Research reports** in the running app and choose a family. The **Family guide** walks through what its relatives reveal in everyday language. The **Technical report** gives the study design, evidence, denominators and limitations. Each tab has its own PDF download. [Local report library](http://127.0.0.1:5173/reports)
+The browser reads its demo pedigree from PostgreSQL through the Rust API. Report generation runs offline. The web app serves the saved study results and PDFs, so you can explore every example without installing a genetics engine.
 
-- [Vlad III Țepeș of Wallachia](fixtures/synthetic/wallachia/README.md) examines what two sons and more distant relatives can reveal about their father.
-- [Countess Claudine Rhédey of Transylvania](fixtures/synthetic/transylvania/README.md) adds a shared co-parent and both of the target’s parents to a three-child example.
-- [Elena Popescu of Olt](fixtures/synthetic/olt/README.md) is a fictional Romanian grandmother with eleven children. The study tests how much a much larger family can tell us when different branches supply DNA.
+```mermaid
+flowchart LR
+    DB[(PostgreSQL)] --> API[Rust / Axum API] --> Tree[Pedigree browser]
+    Data[Synthetic pedigrees and DNA] --> Study[Offline inheritance studies]
+    Study --> JSON[Report JSON]
+    JSON --> Views[Family guide and technical web views]
+    JSON --> PDF[PDF editions]
+```
 
-Each example includes a GEDCOM pedigree and simulated DNA in two consumer-style formats. The first two pedigrees draw on historical sources. All people and relationships in the Olt example are invented. The reports distinguish directly supported letters, model confidence and correct complete answers per 100 scorable sites. [Report generation instructions](scripts/example-pdf.md)
+The development app uses synthetic data only. Authentication, personal DNA uploads, and running inference jobs from the UI are planned. The external engines used in the research are installed separately for authorized use. [Development roadmap](docs/plan.md) · [Engine distribution policy](docs/adr/ADR-011-distribution.md)
 
-The reports also show what changes when the same software follows inherited stretches of DNA across neighboring markers. The study records which pairs the software called, which matched the withheld answer, and how often the answer changed in fresh simulations. [Linked-marker and external-engine comparisons](experiments/linked-family-comparison/README.md)
+## Repository guide
+
+| Where | What you’ll find |
+| --- | --- |
+| [apps/web](apps/web) · [apps/api](apps/api) | React and TypeScript views, the Axum API, and the PostgreSQL-backed demo pedigree. |
+| [fixtures/synthetic](fixtures/synthetic/README.md) | Family trees, simulated DNA downloads, source notes, and file manifests. |
+| [experiments](experiments) | Study protocols, prediction files, scoring code, and comparisons with the hidden genotypes. |
+| [Report generation](scripts/example-pdf.md) | Commands to regenerate the web report data and reproduce both PDF editions. |
+| [Test suites](tests) | Checks for inheritance rules, report accuracy, API behavior, and desktop and mobile workflows. |
