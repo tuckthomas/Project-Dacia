@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "distribution_policy": {
+    "model": "bring_your_own_engine",
+    "bundle_upstream_assets": false,
+    "download_engines": false,
+    "link_engines_into_core": false,
+    "operator_binary_digest_required": true
+  },
+  "engines": [
+    {
+      "id": "hapi2",
+      "name": "HAPI2",
+      "selection": "baseline_candidate",
+      "source_revision": "9571f3e7b7d8a8245cac7f53c8231e63132d377b",
+      "source_url": "https://github.com/williamslab/hapi2/tree/9571f3e7b7d8a8245cac7f53c8231e63132d377b",
+      "nominal_version": null,
+      "executable": "hapi2",
+      "distribution": "operator_supplied",
+      "authorization": "operator_license_required",
+      "license_decision": "blocked",
+      "probe": null,
+      "licenses": [
+        {
+          "component": "HAPI2 top-level source",
+          "license_id": "MIT",
+          "evidence_url": "https://github.com/williamslab/hapi2/blob/9571f3e7b7d8a8245cac7f53c8231e63132d377b/LICENSE",
+          "document_sha256": "60dfd5d66740a41d0e0a0b135219c80f75eb9f3ddc9b9aa11cdb07cea457acc4"
+        },
+        {
+          "component": "genetio linked by the HAPI2 Makefile",
+          "revision": "5a099c2dd4c4df0177676e1a19315d8ce43c3edb",
+          "license_id": "LicenseRef-genetio-GPLv3-text",
+          "evidence_url": "https://github.com/williamslab/genetio/blob/5a099c2dd4c4df0177676e1a19315d8ce43c3edb/LICENSE",
+          "document_sha256": "12ac5047f2af0522f06798b1589ffc4599bc29c91f954d7874e0320634e777c0"
+        }
+      ]
+    },
+    {
+      "id": "hapi-recap",
+      "name": "HAPI-RECAP",
+      "selection": "baseline_candidate",
+      "source_revision": "a8b0807c3c19f1c6c505154c3ac9cc47d382e7d6",
+      "source_url": "https://github.com/williamslab/hapi-recap/tree/a8b0807c3c19f1c6c505154c3ac9cc47d382e7d6",
+      "nominal_version": null,
+      "executable": "hapi-recap.py",
+      "distribution": "operator_supplied",
+      "authorization": "operator_license_required",
+      "license_decision": "blocked",
+      "probe": null,
+      "licenses": [
+        {
+          "component": "HAPI-RECAP software and accompanying materials",
+          "license_id": "LicenseRef-23andMe-HAPI-RECAP",
+          "evidence_url": "https://github.com/williamslab/hapi-recap/blob/a8b0807c3c19f1c6c505154c3ac9cc47d382e7d6/LICENSE.txt",
+          "document_sha256": "85af80107611faecacc940362f8fc1777329b70ad29dc184bcf4b64de36d4a1d"
+        }
+      ]
+    },
+    {
+      "id": "alphapeel",
+      "name": "AlphaPeel",
+      "selection": "experimental_comparator",
+      "source_revision": "d6bb908a51a8ad22dbd779bc8a22d8809e0808e1",
+      "source_url": "https://github.com/AlphaGenes/AlphaPeel/tree/d6bb908a51a8ad22dbd779bc8a22d8809e0808e1",
+      "nominal_version": "1.4.0",
+      "executable": "AlphaPeel",
+      "distribution": "operator_supplied",
+      "authorization": "license_audit_pending",
+      "license_decision": "blocked",
+      "probe": null,
+      "licenses": [
+        {
+          "component": "AlphaPeel top-level source",
+          "license_id": "MIT",
+          "evidence_url": "https://github.com/AlphaGenes/AlphaPeel/blob/d6bb908a51a8ad22dbd779bc8a22d8809e0808e1/MIT_License.txt",
+          "document_sha256": "7d6de715d60639470ab4527a5ea495dd76e3832fd4b23ee9f55d833c2583bed7"
+        },
+        {
+          "component": "tinyhouse submodule",
+          "revision": "b7c279ade272fce2248323d4975c8e9fe97375b1",
+          "license_id": null,
+          "evidence_url": "https://github.com/AlphaGenes/tinyhouse/tree/b7c279ade272fce2248323d4975c8e9fe97375b1",
+          "document_sha256": null
+        }
+      ]
+    },
+    {
+      "id": "gigi",
+      "name": "GIGI",
+      "selection": "experimental_comparator",
+      "source_revision": "1.06.1",
+      "source_url": "https://faculty.washington.edu/wijsman/progdists/gigi/software/GIGI/GIGI.html",
+      "nominal_version": "1.06.1",
+      "executable": "GIGI",
+      "distribution": "operator_supplied",
+      "authorization": "operator_license_required",
+      "license_decision": "blocked",
+      "probe": null,
+      "licenses": [
+        {
+          "component": "GIGI 1.06.1 program as described in manual p. 14",
+          "license_id": "LGPL-3.0-or-later",
+          "evidence_url": "https://faculty.washington.edu/wijsman/progdists/gigi/software/GIGI/GIGI_v1_06.1_Documentation.pdf",
+          "document_sha256": "8aef0e2a5898ab34ca6150bbe7423380dc617472d9ba38e20c29049c1d9b6b70"
+        }
+      ]
+    },
+    {
+      "id": "morgan",
+      "name": "MORGAN gl_auto",
+      "selection": "experimental_comparator",
+      "source_revision": "3.4",
+      "source_url": "https://sites.stat.washington.edu/thompson/Genepi/MORGAN/Morgan.shtml",
+      "nominal_version": "3.4",
+      "executable": "gl_auto",
+      "distribution": "operator_supplied",
+      "authorization": "operator_license_required",
+      "license_decision": "blocked",
+      "probe": null,
+      "licenses": [
+        {
+          "component": "MORGAN source under UW post-2006 acknowledgment agreement",
+          "license_id": "LicenseRef-UW-MORGAN-post2006",
+          "evidence_url": "https://sites.stat.washington.edu/thompson/Genepi/open_source.shtml",
+          "document_sha256": "3b8256d74c1d83c134ada676088becc1c9e96c59eac8e94ccd6e2e351da3b355"
+        }
+      ]
+    }
+  ]
+}

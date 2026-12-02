@@ -189,6 +189,17 @@ class InheritanceExpectationTests(unittest.TestCase):
         votes = [d or (u and (g1 or g2)) for d, u, g1, g2 in paths]
         self.assertEqual(expected_inherited_coverage(1, [2]), Fraction(sum(votes), len(votes)))
 
+    def test_t003_grandchildren_of_a_typed_child(self):
+        # Track one founder copy through three typed siblings, then two grandchildren of sibling 1.
+        represented = 0
+        for sibling1, sibling2, sibling3, gamete1, gamete2 in product((False, True), repeat=5):
+            children_have_copy = sibling1 or sibling2 or sibling3
+            grandchildren_have_copy = sibling1 and (gamete1 or gamete2)
+            visible = children_have_copy or grandchildren_have_copy
+            self.assertEqual(visible, children_have_copy)
+            represented += visible
+        self.assertEqual(Fraction(represented, 32), expected_inherited_coverage(3, []))
+
     def test_invalid_branch_counts(self):
         for children, branches in ((-1, []), (True, []), (0, [-1]), (0, [1.5])):
             with self.assertRaises(ValueError):

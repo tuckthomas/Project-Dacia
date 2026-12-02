@@ -37,6 +37,16 @@ These are links and candidates from plan §22, not pinned or licensed-for-redist
 
 For each candidate record: upstream URL, selected release/commit, acquisition command, SHA256/digest, build/test OS, runtime/compiler versions, license text and redistribution obligations, citations, expected input/output and coordinate conventions, known limitations, owner/reviewer. Verify the HAPI2 independent-nuclear-family behavior and ambiguity metadata, RECAP's IBD inputs, AlphaPeel recombination/priors/loops/ploidy and probability outputs, and GIGI/MORGAN dependencies. Treat population references, genetic maps and FASTA/chain files as separately licensed/versioned resources.
 
+## WP-00 review materials
+
+The owner selected a modular core with optional, separately supplied engines as the direction for evaluation. The decision, software and reference rights evidence, scalar marker contract, evaluation protocol and executable database trial are available for independent review. Public distribution and scientific release gates remain open.
+
+- [ADR-011 and outstanding legal decisions](adr/ADR-011-distribution.md)
+- [Primary-source inventory](science/engine-inventory.md) and [engine attribution and permission registry](../engines/registry/)
+- [Local capability discovery protocol](../engines/adapters/) and [scalar marker contract](../prototypes/markers/)
+- [Independent synthetic evaluation protocol](science/validation.md) and [pedigree database trial](../prototypes/pedigree/)
+- [Synthetic-only threat model](security/development-threat-model.md) and [draft rights-holder inquiry](operations/recap-rights-inquiry.md)
+
 ## Proposed first-wave assignments (not completed work)
 - Lead: WP-00, review and resolve ADRs, source/contract verification, decision log.
 - Platform: WP-01, isolated synthetic-only skeleton, dependency pins and CI bootstrap.
@@ -46,13 +56,13 @@ For each candidate record: upstream URL, selected release/commit, acquisition co
 ## Remaining decisions requiring owner input/review
 | Decision | Proposed baseline | Required action |
 |---|---|---|
-| Product source license | Unselected | Owner chooses after dependency/license audit |
+| Product source license | Apache-2.0 preferred for evaluation | Owner selects the core license after dependency and rights review |
 | Hosting and access | Private single-node Docker Compose | Specify hardware, OS, network/TLS, access model |
 | Reference assembly | GRCh38 proposed | Review liftover/allele validation, maps, resource terms |
 | Research data | Synthetic first | Approve eligible truth dataset and consent/licensing |
 | Validation | Plan §13/§17 provisional criteria | Independent reviewer ratifies metrics, calibration and error tradeoffs |
 | Security and consent | Local-first, least privilege, explicit sample consent | Approve keys, retention/deletion, backups, permitted uses |
-| Engine distribution | Isolated, version-pinned optional adapters | Resolve redistribution and user-supplied binary strategy |
+| Engine distribution | Owner selected Bring Your Own Engine for evaluation in ADR-011 | Verify rights and version compatibility separately for each engine. HAPI-RECAP remains optional |
 
 ## G0 stop conditions
 Do not declare WP-00 done or G0 passed merely because this register exists. All P0 candidates need pin/acquisition/license checks, ADRs need acceptance or blockers, contracts need review, and scientific validation design requires independent approval. See [issue #1](https://github.com/tuckthomas/Project-Dacia/issues/1).
