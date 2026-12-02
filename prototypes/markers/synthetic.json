@@ -1,0 +1,19 @@
+{
+  "assembly": "DaciaSynthetic-v1",
+  "markers": [[1,1,"A","G"], [1,2,"C","A"], [2,1,"T","C"]],
+  "catalog_sha256": "d24f1e20fe4b153ab06cb2c830675659ccff696fc40b183bdb47809e5d624c65",
+  "cases": [
+    {"case":"two_ref", "alleles":[0,0], "reason":null, "phase_set":null, "scalar":[0,3,0]},
+    {"case":"unordered_heterozygote", "alleles":[0,1], "reason":null, "phase_set":null, "scalar":[1,3,2]},
+    {"case":"two_alt", "alleles":[1,1], "reason":null, "phase_set":null, "scalar":[2,3,3]},
+    {"case":"one_ref", "alleles":[0,null], "reason":null, "phase_set":null, "scalar":[3,1,0]},
+    {"case":"one_alt", "alleles":[1,null], "reason":null, "phase_set":null, "scalar":[3,1,1]},
+    {"case":"partial_on_second_local_haplotype", "alleles":[null,1], "reason":null, "phase_set":"synthetic-block", "scalar":[3,2,2]},
+    {"case":"phased_heterozygote", "alleles":[1,0], "reason":null, "phase_set":"synthetic-block", "scalar":[1,3,1]},
+    {"case":"neither_known", "alleles":[null,null], "reason":"unresolved", "phase_set":null, "scalar":[3,0,0]},
+    {"case":"assay_absent", "alleles":[null,null], "reason":"not_assayed", "phase_set":null, "scalar":[3,0,0]},
+    {"case":"assayed_no_call", "alleles":[null,null], "reason":"no_call", "phase_set":null, "scalar":[3,0,0]},
+    {"case":"disputed", "alleles":[null,null], "reason":"conflict", "phase_set":null, "scalar":[3,0,0]},
+    {"case":"qc_suppressed", "alleles":[null,null], "reason":"excluded", "phase_set":null, "scalar":[3,0,0]}
+  ]
+}
