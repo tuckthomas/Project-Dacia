@@ -287,7 +287,9 @@ class ReportBrowserTests(unittest.TestCase):
                 main.get_by_role("button", name="Table", exact=True).click()
                 target = next(person["label"] for person in report["pedigree"]["persons"]
                               if person["id"] == report["target_id"])
+                main.get_by_role("region", name="Relationship table", exact=True).get_by_role("button", name=target, exact=True).first.click()
                 expect(main.get_by_role("heading", name=target, level=3, exact=True)).to_be_visible()
+                main.get_by_role("button", name="Close panel").click()
                 if family == "olt":
                     self.assertEqual(target, "Elena Popescu (1932)")
                 family_table = main.get_by_role("region", name="Relationship table", exact=True)
@@ -305,6 +307,7 @@ class ReportBrowserTests(unittest.TestCase):
         pair = next(people for people in families_by_name.values()
                     if len({person["label"] for person in people}) > 1)
         distinct = list({person["label"]: person for person in pair}.values())
+        page.get_by_role("button", name="Find a person").click()
         search = page.get_by_role("searchbox", name="Search people by name or ID")
         for person in distinct[:2]:
             search.fill(person["id"])

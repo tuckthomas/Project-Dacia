@@ -39,6 +39,12 @@ Build an independent, self-hosted genetic genealogy and ancestral genome reconst
 
 Separate observed calls, inherited coverage, reconstructable genotypes, inferred calls, and unresolved values. Maintain immutable input/output manifests, source and coordinate conventions, consent-aware dependency invalidation, and independent held-out truth. A private repo is not a secure storage location for DNA.
 
+## Readable interface and tree workspace (WP-15 / PRO-20)
+
+- Use the shared `--text-*` roles in `apps/web/src/styles.css` for all visible interface text. At a standard 16px browser default the minimum is 18px, controls are 19px, and body text, inputs, table values and tree names are at least 20px. Keep the role hierarchy and respect larger browser font preferences. Wrap content, enlarge its container or provide scrolling when space is limited.
+- Give the demo and each study a directly reachable full-page tree. Open to the whole pedigree with the focal person's relatives nearby. The default canvas must use at least 95% of the viewport width and 80% of desktop or 75% of phone/tablet height. Keep the center unobstructed and open search and profile details on demand. Preserve keyboard navigation, the relationship table and panning. At overview scale use a single zoomable map with a visible location rectangle, a keyboard return to readable cards and a searchable directory.
+- Vite checks typography on startup, edits and production builds. Run `pnpm --dir apps/web check:ui` and the Chromium suite in `tests/web/test_readability.py` when changing the UI. Extend its route/state coverage when adding a screen. The **UI readability / Typography and tree workspace** workflow runs on pushes and pull requests. Keep both source and rendered checks passing before merging UI changes.
+
 ## Execution and review checklist
 - [ ] Relevant WP issue, scope and dependency status identified.
 - [ ] ADR/contract decisions approved or explicitly provisional; no unapproved integration.

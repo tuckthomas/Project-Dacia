@@ -131,13 +131,13 @@ export interface Position {
   y: number;
 }
 
-const nodeSpacing = 176;
-const rowSpacing = 140;
-export const nodeWidth = 150;
-export const nodeHeight = 68;
+const nodeSpacing = 280;
+const rowSpacing = 180;
+export const nodeWidth = 248;
+export const nodeHeight = 102;
 export const topPadding = 40;
 
-export function layoutBranch(people: PeopleIndex, included: ReadonlySet<string>) {
+export function layoutBranch(people: PeopleIndex, included: ReadonlySet<string>, focusId?: string) {
   const nodes = [...included].flatMap((id) => people.get(id) ?? []);
   const relationships = nodes.flatMap((person) => person.children.filter(
     (edge) => included.has(edge.child_id),
@@ -193,6 +193,42 @@ export function layoutBranch(people: PeopleIndex, included: ReadonlySet<string>)
     }));
   });
 
+  // Keep the focal person's close relatives together across generations. Centering
+  // each entire generation can otherwise place both parents several screens away.
+  if (focusId && included.has(focusId)) {
+    const distances = new Map([[focusId, 0]]);
+    const pending = [focusId];
+    for (const id of pending) {
+      const person = people.get(id)!;
+      const next = distances.get(id)! + 1;
+      const neighbors = [...person.parents.map(edge => edge.parent_id), ...person.children.map(edge => edge.child_id)];
+      for (const neighbor of neighbors) {
+        if (!included.has(neighbor) || distances.has(neighbor)) continue;
+        distances.set(neighbor, next);
+        pending.push(neighbor);
+      }
+    }
+    let left = 0;
+    let right = 0;
+    for (const row of rows) {
+      const closest = row.reduce((best, person) => Math.min(best, distances.get(person.id) ?? Infinity), Infinity);
+      const near = row.filter(person => (distances.get(person.id) ?? Infinity) === closest);
+      const first = row.indexOf(near[0]);
+      const other = row.filter(person => (distances.get(person.id) ?? Infinity) !== closest);
+      const ordered = [...other.slice(0, first), ...near, ...other.slice(first)];
+      const center = first + (near.length - 1) / 2;
+      ordered.forEach((person, index) => {
+        const x = (index - center) * nodeSpacing;
+        positions.get(person.id)!.x = x;
+        left = Math.min(left, x);
+        right = Math.max(right, x);
+      });
+    }
+    const extent = Math.max(right - left + nodeWidth + 64, 550);
+    const shift = (extent - (right - left)) / 2 - left;
+    for (const position of positions.values()) position.x += shift;
+    return { nodes: rows.flat(), relationships, width: extent, height, positions };
+  }
   return { nodes: rows.flat(), relationships, width, height, positions };
 }
 

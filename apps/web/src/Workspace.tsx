@@ -98,7 +98,14 @@ function RelationshipTable({ relationships, people, selectedId, onSelect, filter
   </div>;
 }
 
-export function Workspace({ pedigree, initialPersonId }: { pedigree: Pedigree; initialPersonId?: string }) {
+interface WorkspaceProps {
+  pedigree: Pedigree;
+  initialPersonId?: string;
+  title?: string;
+  reportHref?: string;
+}
+
+export function Workspace({ pedigree, initialPersonId, title, reportHref }: WorkspaceProps) {
   const people = useMemo(() => indexPeople(pedigree), [pedigree]);
   const [focusId, setFocusId] = useState(() => {
     if (initialPersonId && people.has(initialPersonId)) return initialPersonId;
@@ -107,13 +114,20 @@ export function Workspace({ pedigree, initialPersonId }: { pedigree: Pedigree; i
   const [selectedId, setSelectedId] = useState(focusId);
   const [expanded, setExpanded] = useState<ReadonlySet<string>>(() => new Set([focusId]));
   const [view, setView] = useState<'tree' | 'table'>('tree');
+  const [wholeFamily, setWholeFamily] = useState(Boolean(title));
+  const [panel, setPanel] = useState<'people' | 'profile'>();
+  const [optionsOpen, setOptionsOpen] = useState(false);
+  const optionsButton = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLElement>(null);
+  const panelTrigger = useRef<HTMLElement | null>(null);
+  const findButton = useRef<HTMLButtonElement>(null);
   const [query, setQuery] = useState('');
   const [reveal, setReveal] = useState<{ id: string }>();
   const searchInput = useRef<HTMLInputElement>(null);
   const treeHeading = useRef<HTMLHeadingElement>(null);
   const focusTreeHeading = useRef(false);
-  const included = useMemo(() => branchPeople(people, focusId, expanded), [people, focusId, expanded]);
-  const layout = useMemo(() => layoutBranch(people, included), [people, included]);
+  const included = useMemo(() => wholeFamily ? new Set(people.keys()) : branchPeople(people, focusId, expanded), [people, focusId, expanded, wholeFamily]);
+  const layout = useMemo(() => layoutBranch(people, included, focusId), [people, included, focusId]);
   const focus = people.get(focusId);
   const selected = people.get(selectedId);
   const search = query.trim().toLocaleLowerCase();
@@ -129,13 +143,40 @@ export function Workspace({ pedigree, initialPersonId }: { pedigree: Pedigree; i
   }, [reveal]);
 
   function changeFocus(id: string) {
+    setWholeFamily(false);
     setFocusId(id);
     setExpanded(new Set([id]));
     setReveal({ id });
   }
 
+  function openPanel(next: 'people' | 'profile') {
+    setOptionsOpen(false);
+    const active = document.activeElement;
+    if (active instanceof HTMLElement && !panelRef.current?.contains(active)) panelTrigger.current = active;
+    setPanel(next);
+  }
+
+  function closePanel() {
+    setPanel(undefined);
+    const trigger = panelTrigger.current;
+    (trigger?.isConnected ? trigger : findButton.current)?.focus({ preventScroll: true });
+  }
+
+  function closeOptions() {
+    if (optionsOpen) optionsButton.current?.focus();
+    setOptionsOpen(false);
+  }
+
+  useLayoutEffect(() => {
+    if (!panel) return;
+    const target = panel === 'people' ? searchInput.current : panelRef.current?.querySelector<HTMLElement>('#profile-title');
+    target?.focus({ preventScroll: true });
+    if (panelRef.current) panelRef.current.scrollTop = 0;
+  }, [panel]);
+
   function selectProfile(id: string) {
     setSelectedId(id);
+    openPanel('profile');
     if (included.has(id)) setReveal({ id });
     else changeFocus(id);
   }
@@ -155,30 +196,56 @@ export function Workspace({ pedigree, initialPersonId }: { pedigree: Pedigree; i
     <p>The synthetic dataset contains no profiles to browse.</p>
   </section>;
 
-  return <div className="workspace">
+  return <div className="workspace" onKeyDown={(event) => {
+    if (event.key === 'Escape' && panel) { event.preventDefault(); closePanel(); }
+    else if (event.key === 'Escape' && optionsOpen) closeOptions();
+  }}>
     <section className="pane pedigree-pane" aria-labelledby="pedigree-title">
       <div className="pane-heading">
-        <div><h2 id="pedigree-title" ref={treeHeading} tabIndex={-1}>Pedigree</h2>
+        <div className="workspace-identity">
+          {title ? <h1 id="pedigree-title" ref={treeHeading} tabIndex={-1}>{title}</h1>
+            : <h2 id="pedigree-title" ref={treeHeading} tabIndex={-1}>Pedigree</h2>}
           <p className="pane-subtitle">{view === 'tree'
             ? `${included.size} of ${people.size} profiles visible`
             : `${filteredRelationships.length} ${filteredRelationships.length === 1 ? 'relationship' : 'relationships'}`}
           </p>
         </div>
-        <div className="view-switch" role="group" aria-label="Pedigree view">
-          <button type="button" aria-pressed={view === 'tree'} onClick={() => setView('tree')}><span className="icon icon-tree" aria-hidden="true" /> Tree</button>
-          <button type="button" aria-pressed={view === 'table'} onClick={() => setView('table')}><span className="icon icon-table" aria-hidden="true" /> Table</button>
+        <div className="workspace-tools">
+          <button className="tree-options-button" type="button" ref={optionsButton} aria-controls="tree-view-options"
+            aria-expanded={optionsOpen} onClick={() => { setPanel(undefined); setOptionsOpen(!optionsOpen); }}>Tree options</button>
+          <div id="tree-view-options" className="tree-view-options" data-open={optionsOpen}>
+            {reportHref && <a className="study-link" href={reportHref}>Read study</a>}
+            {view === 'tree' && <select aria-label="Tree coverage" value={wholeFamily ? 'all' : 'branch'} onChange={(event) => {
+              setWholeFamily(event.target.value === 'all');
+              setReveal({ id: focusId });
+              closeOptions();
+            }}>
+              <option value="all">Whole family</option>
+              <option value="branch">Focused branch</option>
+            </select>}
+            <div className="view-switch" role="group" aria-label="Pedigree view">
+              <button type="button" aria-pressed={view === 'tree'} onClick={() => { setView('tree'); closeOptions(); }}><span className="icon icon-tree" aria-hidden="true" /> Tree</button>
+              <button type="button" aria-pressed={view === 'table'} onClick={() => { setView('table'); closeOptions(); }}><span className="icon icon-table" aria-hidden="true" /> Table</button>
+            </div>
+          </div>
+          <button ref={findButton} type="button" className="find-person" aria-expanded={Boolean(panel)} aria-controls="people-panel" onClick={() => {
+            if (panel === 'people') closePanel();
+            else openPanel('people');
+          }}>Find a person</button>
         </div>
       </div>
-      <a className="people-shortcut" href="#profile-search">Find a person</a>
       {view === 'tree'
         ? <Tree layout={layout} focus={focus} selectedId={selected.id} selectedFromDirectory={reveal}
-          expanded={expanded} onSelect={setSelectedId} onToggleBranch={toggleBranch} onShowTable={() => setView('table')} />
+          expanded={expanded} onSelect={(id) => { setSelectedId(id); openPanel('profile'); }}
+          onToggleBranch={wholeFamily ? undefined : toggleBranch} onShowTable={() => setView('table')} />
         : <RelationshipTable relationships={filteredRelationships} people={people} selectedId={selected.id} onSelect={selectProfile} filtered={Boolean(search)} />}
     </section>
 
-    <aside className="pane people-pane" aria-labelledby="people-title">
+    <aside ref={panelRef} id="people-panel" className="pane people-pane" data-panel={panel} hidden={!panel} aria-labelledby="people-title">
+      <button type="button" className="drawer-close" onClick={closePanel}>Close panel</button>
       <section className="people-directory">
         <div className="directory-heading"><h2 id="people-title">People</h2><span className="directory-count">{people.size}</span></div>
+        <p className="pane-subtitle">Read-only workspace</p>
         <form role="search" onSubmit={(event) => { event.preventDefault(); if (results.length) selectProfile(results[0].id); }}>
           <label htmlFor="profile-search" className="sr-only">Search people by name or ID</label>
           <div className="search-field"><span className="icon icon-search" aria-hidden="true" />
@@ -202,6 +269,7 @@ export function Workspace({ pedigree, initialPersonId }: { pedigree: Pedigree; i
         onFocus={selected.id !== focus.id || view === 'table' ? () => {
           focusTreeHeading.current = true;
           changeFocus(selected.id);
+          setPanel(undefined);
           setView('tree');
         } : undefined} />
     </aside>

@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "test": "node --experimental-strip-types --test",
     "typecheck": "tsc --noEmit",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:ui": "node --experimental-strip-types tools/readability.ts"
   },
   "dependencies": {
     "react": "^19.0.0",
@@ -19,6 +20,7 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0",
     "@vitejs/plugin-react": "^4.4.0",
+    "postcss": "8.5.34",
     "typescript": "~5.8.3",
     "vite": "^6.3.0"
   }

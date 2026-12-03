@@ -11,6 +11,7 @@ from playwright.sync_api import expect, sync_playwright
 
 ORIGIN = os.environ.get("DACIA_RECONSTRUCTION_BASE_URL")
 BASE = "/api/v1/reconstructions"
+READABILITY = Path(__file__).with_name("readability.js").read_text(encoding="utf-8")
 STATES = {"two_copy": "Two copies", "one_copy": "One copy", "unresolved": "Unresolved", "conflict": "Conflict"}
 
 
@@ -52,6 +53,7 @@ class ReconstructionBrowserTests(unittest.TestCase):
         self.assertEqual((job["family"], job["method"]), (family, method))
         timeout = 660_000 if method == "alphapeel-linked" else 60_000
         expect(panel.get_by_text("Completed", exact=True)).to_be_visible(timeout=timeout)
+        self.assertEqual(page.evaluate(READABILITY), [], "Readable text on completed job and marker results")
         download = panel.get_by_role("link", name="Download result JSON", exact=True)
         expect(download).to_have_attribute("href", f"{BASE}/{job['id']}/result")
         return job["id"], download

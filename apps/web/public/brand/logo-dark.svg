@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="Project Dacia logo">
+  <g fill="#92d5bb">
+    <path fill-rule="evenodd" d="M84 48H244C359 48 452 141 452 256S359 464 244 464H84A24 24 0 0 1 60 440V72A24 24 0 0 1 84 48ZM138 120V392H244C319 392 380 331 380 256S319 120 244 120Z"/>
+    <path fill="none" stroke="#92d5bb" stroke-width="20" stroke-linecap="round" stroke-linejoin="round" d="M138 256H197C245 256 250 217 275 195L297 181M197 256C245 256 250 295 275 317L297 331"/>
+    <circle cx="177" cy="256" r="28"/>
+    <circle cx="297" cy="181" r="28"/>
+    <circle cx="297" cy="331" r="28"/>
+  </g>
+</svg>

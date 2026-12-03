@@ -97,9 +97,13 @@ class PedigreeBrowserTests(unittest.TestCase):
         self.assertEqual(ready.status, 200)
         self.assertEqual(ready.json()["mode"], "synthetic-development")
         expect(self.page.get_by_text("Synthetic preview", exact=True)).to_be_visible()
+        expect(self.canvas.locator("[data-person]")).to_have_count(len(self.fixture["persons"]))
+        self.page.get_by_role("button", name="Find a person").click()
         expect(self.page.get_by_text("Read-only workspace", exact=True)).to_be_visible()
         expect(self.page.get_by_role("heading", name="Laurel Vale", level=3)).to_be_visible()
         expect(self.page.get_by_role("list", name="All profiles").get_by_role("listitem")).to_have_count(24)
+        self.page.get_by_role("button", name="Close panel").click()
+        self.page.get_by_role("combobox", name="Tree coverage").select_option("branch")
         self.checkpoint("pedigree-desktop.png")
 
         children = [person for person in self.fixture["persons"] if person["id"].startswith("synthetic-child-")]
@@ -108,6 +112,7 @@ class PedigreeBrowserTests(unittest.TestCase):
             label = person["label"]
             self.canvas.get_by_role("button", name=label, exact=True).click()
             expect(self.page.get_by_role("heading", name=label, level=3)).to_be_visible()
+            self.page.get_by_role("button", name="Close panel").click()
 
         expect(self.canvas.get_by_role("button", name="Flint Reed", exact=True)).to_have_count(0)
         self.canvas.get_by_role("button", name="Expand children of Rowan Reed", exact=True).click()
@@ -118,6 +123,7 @@ class PedigreeBrowserTests(unittest.TestCase):
         parent = self.page.get_by_role("region", name="Flint Reed").get_by_role("button", name="Rowan Reed Biological")
         parent.click()
         expect(self.page.get_by_role("heading", name="Rowan Reed", level=3)).to_be_visible()
+        self.page.get_by_role("button", name="Close panel").click()
         collapse.click()
         expect(self.canvas.get_by_role("button", name="Flint Reed", exact=True)).to_have_count(0)
         expect(self.canvas.get_by_role("button", name="Expand children of Rowan Reed", exact=True)).to_have_attribute("aria-expanded", "false")
@@ -125,6 +131,7 @@ class PedigreeBrowserTests(unittest.TestCase):
 
     def test_search_and_refocus(self):
         self.open_workspace()
+        self.page.get_by_role("button", name="Find a person").click()
         self.search.fill("  fErN VaLe  ")
         search_results = self.page.get_by_role("list", name="Search results")
         expect(search_results.get_by_role("listitem")).to_have_count(1)
@@ -191,7 +198,7 @@ class PedigreeBrowserTests(unittest.TestCase):
         focus_tree = self.page.get_by_role("button", name="Focus tree on Aster Vale")
         self.tab_to(focus_tree, limit=110)
         self.page.keyboard.press("Enter")
-        expect(self.page.get_by_role("heading", name="Pedigree", exact=True)).to_be_focused()
+        expect(self.page.get_by_role("heading", name="Family tree", exact=True)).to_be_focused()
         expect(self.canvas.get_by_role("button", name="Aster Vale", exact=True)).to_have_attribute("aria-pressed", "true")
         branch = self.canvas.get_by_role("button", name="Collapse children of Aster Vale", exact=True)
         self.tab_to(branch)
@@ -210,13 +217,15 @@ class PedigreeBrowserTests(unittest.TestCase):
         self.page.get_by_role("button", name="Zoom out").tap()
         self.assertEqual(self.zoom_percentage(), fitted_zoom)
 
-        self.page.get_by_role("link", name="Find a person").tap()
+        self.page.get_by_role("button", name="Find a person").tap()
         expect(self.search).to_be_focused()
         self.search.fill("Rowan Reed")
         results = self.page.get_by_role("list", name="Search results")
         results.get_by_role("button", name=re.compile(r"Rowan Reed")).tap()
         expect(self.page.get_by_role("heading", name="Rowan Reed", level=3)).to_be_visible()
 
+        self.page.get_by_role("button", name="Close panel").tap()
+        self.page.get_by_role("button", name="Tree options").tap()
         self.page.get_by_role("button", name="Table", exact=True).tap()
         table = self.page.get_by_role("table")
         expect(table.get_by_role("row")).to_have_count(5)

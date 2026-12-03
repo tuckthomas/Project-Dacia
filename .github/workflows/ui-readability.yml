@@ -1,0 +1,32 @@
+name: UI readability
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  readability:
+    name: Typography and tree workspace
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '22'
+      - name: Build with the typography guard
+        working-directory: apps/web
+        run: |
+          corepack pnpm@10.28.2 import
+          corepack pnpm@10.28.2 install --frozen-lockfile --ignore-scripts
+          node --experimental-strip-types --test test/readability.test.mjs
+          node --run build
+      - name: Check rendered text and navigable canvas space in Chromium
+        run: |
+          python3 -m venv "$RUNNER_TEMP/readability"
+          source "$RUNNER_TEMP/readability/bin/activate"
+          pip install -r tests/web/requirements.txt
+          playwright install --with-deps chromium
+          (cd apps/web && node --run preview -- --host 127.0.0.1 --port 5173 --strictPort) &
+          curl --fail --retry 15 --retry-delay 1 --retry-all-errors http://127.0.0.1:5173/
+          python -m unittest discover -s tests/web -p 'test_readability.py' -v
