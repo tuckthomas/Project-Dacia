@@ -129,6 +129,20 @@ class ReadableWorkspaceTests(unittest.TestCase):
             self.assert_readable(page)
             self.assertGreaterEqual(page.locator(".node-name").first.evaluate("e=>parseFloat(getComputedStyle(e).fontSize)"), 25)
 
+    def test_primary_navigation_destinations_are_readable(self):
+        for width, height in (SCREENS[0], SCREENS[-1]):
+            page = self.page(width, height)
+            page.goto("/reports")
+            destinations = page.get_by_role("navigation", name="Main navigation").locator("a[href]").evaluate_all(
+                "links => [...new Set(links.filter(a=>a.origin===location.origin).map(a=>a.pathname))]"
+            )
+            self.assertTrue(destinations)
+            for path in destinations:
+                with self.subTest(path=path, width=width):
+                    page.goto(path, wait_until="networkidle")
+                    expect(page.get_by_role("main").get_by_role("heading", level=1)).to_be_visible()
+                    self.assert_readable(page)
+
     def test_double_browser_font_size_reflows_and_preserves_navigation(self):
         page = self.page(390, 844)
         cdp = page.context.new_cdp_session(page)
@@ -156,9 +170,21 @@ class ReadableWorkspaceTests(unittest.TestCase):
         page.add_style_tag(content=".node-name {transform: scale(.5)}")
         self.assertTrue(any("node-name" in issue for issue in page.evaluate(AUDIT)))
         page.get_by_role("button", name="Find a person").click()
-        page.add_style_tag(content=".find-person, .search-field input {font-size:var(--text-note)}")
+        page.evaluate("""() => {
+          const button = document.querySelector('.find-person');
+          const span = document.createElement('span');
+          span.className = 'future-action-label';
+          span.textContent = button.textContent;
+          button.replaceChildren(span);
+          const paragraph = document.createElement('p');
+          paragraph.className = 'future-prose';
+          paragraph.textContent = 'Synthetic test paragraph';
+          document.body.append(paragraph);
+        }""")
+        page.add_style_tag(content=".find-person, .search-field input, .future-prose {font-size:var(--text-note)}")
         problems = page.evaluate(AUDIT)
-        self.assertTrue(any("find-person" in issue for issue in problems))
+        self.assertTrue(any("future-action-label" in issue for issue in problems))
+        self.assertTrue(any("future-prose" in issue for issue in problems))
         self.assertTrue(any("input" in issue for issue in problems))
         page.get_by_role("button", name="Close panel").click()
         page.add_style_tag(content=".tree-page .tree-viewport {flex:none;width:55vw;height:32vh}")

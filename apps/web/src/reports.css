@@ -394,7 +394,7 @@
 .guide-model-cohort strong {
   display: block;
   color: var(--accent-strong);
-  font-size: var(--text-note);
+  font-size: var(--text-body);
 }
 
 .guide-yield {

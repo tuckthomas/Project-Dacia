@@ -22,8 +22,12 @@
     }
     const scale = Math.min(Math.hypot(matrix.a, matrix.b), Math.hypot(matrix.c, matrix.d)) * zoom;
     const pixels = parseFloat(getComputedStyle(el, pseudo).fontSize) * scale;
-    const role = el.matches('input,textarea,td,.node-name,.directory-description strong,.report-card-description,.guide-intro p') ||
-      el.closest('td') ? 1.25 : el.matches('button,select,nav a,.report-download,.report-card-actions a') ? 1.1875 : 1.125;
+    const control = el.closest('button,[role="button"],select,nav a,.report-download,.report-card-actions a');
+    const supporting = el.closest('small,.avatar,.relative-kind,.demo-badge,.pane-subtitle,.report-card-region,.report-category,.section-label,.tree-focus,.no-relatives');
+    let role = 1.125;
+    if (el.closest('input,textarea,td,.node-name,.directory-description strong')) role = 1.25;
+    else if (control && !supporting) role = 1.1875;
+    else if (el.closest('p') && !supporting) role = 1.25;
     const floor = role * rem;
     if (pixels + .05 < floor) issues.add(el.localName + '.' + [...el.classList].join('.') + (pseudo || '') + ' at ' + pixels.toFixed(1) + 'px');
   }
