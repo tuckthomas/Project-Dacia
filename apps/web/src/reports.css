@@ -853,11 +853,22 @@
     border-left: 0;
   }
 
-  .report-cover-meta {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: .35rem .7rem;
+  .report-cover {
+    padding: 1rem;
+    gap: .9rem;
   }
-  .report-cover-meta > div:last-child { grid-column: 1 / -1; }
+  .report-cover .report-run-link { margin-top: .5rem; }
+  .report-cover-meta {
+    grid-template-columns: minmax(0, 1fr);
+    gap: .3rem;
+  }
+  .report-cover-meta > div {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0 .65rem;
+  }
+  .report-cover-meta dd { margin: 0; }
 
   .evidence-legend {
     grid-template-columns: minmax(0, 1fr);
