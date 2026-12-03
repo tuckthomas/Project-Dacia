@@ -57,7 +57,94 @@ export function inspectSource(file: string, source: string): string[] {
   } else if (/\.[cm]?[jt]sx?$/.test(file)) {
     const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
     const isFont = (key: string) => /^(fontSize|font-size|font|--text-[\w-]+)$/.test(key);
+    function literals(node: ts.Node | undefined): string[] {
+      if (!node) return [];
+      if (ts.isStringLiteralLike(node) || ts.isNumericLiteral(node)) return [node.text];
+      function combine(left: string[], right: string[]) {
+        if (left.length * right.length > 64) {
+          fail(tree.getLineAndCharacterOfPosition(node!.getStart()).line + 1, 'Use semantic typography instead of generating utility combinations');
+          return ['<dynamic>'];
+        }
+        return left.flatMap(a => right.map(b => a + b));
+      }
+      if (ts.isConditionalExpression(node)) return [...literals(node.whenTrue), ...literals(node.whenFalse)];
+      if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.PlusToken) {
+        return combine(literals(node.left).length ? literals(node.left) : ['<dynamic>'],
+          literals(node.right).length ? literals(node.right) : ['<dynamic>']);
+      }
+      if (ts.isTemplateExpression(node)) {
+        let values = [node.head.text];
+        for (const span of node.templateSpans) {
+          const choices = literals(span.expression);
+          values = combine(values, choices.length ? choices : ['<dynamic>']).map(value => value + span.literal.text);
+        }
+        return values;
+      }
+      const values: string[] = [];
+      ts.forEachChild(node, child => { values.push(...literals(child)); });
+      return values;
+    }
+    function attribute(node: ts.JsxOpeningLikeElement, name: string) {
+      return node.attributes.properties.find((prop): prop is ts.JsxAttribute => ts.isJsxAttribute(prop) && prop.name.getText(tree) === name);
+    }
+    function classes(node: ts.JsxOpeningLikeElement) {
+      return literals(attribute(node, 'className')?.initializer).join(' ');
+    }
+    function separateSurface(node: ts.JsxOpeningLikeElement) {
+      return node.tagName.getText(tree) === 'dialog' || Boolean(attribute(node, 'popover')) ||
+        literals(attribute(node, 'role')?.initializer).some(role => role === 'dialog' || role === 'alertdialog');
+    }
+    function bordered(node: ts.JsxOpeningLikeElement) {
+      const name = node.tagName.getText(tree);
+      if (name === 'Surface') {
+        const variants = literals(attribute(node, 'variant')?.initializer);
+        return variants.length !== 1 || variants[0] !== 'inset';
+      }
+      if (/^(Card|Panel)$/.test(name)) return true;
+      if (!/^(div|section|article|aside|figure|details|li|dl)$/.test(name)) return false;
+      if (/(?:^|\s)(?:[\w-]+:)*border(?:-(?:[1-9]\d*|\[(?:\d*\.)?\d+(?:px|rem|em)\]))?(?:\s|$)/.test(classes(node))) return true;
+      // Also catch literal inline card borders; computed CSS is checked in Chromium.
+      const style = attribute(node, 'style')?.initializer;
+      let hasBorder = false;
+      if (style) {
+        function findBorder(child: ts.Node) {
+          if (ts.isPropertyAssignment(child) && /^(border|borderWidth)$/.test(child.name.getText(tree).replace(/['"]/g, '')) &&
+            !/^(0|none)$/.test(child.initializer.getText(tree).replace(/['"]/g, ''))) hasBorder = true;
+          ts.forEachChild(child, findBorder);
+        }
+        findBorder(style);
+      }
+      return hasBorder;
+    }
     function visit(node: ts.Node) {
+      const line = tree.getLineAndCharacterOfPosition(node.getStart()).line + 1;
+      if ((ts.isStringLiteralLike(node) || ts.isTemplateExpression(node) || ts.isBinaryExpression(node)) &&
+        literals(node).some(value => utility.test(value) || /\btext-(?:\[)?<dynamic>/.test(value))) {
+        fail(line, 'Use a shared typography role instead of a font-size utility');
+      }
+      if (ts.isJsxOpeningElement(node) || ts.isJsxSelfClosingElement(node)) {
+        const name = node.tagName.getText(tree);
+        const graphic = attribute(node, 'aria-hidden')?.initializer?.getText(tree).replace(/[{}'"\s]/g, '') === 'true';
+        const action = name === 'ActionTag' || name === 'button' && Boolean(attribute(node, 'onClick')) ||
+          name === 'a' && Boolean(attribute(node, 'href'));
+        const tokens = classes(node).split(/\s+/).map(value => value.split(':').at(-1) ?? value);
+        if (!action && !graphic && tokens.includes('rounded-full') &&
+          tokens.some(value => value.startsWith('bg-') && !['bg-transparent', 'bg-inherit', 'bg-none'].includes(value))) {
+          fail(line, 'Decorative pill badges are forbidden; use plain Text or an ActionTag with an action');
+        }
+        if (bordered(node) && !separateSurface(node)) {
+          for (let parent: ts.Node | undefined = node.parent; parent; parent = parent.parent) {
+            // node.parent is its own JSX element; only inspect enclosing elements.
+            if (ts.isJsxElement(parent) && parent.openingElement !== node) {
+              if (separateSurface(parent.openingElement)) break;
+              if (bordered(parent.openingElement)) {
+                fail(line, 'Nested bordered cards are forbidden; use a borderless Surface variant="inset"');
+                break;
+              }
+            }
+          }
+        }
+      }
       if (ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateExpression(node)) {
         inlineCSS(node.getText(tree).slice(1, -1), tree.getLineAndCharacterOfPosition(node.getStart()).line + 1);
       }
@@ -93,7 +180,7 @@ export function inspectSource(file: string, source: string): string[] {
       font(m[1] ?? m[3], (m[2] ?? m[4]).trim(), source.slice(0, m.index).split('\n').length);
     }
   }
-  for (const [index, line] of source.split('\n').entries()) {
+  if (!/\.[cm]?[jt]sx?$/.test(file)) for (const [index, line] of source.split('\n').entries()) {
     if (utility.test(line)) fail(index + 1, 'Use a shared typography role instead of a font-size utility');
   }
   return errors;

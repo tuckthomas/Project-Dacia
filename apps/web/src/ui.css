@@ -1,0 +1,30 @@
+.ui-text[data-variant='body'], .ui-text[data-variant='mono'] {
+  font-size: var(--text-body);
+}
+.ui-text[data-variant='label'] { font-size: var(--text-note); }
+.ui-text[data-variant='heading'] { font-size: var(--text-subheading); }
+.ui-text[data-variant='mono'] { font-family: ui-monospace, monospace; }
+:where(.ui-surface[data-surface='section']) {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  background: var(--surface);
+}
+.ui-surface[data-surface='inset'] {
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.ui-action-tag {
+  min-height: 44px;
+  padding: .3rem .65rem;
+  border: 1px solid var(--line);
+  border-radius: .4rem;
+  background: var(--surface);
+  color: var(--accent-strong);
+  font-size: var(--text-control);
+  cursor: pointer;
+}
+.ui-action-tag:hover:enabled { background: var(--soft); }

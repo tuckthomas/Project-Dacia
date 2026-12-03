@@ -42,3 +42,54 @@ test('lowering the shared minimum or flattening the hierarchy fails the guard', 
     assert.ok(inspectSource('src/styles.css', change).length);
   }
 });
+
+test('micro-font classes fail in JSX literals, templates, helpers and responsive variants', () => {
+  for (const utility of ['text-xs', 'text-[10px]', 'text-[11px]', 'text-[12px]', 'text-[13px]']) {
+    for (const source of [
+      `<span className="${utility}"/>`,
+      `<span className={\`md:hover:${utility} \${active ? 'selected' : ''}\`}/>`,
+      `<span className={classes('flex', active && '${utility}')}/>`,
+    ]) assert.match(inspectSource('src/future.tsx', source).join('\n'), /font-size utility/, source);
+  }
+  assert.deepEqual(inspectSource('src/future.tsx', '// text-xs is forbidden\n<Text variant="label">Count</Text>'), []);
+  for (const source of [
+    '<span className={`text-${small ? "xs" : "sm"}`}>Label</span>',
+    '<span className={"text-" + "xs"}>Label</span>',
+    '<span className={`text-[${12}px]`}>Label</span>',
+    '<span className={`text-${size}`}>Label</span>',
+  ]) assert.match(inspectSource('src/future.tsx', source).join('\n'), /font-size utility/, source);
+});
+
+test('static tinted pills and nested bordered cards fail the source guard', () => {
+  for (const source of [
+    '<span className="rounded-full bg-green-100">Metadata</span>',
+    '<div className={`rounded-full ${active ? "bg-green-100" : "bg-slate-100"}`}>Metadata</div>',
+    '<Surface><div><Surface>Nested</Surface></div></Surface>',
+    '<Surface><Surface variant={active ? "inset" : "section"}>Nested</Surface></Surface>',
+    '<div className="rounded border"><section className="border-2 rounded">Nested</section></div>',
+    '<section style={{border:"1px solid green"}}><div style={{borderWidth:1}}>Nested</div></section>',
+  ]) assert.ok(inspectSource('src/future.tsx', source).length, source);
+  for (const source of [
+    '<Surface><Surface variant="inset">Content</Surface></Surface>',
+    '<Surface><button className="border">Action</button></Surface>',
+    '<Surface><div className="border-t">Divider</div></Surface>',
+    '<Surface><div className="border-0">Borderless</div></Surface>',
+    '<Text variant="label">Static metadata</Text>',
+    '<ActionTag label="Filter" onRemove={() => remove()}/>',
+    '<button className="rounded-full bg-green-100" onClick={() => filter()}>Filter</button>',
+    '<a className="rounded-full bg-green-100" href="/reports">Reports</a>',
+    '<span aria-hidden="true" className="rounded-full bg-green-100">AB</span>',
+    '<Surface><dialog open><Surface>Dialog content</Surface></dialog></Surface>',
+    '<Surface><div popover><Surface>Popover content</Surface></div></Surface>',
+  ]) assert.deepEqual(inspectSource('src/future.tsx', source), [], source);
+});
+
+test('a forbidden pattern in an unimported feature blocks the build check', t => {
+  const root = mkdtempSync(join(tmpdir(), 'dacia-pattern-'));
+  t.after(() => rmSync(root, {recursive:true, force:true}));
+  mkdirSync(join(root, 'src'));
+  mkdirSync(join(root, 'features'));
+  writeFileSync(join(root, 'src/styles.css'), readFileSync(new URL('../src/styles.css', import.meta.url)));
+  writeFileSync(join(root, 'features/new.tsx'), '<span className="rounded-full bg-green-100">Static</span>');
+  assert.throws(() => checkReadability(root), /features\/new\.tsx:1.*pill/);
+});

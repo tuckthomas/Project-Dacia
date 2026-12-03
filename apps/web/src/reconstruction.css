@@ -113,9 +113,6 @@
 }
 
 .run-status strong {
-  padding: .18rem .5rem;
-  border-radius: .4rem;
-  background: var(--accent-soft);
   color: var(--accent-strong);
   font-weight: 700;
 }
@@ -161,13 +158,7 @@
   flex-direction: column-reverse;
   gap: .15rem;
   padding: .62rem .82rem;
-  border: 1px solid var(--border);
-  border-radius: .5rem;
-  background: var(--soft);
-}
-
-.run-count.run-two_copy {
-  background: var(--accent-soft);
+  border-inline-start: 1px solid var(--border);
 }
 
 .run-count dt {
@@ -214,6 +205,9 @@
 
 .marker-table {
   margin-block: .5rem .85rem;
+  border-inline: 0;
+  border-radius: 0;
+  background: transparent;
 }
 
 .marker-table .report-table {

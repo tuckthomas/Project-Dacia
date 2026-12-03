@@ -1,6 +1,7 @@
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Workspace } from './Workspace';
+import { Text } from './ui';
 import { ReportIndex, ReportPage } from './Reports';
 import { loadPedigree } from './pedigree';
 import type { Pedigree } from './pedigree';
@@ -83,7 +84,7 @@ function App() {
           <a href="/" aria-current={demo ? 'page' : undefined}>Demo tree</a>
           <a href="/reports" aria-current={reportIndex ? 'page' : example ? 'location' : undefined}>Research reports</a>
         </nav>
-        {demo && <p className="demo-badge"><span aria-hidden="true" /> Synthetic preview</p>}
+        {demo && <Text as="p" variant="label" className="demo-badge"><span aria-hidden="true" /> Synthetic preview</Text>}
       </div>
     </header>
     <main id="main-content" tabIndex={-1} className={demo || family ? 'tree-page' : 'page-width'}>

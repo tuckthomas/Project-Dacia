@@ -3,6 +3,7 @@ import type { KeyboardEvent } from 'react';
 import { Reconstruction } from './ReconstructionPanel';
 import { EvidenceGraphic, GuideModelSummary, ReportMetrics, ScenarioComparison } from './ReportEvidence';
 import { Workspace } from './Workspace';
+import { Surface } from './ui';
 import { loadReport, reportExamples } from './report';
 import type { ReportEditionId, ReportExample, ReportSection, ReportTable, ResearchReport } from './report';
 
@@ -34,7 +35,7 @@ export function ReportIndex() {
       <p>Explore historical and fictional family pedigrees through simulated inheritance studies. Each study has a family guide and a technical report.</p>
     </header>
     <div className="report-cards">
-      {reportExamples.map((example) => <article className={`report-card report-example-${example.id}`} key={example.id}>
+      {reportExamples.map((example) => <Surface as="article" className={`report-card report-example-${example.id}`} key={example.id}>
         <div>
           <p className="report-card-region">{example.name}</p>
           <h2>{example.target}</h2>
@@ -44,7 +45,7 @@ export function ReportIndex() {
           <a className="report-card-arrow" href={reportHref(example.id, 'guide')} aria-label={`Read family guide for ${example.target}, ${example.name}`}>Read family guide</a>
           <a href={`/trees/${example.id}`} aria-label={`Explore family tree for ${example.target}, ${example.name}`}>Explore family tree</a>
         </div>
-      </article>)}
+      </Surface>)}
     </div>
   </div>;
 }

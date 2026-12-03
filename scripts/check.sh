@@ -1,6 +1,8 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+npm --prefix apps/web ci --no-audit --no-fund
+npm --prefix apps/web run check:ui
 python3 scripts/generate_synthetic_pedigree.py | diff -u fixtures/synthetic/pedigree.json -
 cargo fmt --all -- --check
 cargo clippy --locked --workspace --all-targets -- -D warnings
@@ -10,7 +12,6 @@ if [[ -n "${DATABASE_URL:-}" ]]; then
 else
     echo "PostgreSQL integration tests skipped. Set DATABASE_URL to a disposable development database."
 fi
-npm --prefix apps/web ci --no-audit --no-fund
 npm --prefix apps/web run build
 npm --prefix apps/web test
 python3 -B -m unittest discover -s tests/science -v
