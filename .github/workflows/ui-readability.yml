@@ -19,7 +19,8 @@ jobs:
         run: |
           corepack pnpm@10.28.2 import
           corepack pnpm@10.28.2 install --frozen-lockfile --ignore-scripts
-          node --experimental-strip-types --test test/readability.test.mjs
+          node --run check:ui
+          node --experimental-strip-types --test test/readability.test.mjs test/ui.test.mjs
           node --run build
       - name: Check rendered text and navigable canvas space in Chromium
         run: |

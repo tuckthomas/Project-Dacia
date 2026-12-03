@@ -10,6 +10,7 @@ from playwright.sync_api import expect, sync_playwright
 
 HERE = Path(__file__).resolve().parent
 AUDIT = (HERE / "readability.js").read_text(encoding="utf-8")
+GEOMETRY = (HERE / "tree_geometry.js").read_text(encoding="utf-8")
 FIXTURE = json.loads((HERE.parents[1] / "fixtures/synthetic/pedigree.json").read_text(encoding="utf-8"))
 SCREENS = ((1440, 900), (1280, 720), (1024, 768), (768, 1024), (320, 568), (390, 844))
 
@@ -35,6 +36,105 @@ class ReadableWorkspaceTests(unittest.TestCase):
     def assert_readable(self, page):
         self.assertEqual(page.evaluate(AUDIT), [], page.url)
         self.assertLessEqual(page.evaluate("document.documentElement.scrollWidth"), page.viewport_size["width"] + 1, page.url)
+
+    def assert_tree_geometry(self, page):
+        # ResizeObserver and React must finish measuring and recentering first.
+        page.wait_for_function("() => (" + GEOMETRY + ")().length === 0")
+        self.assertEqual(page.evaluate(GEOMETRY), [], page.url)
+
+    def test_tree_geometry_with_large_initial_browser_fonts(self):
+        for width, height in (SCREENS[0], SCREENS[-1]):
+            page = self.page(width, height)
+            families = self.catalog(page)
+            cdp = page.context.new_cdp_session(page)
+            for pixels in (24, 32):
+                cdp.send("Page.setFontSizes", {"fontSizes": {"standard": pixels}})
+                for route in ("/", *(f"/trees/{family}" for family in families)):
+                    with self.subTest(route=route, pixels=pixels, width=width):
+                        page.goto(route)
+                        expect(page.locator(".node-name").first).to_be_attached()
+                        self.assert_tree_geometry(page)
+                        self.assert_readable(page)
+
+    def test_live_font_changes_preserve_focal_card_and_sibling_spacing(self):
+        for width, height in (SCREENS[0], SCREENS[-1]):
+            page = self.page(width, height)
+            for route in ("/", *(f"/trees/{family}" for family in self.catalog(page))):
+                page.goto(route)
+                expect(page.locator(".node-name").first).to_be_attached()
+                # Clicking a card changes selection without a directory reveal.
+                # Reflow must preserve this person instead of the original focus.
+                cards = page.locator('.profile-node')
+                cards.last.click()
+                page.get_by_role('button', name='Close panel').click()
+                for pixels in (24, 32, 16):
+                    with self.subTest(route=route, pixels=pixels, width=width):
+                        page.evaluate("size => document.documentElement.style.fontSize = `${size}px`", pixels)
+                        self.assert_tree_geometry(page)
+                        self.assert_readable(page)
+                page.get_by_role("button", name="Fit tree").click()
+                page.evaluate("document.documentElement.style.fontSize = '32px'")
+                markers = page.locator(".overview-marker")
+                expect(markers.first).to_be_attached()
+                page.wait_for_function("""() => {
+                  const canvas = document.querySelector('.tree-viewport').getBoundingClientRect();
+                  return [...document.querySelectorAll('.overview-marker')].every(node => {
+                    const b=node.getBoundingClientRect();
+                    return b.left>=canvas.left-1 && b.right<=canvas.right+1 && b.top>=canvas.top-1 && b.bottom<=canvas.bottom+1;
+                  });
+                }""")
+                page.get_by_role("button", name="Actual size", exact=True).click()
+                self.assert_tree_geometry(page)
+
+    def test_visible_text_and_forbidden_card_patterns_really_fail(self):
+        page = self.page(*SCREENS[0])
+        page.goto('/reports')
+        expect(page.get_by_role('heading', name='Research reports')).to_be_visible()
+        self.assert_readable(page)
+        page.evaluate("""() => {
+          const valid = document.createElement('section');
+          valid.innerHTML = '<p class="ui-text" data-variant="label">Supporting label</p>' +
+            '<span class="ui-text" data-variant="body">Body</span><span class="ui-text" data-variant="mono">Code</span>' +
+            '<h2 class="ui-text" data-variant="heading">Heading</h2>';
+          document.body.prepend(valid);
+        }""")
+        self.assert_readable(page)
+        page.evaluate("""() => {
+          const fixture = document.createElement('section');
+          fixture.id = 'ui-negative-fixture';
+          fixture.innerHTML = '<p>Tiny paragraph</p><span>Tiny span</span><label>Tiny label</label><button>Tiny button</button>' +
+            '<table><thead><tr><th>Tiny heading</th></tr></thead><tbody><tr><td>Tiny value</td></tr></tbody></table>' +
+            '<output class="future-pill">Static metadata</output><div class="future-card"><div class="future-card" role="group">Nested</div></div>' +
+            '<span class="ui-text future-body" data-variant="body">Body role</span>';
+          document.body.prepend(fixture);
+        }""")
+        page.add_style_tag(content="""
+          #ui-negative-fixture :is(p,span,label,button,td,th) {font-size:12px}
+          .future-pill {display:inline-block;border-radius:9999px;background:#e5f0e8;padding:.3rem .8rem}
+          .future-card {border:1px solid #718b7c;padding:1rem}
+          #ui-negative-fixture .future-body {font-size:var(--text-note)}
+        """)
+        issues = page.evaluate(AUDIT)
+        for tag in ('p.', 'span.', 'label.', 'button.', 'td.', 'th.'):
+            self.assertTrue(any(issue.startswith(tag) and '12.0px' in issue for issue in issues), issues)
+        self.assertTrue(any('decorative static pill' in issue for issue in issues), issues)
+        self.assertTrue(any('nested bordered card' in issue for issue in issues), issues)
+        self.assertTrue(any('future-body' in issue and '18.0px' in issue for issue in issues), issues)
+
+    def test_tree_geometry_audit_rejects_displacement_and_overlaps(self):
+        page = self.page(*SCREENS[0])
+        page.goto('/')
+        expect(page.locator('.node-name').first).to_be_attached()
+        self.assert_tree_geometry(page)
+        page.evaluate("""() => {
+          const nodes=document.querySelectorAll('[data-person]');
+          nodes[1].style.left=nodes[0].style.left;
+          nodes[1].style.top=nodes[0].style.top;
+          document.querySelector('.profile-node[aria-pressed="true"]').style.transform='translateX(10000px)';
+        }""")
+        issues = page.evaluate(GEOMETRY)
+        self.assertIn('Focal card outside visible canvas', issues)
+        self.assertTrue(any('Overlapping cards' in issue for issue in issues), issues)
 
     def catalog(self, page):
         page.goto("/reports")

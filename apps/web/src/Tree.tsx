@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from 'react';
 import type { PointerEvent, ReactNode } from 'react';
 import { nodeHeight, nodeWidth } from './pedigree';
 import type { IndexedPerson, layoutBranch } from './pedigree';
+import { Text } from './ui';
 
 type Layout = NonNullable<ReturnType<typeof layoutBranch>>;
 
@@ -66,37 +67,69 @@ export function Tree({ layout, focus, selectedId, selectedFromDirectory, expande
   const drag = useRef<PanStart | undefined>(undefined);
   const zoomCenter = useRef<{ x: number; y: number } | undefined>(undefined);
   const [zoom, setZoom] = useState(initialZoom);
+  const [fitted, setFitted] = useState(false);
   const [minZoom, setMinZoom] = useState(standardMinZoom);
   const [panning, setPanning] = useState(false);
-  const detailWindow = useRef<{ x: number; y: number; width: number; height: number } | undefined>(undefined);
-  const [unit, setUnit] = useState(1);
+  const detailWindow = useRef<{ x: number; y: number; width: number; height: number; personId?: string } | undefined>(undefined);
+  // Geometry is stored in the layout's 16px-reference coordinates. Only DOM
+  // measurements cross into pixels, using the current rem unit and zoom.
+  const [metrics, setMetrics] = useState({ unit: 1, width: 0, height: 0 });
+  const { unit, width: viewportWidth, height: viewportHeight } = metrics;
   const measure = useRef<HTMLSpanElement>(null);
+  const lastReveal = useRef(selectedFromDirectory);
+  const lastSelection = useRef(selectedId);
   useLayoutEffect(() => {
     const element = measure.current;
     if (!element) return;
-    const sync = () => setUnit(element.getBoundingClientRect().width / 16);
+    const sync = () => {
+      const next = { unit: element.getBoundingClientRect().width / 16,
+        width: viewport.current?.clientWidth ?? 0, height: viewport.current?.clientHeight ?? 0 };
+      setMetrics(previous => previous.unit === next.unit && previous.width === next.width && previous.height === next.height
+        ? previous : next);
+    };
     sync();
     const observer = new ResizeObserver(sync);
     observer.observe(element);
+    if (viewport.current) observer.observe(viewport.current);
     return () => observer.disconnect();
   }, [Boolean(layout)]);
   const geometry = Math.min(1, zoom) * unit;
   const overview = zoom < .76;
+  let returnWindow = detailWindow.current;
+  if (returnWindow && viewportWidth && viewportHeight) {
+    const width = viewportWidth / unit, height = viewportHeight / unit;
+    const position = returnWindow.personId ? layout?.positions.get(returnWindow.personId) : undefined;
+    const halfCard = Math.min(nodeWidth, Math.max(1, width - 16)) / 2;
+    // Preserve the remembered area. If its selected card was visible, keep it
+    // visible when a new font size or viewport makes that area smaller.
+    returnWindow = { ...returnWindow, width, height,
+      x: position ? Math.max(position.x + halfCard - width / 2,
+        Math.min(returnWindow.x, position.x - halfCard + width / 2)) : returnWindow.x,
+      y: position ? Math.max(position.y + nodeHeight - height / 2,
+        Math.min(returnWindow.y, position.y + height / 2)) : returnWindow.y,
+    };
+  }
 
   function rememberDetailWindow() {
     const element = viewport.current;
     const chart = frame.current;
     if (!element || !chart || overview) return;
+    const selected = element.querySelector('.profile-node[aria-pressed="true"]')?.getBoundingClientRect();
+    const bounds = element.getBoundingClientRect();
+    const selectionVisible = selected && selected.left >= bounds.left - 1 && selected.right <= bounds.right + 1 &&
+      selected.top >= bounds.top - 1 && selected.bottom <= bounds.bottom + 1;
     detailWindow.current = {
-      x: (element.scrollLeft + element.clientWidth / 2 - chart.offsetLeft) / zoom,
-      y: (element.scrollTop + element.clientHeight / 2 - chart.offsetTop) / zoom,
-      width: element.clientWidth,
-      height: element.clientHeight,
+      x: (element.scrollLeft + element.clientWidth / 2 - chart.offsetLeft) / (zoom * unit),
+      y: (element.scrollTop + element.clientHeight / 2 - chart.offsetTop) / (zoom * unit),
+      width: element.clientWidth / (zoom * unit),
+      height: element.clientHeight / (zoom * unit),
+      personId: selectionVisible ? selectedId : undefined,
     };
   }
 
-  function returnToCards(x = detailWindow.current?.x, y = detailWindow.current?.y) {
+  function returnToCards(x = returnWindow?.x, y = returnWindow?.y) {
     if (x !== undefined && y !== undefined) zoomCenter.current = { x, y };
+    setFitted(false);
     setZoom(1);
     viewport.current?.focus({ preventScroll: true });
   }
@@ -109,56 +142,71 @@ export function Tree({ layout, focus, selectedId, selectedFromDirectory, expande
     if (center) {
       zoomCenter.current = undefined;
       element.scrollTo(
-        center.x * zoom + chart.offsetLeft - element.clientWidth / 2,
-        center.y * zoom - element.clientHeight / 2,
+        center.x * zoom * unit + chart.offsetLeft - element.clientWidth / 2,
+        center.y * zoom * unit + chart.offsetTop - element.clientHeight / 2,
       );
     }
-  }, [layout, zoom]);
+  }, [layout, zoom, unit]);
 
   useLayoutEffect(() => {
     const element = viewport.current;
     const chart = frame.current;
-    const personId = selectedFromDirectory?.id ?? focus.id;
+    const revealChanged = lastReveal.current !== selectedFromDirectory;
+    const selectionChanged = lastSelection.current !== selectedId;
+    lastReveal.current = selectedFromDirectory;
+    lastSelection.current = selectedId;
+    const personId = revealChanged && selectedFromDirectory ? selectedFromDirectory.id : selectedId;
     const person = [...(chart?.querySelectorAll<HTMLElement>('[data-person]') ?? [])]
       .find((node) => node.dataset.person === personId);
-    if (overview && selectedFromDirectory) {
-      const position = layout?.positions.get(personId);
-      if (position) { zoomCenter.current = { x: position.x * unit, y: (position.y + nodeHeight / 2) * unit }; setZoom(1); }
+    if (overview) {
+      const position = (revealChanged || selectionChanged) && layout?.positions.get(personId);
+      if (position) {
+        zoomCenter.current = { x: position.x, y: position.y + nodeHeight / 2 };
+        setFitted(false);
+        setZoom(1);
+      }
       return;
     }
+    if (fitted && !revealChanged && !selectionChanged) return;
     if (!element || !chart || !person) return;
     const bounds = person.getBoundingClientRect();
     const viewportBounds = element.getBoundingClientRect();
     const centeredLeft = element.scrollLeft + bounds.left + bounds.width / 2 - viewportBounds.left - element.clientWidth / 2;
     const centeredTop = element.scrollTop + bounds.top + bounds.height / 2 - viewportBounds.top - element.clientHeight / 2;
     element.scrollTo(centeredLeft, centeredTop);
-  }, [focus.id, selectedFromDirectory, Boolean(layout)]);
+  }, [focus.id, selectedId, selectedFromDirectory, layout, unit, viewportWidth, viewportHeight]);
+
+  useLayoutEffect(() => {
+    if (fitted) fitTree(false);
+  }, [fitted, layout, unit, viewportWidth, viewportHeight]);
 
   function changeZoom(value: number) {
     const next = Math.min(maxZoom, Math.max(minZoom, value));
     if (next === zoom) return;
+    setFitted(false);
     if (next < .76) rememberDetailWindow();
     const element = viewport.current;
     const chart = frame.current;
     if (element && chart) {
       zoomCenter.current = {
-        x: (element.scrollLeft + element.clientWidth / 2 - chart.offsetLeft) / zoom,
-        y: (element.scrollTop + element.clientHeight / 2) / zoom,
+        x: (element.scrollLeft + element.clientWidth / 2 - chart.offsetLeft) / (zoom * unit),
+        y: (element.scrollTop + element.clientHeight / 2 - chart.offsetTop) / (zoom * unit),
       };
     }
     setZoom(next);
   }
 
-  function fitTree() {
+  function fitTree(rememberLocation = true) {
     const element = viewport.current;
     if (!layout || !element) return;
     const fits = Math.min(element.clientWidth / (layout.width * unit), element.clientHeight / (layout.height * unit), maxZoom);
     const next = Math.floor(fits * 1000) / 1000;
     if (next <= 0) return;
-    rememberDetailWindow();
+    setFitted(true);
+    if (rememberLocation) rememberDetailWindow();
     zoomCenter.current = {
-      x: layout.width * unit / 2,
-      y: layout.height * unit / 2,
+      x: layout.width / 2,
+      y: layout.height / 2,
     };
     setMinZoom(Math.min(standardMinZoom, next));
     if (next === zoom) {
@@ -206,7 +254,7 @@ export function Tree({ layout, focus, selectedId, selectedFromDirectory, expande
         <button type="button" className="zoom-step" disabled={zoom <= minZoom} onClick={() => changeZoom(zoom - 0.12)} aria-label="Zoom out">−</button>
         <output aria-label="Zoom level">{Math.round(zoom * 100)}%</output>
         <button type="button" className="zoom-step" disabled={zoom >= maxZoom} onClick={() => changeZoom(zoom + 0.12)} aria-label="Zoom in">+</button>
-        <button type="button" className="fit-button" onClick={fitTree}><span className="icon icon-fit" aria-hidden="true" /> Fit tree</button>
+        <button type="button" className="fit-button" onClick={() => fitTree()}><span className="icon icon-fit" aria-hidden="true" /> Fit tree</button>
         {overview && <button type="button" className="fit-button" onClick={() => returnToCards()}>Actual size</button>}
       </div>
     </div>
@@ -231,7 +279,9 @@ export function Tree({ layout, focus, selectedId, selectedFromDirectory, expande
             const position = layout.positions.get(person.id);
             const open = expanded.has(person.id);
             if (!position) return null;
-            const bounds = { left: (position.x - nodeWidth / 2) * geometry, top: position.y * geometry, width: nodeWidth * geometry, height: nodeHeight * geometry };
+            const width = overview || !viewportWidth ? nodeWidth * geometry
+              : Math.min(nodeWidth * geometry, Math.max(1, viewportWidth / Math.max(1, zoom) - 16 * unit));
+            const bounds = { left: position.x * geometry - width / 2, top: position.y * geometry, width, height: nodeHeight * geometry };
             if (overview) return <span key={person.id} className="overview-marker" aria-hidden="true" style={bounds} />;
             return <div key={person.id} className="tree-node" data-person={person.id} style={bounds}>
               <button
@@ -242,7 +292,7 @@ export function Tree({ layout, focus, selectedId, selectedFromDirectory, expande
                 onClick={() => onSelect(person.id)}
               >
                 {zoom >= 1 && <Avatar person={person} />}
-                <span className="node-name">{person.label}</span>
+                <Text className="node-name">{person.label}</Text>
               </button>
               {onToggleBranch && person.children.length > 0 && <button
                 type="button"
@@ -253,19 +303,19 @@ export function Tree({ layout, focus, selectedId, selectedFromDirectory, expande
               ><span aria-hidden="true">{open ? '−' : '+'}</span></button>}
             </div>;
           })}
-          {overview && detailWindow.current && <span className="overview-window" aria-hidden="true" style={{
-            left: (detailWindow.current.x - detailWindow.current.width / 2) * zoom,
-            top: (detailWindow.current.y - detailWindow.current.height / 2) * zoom,
-            width: detailWindow.current.width * zoom,
-            height: detailWindow.current.height * zoom,
+          {overview && returnWindow && <span className="overview-window" aria-hidden="true" style={{
+            left: (returnWindow.x - returnWindow.width / 2) * zoom * unit,
+            top: (returnWindow.y - returnWindow.height / 2) * zoom * unit,
+            width: returnWindow.width * zoom * unit,
+            height: returnWindow.height * zoom * unit,
           }} />}
         </div>
         {overview && <button type="button" className="overview-surface" aria-label="Explore this area at actual size" onClick={event => {
           const chart = frame.current?.querySelector('.tree-chart')?.getBoundingClientRect();
           if (!chart || event.detail === 0) { returnToCards(); return; }
-          const x = (event.clientX - chart.x) / zoom;
-          const y = (event.clientY - chart.y) / zoom;
-          returnToCards(Math.max(0, Math.min(layout.width * unit, x)), Math.max(0, Math.min(layout.height * unit, y)));
+          const x = (event.clientX - chart.x) / (zoom * unit);
+          const y = (event.clientY - chart.y) / (zoom * unit);
+          returnToCards(Math.max(0, Math.min(layout.width, x)), Math.max(0, Math.min(layout.height, y)));
         }} />}
       </div>
     </div>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Surface } from './ui';
 import {
   callStates, cancelReconstruction, createReconstruction, hasLinkedMethod, jobIsActive,
   readReconstruction, readReconstructionResult, RequestError, resultUrl,
@@ -61,9 +62,9 @@ function ResultSummary({ summary, linked }: { summary: ReconstructionSummary; li
     <h3>Reconstruction summary</h3>
     <p>{count.format(summary.total)} markers evaluated. {linked ? 'Copy counts describe model predictions under the probability rules.' : 'Copy counts describe which letters the family data support.'}</p>
     <dl className="run-counts">
-      {callStates.filter((state) => !linked || state !== 'conflict').map((state) => <div className={`run-count run-${state}`} key={state}>
+      {callStates.filter((state) => !linked || state !== 'conflict').map((state) => <Surface as="div" variant="inset" className={`run-count run-${state}`} key={state}>
         <dt>{stateLabels[state]}</dt><dd>{count.format(summary[state])}</dd>
-      </div>)}
+      </Surface>)}
     </dl>
   </div>;
 }
@@ -293,7 +294,7 @@ export function Reconstruction({ family, targetId }: { family: FamilyId; targetI
     }
   }
 
-  return <section className="research-section live-reconstruction" id="live-reconstruction" aria-labelledby="live-reconstruction-title" tabIndex={-1}>
+  return <Surface className="research-section live-reconstruction" id="live-reconstruction" aria-labelledby="live-reconstruction-title" tabIndex={-1}>
     <div className="research-section-heading">
       <h2 id="live-reconstruction-title">Live reconstruction</h2>
       <p>Calculate a new result with this family’s original simulated DNA. The results below come from your run. The published studies use their frozen results.</p>
@@ -325,5 +326,5 @@ export function Reconstruction({ family, targetId }: { family: FamilyId; targetI
       </p>}
     </div>
     {job?.status === 'succeeded' && <CompletedRun key={job.id} job={job} targetId={targetId} />}
-  </section>;
+  </Surface>;
 }

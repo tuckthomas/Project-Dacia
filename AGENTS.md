@@ -45,6 +45,19 @@ Separate observed calls, inherited coverage, reconstructable genotypes, inferred
 - Give the demo and each study a directly reachable full-page tree. Open to the whole pedigree with the focal person's relatives nearby. The default canvas must use at least 95% of the viewport width and 80% of desktop or 75% of phone/tablet height. Keep the center unobstructed and open search and profile details on demand. Preserve keyboard navigation, the relationship table and panning. At overview scale use a single zoomable map with a visible location rectangle, a keyboard return to readable cards and a searchable directory.
 - Vite checks typography on startup, edits and production builds. Run `pnpm --dir apps/web check:ui` and the Chromium suite in `tests/web/test_readability.py` when changing the UI. Extend its route/state coverage when adding a screen. The **UI readability / Typography and tree workspace** workflow runs on pushes and pull requests. Keep both source and rendered checks passing before merging UI changes.
 
+### Forbidden UI Patterns
+
+- Never use `text-xs`, `text-[10px]`, `text-[11px]`, `text-[12px]`, or `text-[13px]`, including responsive/state prefixes and template literals. Font-size utilities and arbitrary font sizes are forbidden; use the shared rem typography roles. Do not lower the existing 18px note, 19px control or 20px body floors to the 14px absolute audit minimum.
+- Never render static metadata as a decorative pill: no `rounded-full` plus tinted backgrounds for counts, statuses, categories or labels. Use plain text and spacing. `ActionTag` requires an actual `onClick` or `onRemove` action; it has no decorative or soft variant. Avatars and non-text graphics are not metadata badges.
+- Never nest bordered content cards. Use one `Surface` section and borderless `variant="inset"` groups, whitespace or a single divider inside it. Form controls and separately positioned dialogs/popovers keep their own interactive boundaries.
+- Use `Text` with only `body`, `label`, `heading` or `mono` variants for shared text primitives. No `xs`/`sm` size prop, local font-scale override, CSS transform or zoom may shrink visible text below its semantic role. Keep native headings, labels, tables and buttons semantic.
+
+### Font-scaled tree geometry
+
+- Measure the tree's rem unit with `getBoundingClientRect().width / 16` and observe both the measuring element and viewport with `ResizeObserver`. Recompute after browser root-font and viewport changes, including changes after mount.
+- Store layout coordinates, centering targets and remembered zoom locations in unscaled layout units. Convert at the DOM boundary with the current measured unit and zoom. Any viewport centering, layout/ElkJS coordinate conversion, fit calculation or zoom calculation must use that unit; a mount-only centering effect is forbidden.
+- Verify focal-card containment, non-overlapping node cards and selection/fit/return navigation at 100%, 150% and 200% root font size, both before navigation and after the tree has mounted. Test all full-page family-tree routes and keep the global rendered text/pattern audit passing. Add failing fixtures for new guard rules.
+
 ## Execution and review checklist
 - [ ] Relevant WP issue, scope and dependency status identified.
 - [ ] ADR/contract decisions approved or explicitly provisional; no unapproved integration.

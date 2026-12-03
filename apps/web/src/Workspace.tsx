@@ -1,5 +1,6 @@
 import { useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Avatar, Tree } from './Tree';
+import { Text } from './ui';
 import { branchPeople, indexPeople, initialFocus, layoutBranch, relationshipLabel } from './pedigree';
 import type { IndexedPerson, Pedigree, PeopleIndex, Relationship } from './pedigree';
 
@@ -59,11 +60,11 @@ function ProfileDetails({ person, people, onSelect, onFocus }: {
     </button>}
     <div className="relatives">
       <details key={`${person.id}-parents`} open={person.parents.length > 0}>
-        <summary>Parents <span className="relation-count">{relativeCount(person.parents, 'parent_id')}</span></summary>
+        <summary>Parents <Text variant="label" className="relation-count">{relativeCount(person.parents, 'parent_id')}</Text></summary>
         {relatives(person.parents, 'parent_id')}
       </details>
       <details key={`${person.id}-children`} open={person.parents.length === 0 && person.children.length > 0}>
-        <summary>Children <span className="relation-count">{relativeCount(person.children, 'child_id')}</span></summary>
+        <summary>Children <Text variant="label" className="relation-count">{relativeCount(person.children, 'child_id')}</Text></summary>
         {relatives(person.children, 'child_id')}
       </details>
     </div>
@@ -244,7 +245,7 @@ export function Workspace({ pedigree, initialPersonId, title, reportHref }: Work
     <aside ref={panelRef} id="people-panel" className="pane people-pane" data-panel={panel} hidden={!panel} aria-labelledby="people-title">
       <button type="button" className="drawer-close" onClick={closePanel}>Close panel</button>
       <section className="people-directory">
-        <div className="directory-heading"><h2 id="people-title">People</h2><span className="directory-count">{people.size}</span></div>
+        <div className="directory-heading"><h2 id="people-title">People</h2><Text variant="label" className="directory-count">{people.size}</Text></div>
         <p className="pane-subtitle">Read-only workspace</p>
         <form role="search" onSubmit={(event) => { event.preventDefault(); if (results.length) selectProfile(results[0].id); }}>
           <label htmlFor="profile-search" className="sr-only">Search people by name or ID</label>

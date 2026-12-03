@@ -620,9 +620,7 @@
 
 .scenario-details {
   padding-inline: .8rem;
-  border: 1px solid var(--border);
-  border-radius: .56rem;
-  background: var(--surface);
+  border-top: 1px solid var(--border);
 }
 
 .scenario-details summary {
@@ -742,6 +740,13 @@
 
 .report-note .report-table-scroll {
   margin-top: 1rem;
+  border-inline: 0;
+  border-radius: 0;
+}
+
+.research-comparison .report-table-scroll {
+  border-inline: 0;
+  border-radius: 0;
 }
 
 .report-sources ul {
