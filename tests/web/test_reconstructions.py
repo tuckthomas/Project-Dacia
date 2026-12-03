@@ -42,15 +42,16 @@ class ReconstructionBrowserTests(unittest.TestCase):
         expect(panel.get_by_role("heading", name="Live reconstruction")).to_be_in_viewport()
         return panel
 
-    def start(self, page, panel, family):
+    def start(self, page, panel, family, method="mendelian"):
         with page.expect_response(lambda response: urlsplit(response.url).path == BASE
                                   and response.request.method == "POST") as emitted:
             panel.get_by_role("button", name="Calculate new reconstruction").click()
         response = emitted.value
         self.assertEqual(response.status, 202)
         job = response.json()
-        self.assertEqual((job["family"], job["method"]), (family, "mendelian"))
-        expect(panel.get_by_text("Completed", exact=True)).to_be_visible(timeout=60_000)
+        self.assertEqual((job["family"], job["method"]), (family, method))
+        timeout = 660_000 if method == "alphapeel-linked" else 60_000
+        expect(panel.get_by_text("Completed", exact=True)).to_be_visible(timeout=timeout)
         download = panel.get_by_role("link", name="Download result JSON", exact=True)
         expect(download).to_have_attribute("href", f"{BASE}/{job['id']}/result")
         return job["id"], download
@@ -132,6 +133,30 @@ class ReconstructionBrowserTests(unittest.TestCase):
         self.start(page, panel, "wallachia")
         expect(panel.get_by_role("alert")).to_have_count(0)
         expect(panel.get_by_role("heading", name="Reconstruction summary")).to_be_visible()
+
+    @unittest.skipUnless(os.environ.get("DACIA_TEST_LINKED_WORKER") == "1",
+                         "Requires the separately installed Olt AlphaPeel worker")
+    def test_linked_worker_completes_from_report_and_retains_probabilities(self):
+        page = self.page()
+        panel = self.section(page, "olt")
+        panel.get_by_role("combobox", name="Reconstruction method").select_option("alphapeel-linked")
+        job_id, download = self.start(page, panel, "olt", "alphapeel-linked")
+        artifact = page.request.get(f"{BASE}/{job_id}/result")
+        self.assertTrue(artifact.ok)
+        result = artifact.json()
+        self.assertEqual(result["provenance"]["observer_count"], 86)
+        self.assertEqual(result["summary"], {
+            "total": 2464, "two_copy": 2437, "one_copy": 26, "unresolved": 1, "conflict": 0,
+        })
+        page.reload()
+        expect(download).to_be_visible()
+        panel.get_by_role("button", name="View marker results").click()
+        table = panel.get_by_role("table", name="Marker results")
+        expect(table.get_by_role("columnheader", name="Genotype probabilities")).to_be_visible()
+        marker = result["calls"][0]
+        expect(table.get_by_role("rowheader").first).to_have_text(marker["marker_id"])
+        displayed = table.get_by_role("row").nth(1).locator("td").last.inner_text()
+        self.assertEqual([float(value) for value in displayed.split(" / ")], marker["probabilities"])
 
 
 if __name__ == "__main__":

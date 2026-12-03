@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "started_at": "2026-12-03T00:14:33.478378Z",
+  "deployment": {
+    "url": "http://127.0.0.1:5173",
+    "docker": "29.9.2",
+    "compose": "2.40.3",
+    "docker_cgroup_driver": "none",
+    "images": {
+      "api": "sha256:b9eba3df6a574bd7c4e8f3bcf5e9375c4826f2f560043019fa1ae0dc6af279c3",
+      "database": "sha256:fa7e2700e906190f900a3c9d47e87f9032cfa38b60d9ac25129a357f85c2da8c",
+      "web": "sha256:8c826ec0be9e3f207179865ed780412528552d5b5b19bccc952a1980e8811377",
+      "worker": "sha256:dca7046d2f1e8336209a31d2d824bc69120d01938d832785c6a8510a8c96225c"
+    },
+    "worker_restart": "unless-stopped",
+    "worker_tmpfs": { "directory": "/tmp", "max_bytes": 134217728 }
+  },
+  "host": {
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpu_model": "Intel Xeon Platinum 8573C",
+    "visible_logical_cpus": 5,
+    "cgroup_v2_cpu_quota_cores": 4,
+    "mem_total_kib": 34905980,
+    "cgroup_v2_memory_limit_bytes": 34359738368
+  },
+  "pedigree_read": {
+    "path": "/api/v1/demo/pedigree",
+    "persons": 24,
+    "relationships": 35,
+    "response_bytes": 4348,
+    "response_sha256": "574dba64ac050082b85cdfe077b6b7dc434db05c6044d361662ef7e9eca0c78d",
+    "persistent_reader_connections": 10,
+    "requested_idle_seconds": 5,
+    "status_poll_interval_ms": 10,
+    "idle": {
+      "elapsed_seconds": 5.023926,
+      "verified_requests": 3495,
+      "peak_in_flight": 10,
+      "requests_per_second": 695.671,
+      "p50_ms": 13.023,
+      "p95_ms": 24.416,
+      "max_ms": 78.915
+    },
+    "running_overlap": {
+      "elapsed_seconds": 31.768337,
+      "verified_requests": 17894,
+      "peak_in_flight": 10,
+      "requests_per_second": 563.265,
+      "p50_ms": 16.059,
+      "p95_ms": 30.914,
+      "max_ms": 124.083
+    }
+  },
+  "resources": {
+    "cpu_and_rss_sampling_phase_includes_queue_wait": true,
+    "process_tree_rss_sampling": "Linux proc stat PPID and resident pages, approximately 100 ms",
+    "per_container_cgroups_available": false,
+    "idle": {
+      "host_cgroup_cpu_seconds": 17.918279,
+      "api_cpu_seconds": 1.77,
+      "worker_and_waited_descendant_cpu_seconds": 0.02,
+      "api_peak_sampled_tree_rss_kib": 24668,
+      "worker_peak_sampled_tree_rss_kib": 9892
+    },
+    "busy": {
+      "host_cgroup_cpu_seconds": 128.244002,
+      "api_cpu_seconds": 9.67,
+      "worker_and_waited_descendant_cpu_seconds": 26.31,
+      "api_peak_sampled_tree_rss_kib": 24668,
+      "worker_peak_sampled_tree_rss_kib": 244296
+    }
+  },
+  "job": {
+    "id": "14",
+    "family": "olt",
+    "cohort": "best_case",
+    "synthetic_observers": 86,
+    "method": "alphapeel-linked",
+    "engine_version": "AlphaPeel 1.4.0",
+    "version": "olt-linked-v1:d45b64a7a0e6bcc47cbbd1274678ed4652e181f41d73602f991d813bbd4c17d4",
+    "attempts": 1,
+    "status": "succeeded",
+    "enqueue_to_succeeded_seconds": 32.245002,
+    "input_sha256": "c20413461cc6e3fa0273ad753e4e3db057b8227b20212a9c868d2d206a958972",
+    "result_bytes": 410605,
+    "result_sha256": "c1bd4cf6229be8bd6bca8cd2424251832b85ce795398895669c54a6adac14324",
+    "identical_repeated_result_reads": 2,
+    "summary": { "total": 2464, "two_copy": 2437, "one_copy": 26, "unresolved": 1, "conflict": 0 },
+    "independent_held_out_check": {
+      "frozen_posterior_rows_matched": 2464,
+      "eligible_sites": 2458,
+      "eligible_mask_sha256": "1c2cc134c822524432ea4353493b4da64d50a2af7ff60b06ec48a7839149e66b",
+      "genotype_probability_cutoff": 0.90,
+      "complete_accepted": 2431,
+      "complete_correct": 2430,
+      "one_copy_accepted": 26,
+      "one_copy_correct": 26
+    }
+  }
+}

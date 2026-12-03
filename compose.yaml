@@ -48,6 +48,9 @@ services:
     mem_limit: 512m
     pids_limit: 96
     init: true
+    restart: unless-stopped
+    tmpfs:
+      - /tmp:rw,exec,nosuid,nodev,size=128m,mode=1777
   web:
     build:
       context: .

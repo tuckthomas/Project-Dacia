@@ -6,7 +6,7 @@ PRO-13 / WP-08 adds an operator-supplied linked method for the built-in Olt best
 
 Supply a trusted local AlphaPeel 1.4.0 environment with Python 3.12.14, NumPy 2.2.6, Numba 0.61.2, and llvmlite 0.44.0. The external installation has its own licensing and dependency provenance. The setup checks the two reviewed AlphaPeel source modules against their expected digests and records a fingerprint of the interpreter binary and installed files for each pinned distribution. Setup uses the existing Olt observer preparation routine. It requires no package downloads and copies no engine material.
 
-Use a private operator directory outside the repository. A persistent path lets the same launcher and bundle survive worker restarts. From the repository root:
+Use a private operator directory outside the repository. A persistent path lets the same launcher and bundle survive worker restarts. Run setup from the repository root.
 
 ```sh
 private=/absolute/path/to/private/operator-prefix
@@ -31,7 +31,7 @@ The executable performs 22 independent chromosome fits in multilocus mode with t
 
 ## Local replay and held-out verification
 
-To test the actual copied launcher as the worker does, use a fresh disposable directory for each attempt:
+To test the actual copied launcher as the worker does, use a fresh disposable directory for each attempt.
 
 ```sh
 check=$(mktemp -d "$private/check.XXXXXXXX")
@@ -45,3 +45,10 @@ python3 -B experiments/linked-family-comparison/olt/live-worker/verify.py "$resu
 ```
 
 The verifier is separate from the runtime bundle. It compares freshly computed probabilities marker by marker to the frozen linked AlphaPeel panel, then opens the independent target comparison to re-score the original mask. The development replay matched all 2,464 stored probability triplets. At the 2,458 eligible sites it called 2,431 complete genotypes with 2,430 correct, made 26 correct one-copy calls, and left one unresolved. The host run took about 32 seconds and used about 220 MiB peak RSS. An isolated run in the existing worker image with read-only operator mounts and a private disposable directory emitted the same 410,590-byte result. The replay SHA-256 was `d0fc676a4b0eaf3d2a23d79f849e0fbe89328a3123bb11f3385ea7f5044869a9`. [Stored evidence](../multilocus/summary.json)
+
+With the operator installation mounted and the app running, the optional browser check starts a fresh linked job from Elena's report, reloads the page, and verifies the displayed genotype probabilities against the downloaded result. Run it with the project's Playwright and Chromium installation.
+
+```sh
+DACIA_TEST_LINKED_WORKER=1 DACIA_RECONSTRUCTION_BASE_URL=http://127.0.0.1:5173 \
+  python3 -B tests/web/test_reconstructions.py -v -k test_linked_worker
+```

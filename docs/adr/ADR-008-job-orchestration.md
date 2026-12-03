@@ -22,8 +22,8 @@ Schema upgrades retain attempt history and manifest versions. A future broker ca
 
 ## Evidence and open decision
 
-Plan §11 provides job states and failure scenarios. Durable claims, failure recovery and cache invalidation require WP-08 testing.
+The synthetic development worker applies PostgreSQL claims and fencing to each published result. Queue tests cover duplicate submission, competing claims, cancellation, lease expiry and stale publication. An end-to-end test interrupts an actual linked reconstruction, checks that its partial result is unavailable, and verifies that another attempt completes while prior job results stay intact. [Queue tests](../../crates/jobs/src/tests.rs) · [Live API tests](../../tests/api_contract/test_reconstructions.py)
 
-Platform and QA to test duplicate delivery, worker death, expired lease, revocation mid-run and unchanged approved outputs after failure. Revisit a broker only with measured contention.
+Permission-scoped caching and revocation during execution remain open for work with authorized user data. Revisit a broker only with measured contention.
 
 [Master plan §§5.3, 11, 19](../plan.md) · [Discovery register](../discovery.md)

@@ -2,6 +2,7 @@
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 import http.client
 import json
 import math
@@ -67,8 +68,9 @@ def read_load(origin, body, task):
         return observed, [sample for future in readers for sample in future.result()]
 
 
-def active_intervals(client, family, method, count, poll_seconds, timeout):
+def active_intervals(client, family, method, count, poll_seconds, timeout, sample_rss):
     runs = []
+    next_sample = monotonic()
     for _ in range(count):
         queued_at = monotonic()
         queued = json.loads(fetch(client, JOBS, "POST", {"family": family, "method": method}, expected=202))
@@ -82,6 +84,9 @@ def active_intervals(client, family, method, count, poll_seconds, timeout):
             sent = monotonic()
             job = json.loads(fetch(client, path))
             returned = monotonic()
+            if returned >= next_sample:
+                sample_rss()
+                next_sample = returned + 0.1
             if job["status"] == "running":
                 if first is None:
                     first = returned
@@ -103,13 +108,20 @@ def active_intervals(client, family, method, count, poll_seconds, timeout):
 
 
 def statistics(observations, intervals):
-    eligible = sorted((end - start) * 1e3 for start, end in observations
-                      if any(low <= start and end <= high for low, high in intervals))
+    complete = [(start, end) for start, end in observations
+                if any(low <= start and end <= high for low, high in intervals)]
+    eligible = sorted((end - start) * 1e3 for start, end in complete)
     elapsed = sum(end - start for start, end in intervals)
     if not eligible or not elapsed:
         return {"requests": 0, "observed_seconds": elapsed}
+    events = sorted(event for start, end in complete for event in ((start, 1), (end, -1)))
+    in_flight = peak = 0
+    for _, delta in events:
+        in_flight += delta
+        peak = max(peak, in_flight)
     return {
         "requests": len(eligible),
+        "peak_in_flight": peak,
         "observed_seconds": elapsed,
         "requests_per_second": len(eligible) / elapsed,
         "p50_ms": eligible[math.ceil(len(eligible) * 0.50) - 1],
@@ -121,7 +133,7 @@ def statistics(observations, intervals):
 def read_stat(path):
     try:
         return Path(path).read_text().strip()
-    except (FileNotFoundError, PermissionError):
+    except (FileNotFoundError, PermissionError, ProcessLookupError):
         return None
 
 
@@ -192,6 +204,43 @@ def process_diff(start, end):
     return result
 
 
+def tree_rss(pid, children, resident):
+    seen = set()
+    pending = [str(pid)]
+    total = 0
+    while pending:
+        current = pending.pop()
+        if current in seen:
+            continue
+        seen.add(current)
+        total += resident.get(current, 0)
+        pending.extend(children.get(current, ()))
+    return total
+
+
+def rss_sampler(pids, peaks):
+    page_kib = os.sysconf("SC_PAGE_SIZE") // 1024
+
+    def sample():
+        if not pids:
+            return
+        children, resident = {}, {}
+        # PPID is available in proc stat across service UIDs, where proc task
+        # children lists can be inaccessible to the local benchmark client.
+        with os.scandir("/proc") as processes:
+            for process in processes:
+                if not process.name.isdecimal():
+                    continue
+                raw = read_stat(Path(process.path) / "stat")
+                if raw:
+                    values = raw.rsplit(")", 1)[1].split()
+                    children.setdefault(values[1], []).append(process.name)
+                    resident[process.name] = int(values[21]) * page_kib
+        for label, pid in pids.items():
+            peaks[label] = max(peaks.get(label, 0), tree_rss(pid, children, resident))
+    return sample
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-url", default="http://127.0.0.1:5173")
@@ -227,27 +276,36 @@ def main():
     if any(job["status"] not in TERMINAL for job in jobs):
         raise RuntimeError("Wait for other work to finish before comparing idle and busy phases")
 
+    idle_peaks, busy_peaks = {}, {}
+    idle_sample, busy_sample = rss_sampler(pids, idle_peaks), rss_sampler(pids, busy_peaks)
+
     def idle_window():
         start = monotonic()
-        sleep(args.idle_seconds)
+        while monotonic() < start + args.idle_seconds:
+            idle_sample()
+            sleep(max(0, min(0.1, start + args.idle_seconds - monotonic())))
         return [(start, monotonic())]
 
     idle_start = resources(groups)
     idle_process_start = process_resources(pids)
+    started_at = datetime.now(timezone.utc).isoformat()
     idle_intervals, idle_reads = read_load(origin, body, idle_window)
     idle_process_end = process_resources(pids)
     idle_end = resources(groups)
     worker_start = resources(groups)
     worker_process_start = process_resources(pids)
     runs, active_reads = read_load(origin, body, lambda: active_intervals(
-        client, args.family, args.method, args.job_count, args.poll_ms / 1000, args.timeout))
+        client, args.family, args.method, args.job_count, args.poll_ms / 1000, args.timeout, busy_sample))
     worker_process_end = process_resources(pids)
     worker_end = resources(groups)
     client.close()
     windows = [window for run in runs for window in run.pop("intervals")]
+    if len({run["id"] for run in runs}) != args.job_count or any(run["attempts"] != 1 for run in runs):
+        raise RuntimeError("Each independent benchmark job must succeed on its own first attempt")
     cpu = read_stat("/proc/cpuinfo") or ""
     memory = read_stat("/proc/meminfo") or ""
     results = {
+        "started_at": started_at,
         "origin": args.base_url,
         "family": args.family,
         "method": args.method,
@@ -268,6 +326,8 @@ def main():
         "busy_phase_resources": resource_diff(worker_start, worker_end),
         "idle_process_resources": process_diff(idle_process_start, idle_process_end),
         "busy_phase_process_resources": process_diff(worker_process_start, worker_process_end),
+        "idle_sampled_process_tree_peak_rss_kib": idle_peaks,
+        "busy_phase_sampled_process_tree_peak_rss_kib": busy_peaks,
         "jobs": runs,
     }
     print(json.dumps(results, indent=2))

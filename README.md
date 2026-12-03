@@ -72,7 +72,9 @@ The development app uses synthetic data only. Authentication and personal DNA up
 | Where | What you’ll find |
 | --- | --- |
 | [apps/web](apps/web) · [apps/api](apps/api) | React and TypeScript views, the Axum API, and the PostgreSQL-backed demo pedigree. |
+| [Rust worker](apps/worker) · [Job queue](crates/jobs) · [Reconstruction](crates/reconstruction) | Background execution, restart recovery, and native inheritance calculations. |
 | [fixtures/synthetic](fixtures/synthetic/README.md) | Family trees, simulated DNA downloads, source notes, and file manifests. |
 | [experiments](experiments) | Study protocols, prediction files, scoring code, and comparisons with the hidden genotypes. |
 | [Report generation](scripts/example-pdf.md) | Commands to regenerate the web report data and reproduce both PDF editions. |
 | [Test suites](tests) | Checks for inheritance rules, report accuracy, API behavior, and desktop and mobile workflows. |
+| [Performance measurements](benchmarks/README.md) | Ten simultaneous pedigree readers on the same server with the worker idle and during a fresh reconstruction. |

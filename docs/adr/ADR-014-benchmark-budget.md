@@ -24,6 +24,8 @@ Version workloads, fixture hashes and acceptance budgets. Rebaseline changes on 
 
 A local PostgreSQL trial measured depth-four ancestor and descendant queries in generated 1,000- and 10,000-profile trees. The fixture used warm caches and a single operator. No array processing, API latency, concurrency p95 or recovery SLO was measured.
 
+A separate application benchmark measures ten simultaneous reads of the built-in 24-person pedigree through the web proxy and Rust API. It compares an idle worker with a fresh, 22-chromosome AlphaPeel reconstruction of the Olt family on the same deployment. It records latency, throughput, and the worker's resource consumption. Testing the reference population and full array sizes above remains open. [Workload and measurements](../../benchmarks/README.md)
+
 Owner to nominate hardware, concurrent workloads and capacity/recovery budget. QA to reproduce timings and restore tests before assigning an SLO, RPO or RTO.
 
 [Master plan §§4.2, 16–18](../plan.md) · [Discovery register](../discovery.md) · [Pedigree traversal measurements](../../prototypes/pedigree/README.md#traversal-measurements)
