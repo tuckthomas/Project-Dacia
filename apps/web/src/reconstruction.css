@@ -8,7 +8,7 @@
   border: 1px solid #a6b9ab;
   border-radius: .45rem;
   color: #f8f5e9;
-  font-size: .85rem;
+  font-size: var(--text-control);
   font-weight: 680;
   text-decoration: none;
 }
@@ -36,15 +36,16 @@
   flex-direction: column;
   align-items: start;
   gap: .3rem;
-  font-size: .83rem;
+  font-size: var(--text-control);
   font-weight: 680;
 }
 
 .run-method-name {
   margin-bottom: .18rem;
-  font-size: .88rem;
+  font-size: var(--text-body);
   font-weight: 700;
 }
+.marker-filters input[type='search'] { font-size: var(--text-body); }
 
 .run-method select,
 .marker-filters select,
@@ -66,7 +67,7 @@
   max-width: 76ch;
   margin-bottom: .75rem;
   color: var(--muted);
-  font-size: .89rem;
+  font-size: var(--text-body);
   line-height: 1.55;
 }
 
@@ -93,7 +94,7 @@
   border-radius: .45rem;
   background: var(--surface);
   color: var(--accent-strong);
-  font-size: .83rem;
+  font-size: var(--text-control);
   font-weight: 675;
 }
 
@@ -108,7 +109,7 @@
   flex-wrap: wrap;
   margin-top: .75rem;
   color: var(--muted);
-  font-size: .87rem;
+  font-size: var(--text-body);
 }
 
 .run-status strong {
@@ -126,7 +127,7 @@
   flex-wrap: wrap;
   margin-top: .75rem;
   color: var(--ink);
-  font-size: .88rem;
+  font-size: var(--text-body);
 }
 
 .run-error[role='alert'],
@@ -143,7 +144,7 @@
 
 .completed-run h3 {
   margin-bottom: .3rem;
-  font-size: 1.12rem;
+  font-size: var(--text-subheading);
   line-height: 1.35;
 }
 
@@ -171,14 +172,14 @@
 
 .run-count dt {
   color: var(--muted);
-  font-size: .8rem;
+  font-size: var(--text-note);
   font-weight: 630;
 }
 
 .run-count dd {
   margin: 0;
   color: var(--accent-strong);
-  font: 400 clamp(1.55rem, 3vw, 2.2rem)/1.1 Georgia, 'Times New Roman', serif;
+  font: 400 var(--text-metric)/1.1 Georgia, 'Times New Roman', serif;
   font-variant-numeric: lining-nums tabular-nums;
 }
 
@@ -187,7 +188,7 @@
   align-items: center;
   min-height: 44px;
   color: var(--accent-strong);
-  font-size: .84rem;
+  font-size: var(--text-control);
   font-weight: 660;
   text-underline-offset: .2em;
 }
@@ -208,7 +209,7 @@
 .marker-rows,
 .marker-pages {
   color: var(--muted);
-  font-size: .83rem;
+  font-size: var(--text-control);
 }
 
 .marker-table {
@@ -227,7 +228,7 @@
 .run-details {
   margin-top: .8rem;
   color: var(--muted);
-  font-size: .84rem;
+  font-size: var(--text-body);
 }
 
 .run-details summary {

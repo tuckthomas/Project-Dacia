@@ -37,17 +37,9 @@ function DemoTreePage() {
     setAttempt((value) => value + 1);
   }
 
+  if (state.status === 'ready') return <Workspace pedigree={state.pedigree} title="Family tree" />;
   return <>
-      <header className="page-heading">
-        <div>
-          <h1>Family tree</h1>
-          <p>Browse the example pedigree and trace connections between profiles.</p>
-        </div>
-        {state.status === 'ready' && <dl className="dataset-summary">
-          <div><dt>Profiles</dt><dd>{state.pedigree.persons.length}</dd></div>
-          <div><dt>Relationships</dt><dd>{state.pedigree.relationships.length}</dd></div>
-        </dl>}
-      </header>
+      <header className="page-heading"><h1>Family tree</h1></header>
       {state.status === 'loading' && <section className="pane state-panel" role="status">
         <span className="loading-mark" aria-hidden="true" />
         <h2>Loading the pedigree</h2>
@@ -60,37 +52,46 @@ function DemoTreePage() {
         </div>
         <button type="button" className="action-button" onClick={retry}>Try again</button>
       </section>}
-      {state.status === 'ready' && <Workspace pedigree={state.pedigree} />}
-      <footer className="page-footer"><span>Read-only workspace</span>{state.status === 'ready' && <span>{state.pedigree.schema}</span>}</footer>
   </>;
 }
 
 function App() {
+  const [navOpen, setNavOpen] = useState(false);
   const path = window.location.pathname.replace(/\/+$/, '') || '/';
   const example = reportExamples.find(({ id }) => path === `/reports/${id}`);
+  const family = reportExamples.find(({ id }) => path === `/trees/${id}`);
   const reportIndex = path === '/reports';
   const demo = path === '/';
 
   return <>
     <a className="skip-link" href="#main-content">Skip to content</a>
-    <header className="topbar">
+    <header className={`topbar${demo || family ? ' tree-topbar' : ''}`}>
       <div className="page-width bar-content site-bar">
         <a className="brand site-brand" href="/">
           <span className="brand-mark" aria-hidden="true"><span className="icon icon-tree" /></span>
           <strong>Project Dacia</strong>
         </a>
-        <nav className="site-nav" aria-label="Main navigation">
+        {(demo || family) && <button type="button" className="site-menu-button" aria-controls="site-navigation"
+          aria-expanded={navOpen} onClick={() => setNavOpen(!navOpen)}>Menu</button>}
+        <nav className="site-nav" id="site-navigation" data-open={navOpen} aria-label="Main navigation"
+          onKeyDown={(event) => {
+            if (event.key === 'Escape' && navOpen) {
+              setNavOpen(false);
+              document.querySelector<HTMLButtonElement>('.site-menu-button')?.focus();
+            }
+          }}>
           <a href="/" aria-current={demo ? 'page' : undefined}>Demo tree</a>
           <a href="/reports" aria-current={reportIndex ? 'page' : example ? 'location' : undefined}>Research reports</a>
         </nav>
         {demo && <p className="demo-badge"><span aria-hidden="true" /> Synthetic preview</p>}
       </div>
     </header>
-    <main id="main-content" tabIndex={-1} className="page-width">
+    <main id="main-content" tabIndex={-1} className={demo || family ? 'tree-page' : 'page-width'}>
       {demo && <DemoTreePage />}
       {reportIndex && <ReportIndex />}
       {example && <ReportPage example={example} />}
-      {!demo && !reportIndex && !example && <section className="page-heading">
+      {family && <ReportPage example={family} treeOnly />}
+      {!demo && !reportIndex && !example && !family && <section className="page-heading">
         <div><h1>Page not found</h1><p>Return to the <a href="/">demo tree</a> or browse <a href="/reports">research reports</a>.</p></div>
       </section>}
     </main>

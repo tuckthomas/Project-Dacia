@@ -41,7 +41,8 @@
 !apps/web/src/Reports.tsx
 !apps/web/src/ReportEvidence.tsx
 !apps/web/src/report.ts
-!apps/web/src/Reconstruction.tsx
+!apps/web/src/ReconstructionPanel.tsx
+!apps/web/tools/readability.ts
 !apps/web/src/reconstruction.ts
 !apps/web/src/reconstruction.css
 !apps/web/src/reports.css

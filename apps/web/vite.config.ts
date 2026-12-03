@@ -1,8 +1,15 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { checkReadability } from './tools/readability';
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [react(), {
+    name: 'dacia-readable-ui',
+    buildStart() { checkReadability(); },
+    handleHotUpdate({ file }) {
+      if (!/[/\\](?:node_modules|dist)[/\\]/.test(file) && /\.(?:css|[cm]?[jt]sx?|html|svg)$/.test(file)) checkReadability();
+    },
+  }],
   server: {
     proxy: {
       '/api': {

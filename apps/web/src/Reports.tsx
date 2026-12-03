@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { Reconstruction } from './Reconstruction';
+import { Reconstruction } from './ReconstructionPanel';
 import { EvidenceGraphic, GuideModelSummary, ReportMetrics, ScenarioComparison } from './ReportEvidence';
 import { Workspace } from './Workspace';
 import { loadReport, reportExamples } from './report';
@@ -34,19 +34,22 @@ export function ReportIndex() {
       <p>Explore historical and fictional family pedigrees through simulated inheritance studies. Each study has a family guide and a technical report.</p>
     </header>
     <div className="report-cards">
-      {reportExamples.map((example) => <a className={`report-card report-example-${example.id}`} key={example.id} href={reportHref(example.id, 'guide')}>
+      {reportExamples.map((example) => <article className={`report-card report-example-${example.id}`} key={example.id}>
         <div>
           <p className="report-card-region">{example.name}</p>
           <h2>{example.target}</h2>
           <p className="report-card-description">{example.family}</p>
         </div>
-        <span className="report-card-arrow">Read family guide <span aria-hidden="true">→</span></span>
-      </a>)}
+        <div className="report-card-actions">
+          <a className="report-card-arrow" href={reportHref(example.id, 'guide')} aria-label={`Read family guide for ${example.target}, ${example.name}`}>Read family guide</a>
+          <a href={`/trees/${example.id}`} aria-label={`Explore family tree for ${example.target}, ${example.name}`}>Explore family tree</a>
+        </div>
+      </article>)}
     </div>
   </div>;
 }
 
-function ReportCover({ report }: { report: ResearchReport }) {
+function ReportCover({ report, treeHref }: { report: ResearchReport; treeHref: string }) {
   return <>
     <a className="report-back" href="/reports"><span aria-hidden="true">←</span> All reports</a>
     <header className="report-cover">
@@ -54,6 +57,7 @@ function ReportCover({ report }: { report: ResearchReport }) {
         <p className="report-category">Simulated inheritance study</p>
         <h1>{report.title}</h1>
         <p className="report-subtitle">{report.subtitle}</p>
+        <a className="report-run-link" href={treeHref}>Explore family tree →</a>
         <a className="report-run-link" href="#live-reconstruction">Run reconstruction <span aria-hidden="true">↓</span></a>
       </div>
       <dl className="report-cover-meta">
@@ -108,6 +112,9 @@ function EditionActions({ report, edition, hasNotes, hasLinkedFollowUp, hasExter
   const downloadLabel = report.editions ? edition.downloadLabel : 'Download original report PDF';
 
   return <div className="edition-actions">
+    <a className="report-download" href={`/reports/${file}`} download>
+      {downloadLabel} <span aria-hidden="true">↓</span>
+    </a>
     <nav className="report-toc" aria-label="In this report">
       {hasLinkedFollowUp && <a href={`#report-section-${linkedSectionId}`}>Linked-marker results</a>}
       {hasExternalComparison && <a href={`#report-section-${externalSectionId}`}>External engine results</a>}
@@ -117,9 +124,6 @@ function EditionActions({ report, edition, hasNotes, hasLinkedFollowUp, hasExter
       <a href="#family-pedigree">Pedigree</a>
       {report.sources.length > 0 && <a href="#report-sources">Sources</a>}
     </nav>
-    <a className="report-download" href={`/reports/${file}`} download>
-      {downloadLabel} <span aria-hidden="true">↓</span>
-    </a>
   </div>;
 }
 
@@ -177,6 +181,7 @@ function ReportNotes({ sections, guide }: { sections: ReportSection[]; guide: bo
 
 function ReportContent({ report }: { report: ResearchReport }) {
   const [selected, setSelected] = useState(currentEdition);
+  const treeHref = `/trees/${report.id}${selected === 'technical' ? '?view=technical' : ''}`;
 
   useEffect(() => {
     function restoreEdition() { setSelected(currentEdition()); }
@@ -202,7 +207,7 @@ function ReportContent({ report }: { report: ResearchReport }) {
   }
 
   return <article className={`research-report report-example-${report.id}`}>
-    <ReportCover report={report} />
+    <ReportCover report={report} treeHref={treeHref} />
     <EditionTabs selected={selected} onSelect={selectEdition} />
     {reportEditions.map((edition) => {
       const active = selected === edition.id;
@@ -236,6 +241,7 @@ function ReportContent({ report }: { report: ResearchReport }) {
       <div className="research-section-heading">
         <h2 id="family-title">Family pedigree</h2>
         <p>Explore the parent–child links used in this study. Search for a person or switch to the relationship table.</p>
+        <a href={treeHref}>Open full-page tree</a>
       </div>
       <Workspace pedigree={report.pedigree} initialPersonId={report.target_id} />
     </section>
@@ -256,20 +262,24 @@ function ReportContent({ report }: { report: ResearchReport }) {
 
 type ReportState = { status: 'loading' | 'error' } | { status: 'ready'; report: ResearchReport };
 
-export function ReportPage({ example }: { example: ReportExample }) {
+export function ReportPage({ example, treeOnly = false }: { example: ReportExample; treeOnly?: boolean }) {
   const [state, setState] = useState<ReportState>({ status: 'loading' });
   const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
-    document.title = `${example.name} research report | Project Dacia`;
+    document.title = `${example.name} ${treeOnly ? 'family tree' : 'research report'} | Project Dacia`;
     loadReport(example.id, controller.signal)
       .then((report) => { if (!controller.signal.aborted) setState({ status: 'ready', report }); })
       .catch(() => { if (!controller.signal.aborted) setState({ status: 'error' }); });
     return () => controller.abort();
-  }, [example, attempt]);
+  }, [example, attempt, treeOnly]);
 
-  if (state.status === 'ready') return <ReportContent report={state.report} />;
+  if (state.status === 'ready') {
+    if (!treeOnly) return <ReportContent report={state.report} />;
+    return <Workspace pedigree={state.report.pedigree} initialPersonId={state.report.target_id}
+      title={`${example.name} family tree`} reportHref={reportHref(example.id, currentEdition())} />;
+  }
 
   return <div className="report-index">
     <a className="report-back" href="/reports"><span aria-hidden="true">←</span> All reports</a>
