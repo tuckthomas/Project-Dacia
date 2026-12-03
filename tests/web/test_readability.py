@@ -11,7 +11,7 @@ from playwright.sync_api import expect, sync_playwright
 HERE = Path(__file__).resolve().parent
 AUDIT = (HERE / "readability.js").read_text(encoding="utf-8")
 FIXTURE = json.loads((HERE.parents[1] / "fixtures/synthetic/pedigree.json").read_text(encoding="utf-8"))
-SCREENS = ((1440, 900), (768, 1024), (390, 844))
+SCREENS = ((1440, 900), (1280, 720), (1024, 768), (768, 1024), (320, 568), (390, 844))
 
 
 class ReadableWorkspaceTests(unittest.TestCase):
@@ -108,7 +108,8 @@ class ReadableWorkspaceTests(unittest.TestCase):
           }).map(node=>node.dataset.person);
         }"""))
         self.assertIn(target, visible)
-        self.assertTrue(visible & parents, "No parent visible near the focal person")
+        self.assertTrue(parents)
+        self.assertTrue(parents <= visible, "A parent is outside the initial focal family view")
         self.assertTrue(visible & children, "No child visible near the focal person")
 
     def test_report_text_and_larger_browser_fonts(self):

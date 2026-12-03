@@ -980,6 +980,7 @@ td button[aria-pressed='true'] {
   height: 100vh;
   height: 100dvh;
 }
+#root:has(> .tree-page) .bar-content { min-height: 3rem; }
 .tree-page {
   display: flex;
   flex: 1;
@@ -1087,6 +1088,12 @@ td button[aria-pressed='true'] {
   .tree-page .tree-toolbar { bottom: 2.3rem; left: .5rem; }
   .tree-page .pane-heading { gap: .2rem .7rem; }
   .tree-page .people-pane:not([hidden]) { inset-block: 0 .25rem; }
+}
+@media (max-width: 54rem) and (max-height: 40rem) {
+  .tree-page .pane-heading { padding-block: .125rem; }
+  .tree-page .tree-footer { position: absolute; right: .5rem; bottom: .1rem; }
+}
+@media (max-width: 72rem) {
   .tree-page .tree-options-button { display: inline-block; }
   .tree-page .tree-view-options { display: none; }
   .tree-page .tree-view-options[data-open='true'] {
