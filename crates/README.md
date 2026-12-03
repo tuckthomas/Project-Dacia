@@ -1,3 +1,6 @@
 # Shared Rust modules
 
-Reserved for the domain, persistence, authz, pedigree, genotype-io, genotype-core, genetic-maps, ibd, inference, orchestration and reports crates specified in docs/plan.md. Create individual crates only when their reviewed work-package contracts are ready. No speculative empty crates or real genomic assets.
+- [jobs](jobs/src/lib.rs) implements the PostgreSQL reconstruction queue, leases, cancellation, and publication.
+- [reconstruction](reconstruction/README.md) computes Mendelian marker calls from the three built-in synthetic family cohorts.
+
+The dependency boundaries for future modules are recorded in the [development plan](../docs/plan.md).

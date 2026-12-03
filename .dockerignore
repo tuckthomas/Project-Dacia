@@ -9,9 +9,23 @@
 !apps/api/build.rs
 !apps/api/src/main.rs
 !apps/api/src/demo.rs
+!apps/api/src/jobs.rs
 !apps/api/migrations/202612020001_create_demo_pedigree.sql
+!apps/api/migrations/202612030001_reconstruction_jobs.sql
 !apps/worker/Cargo.toml
 !apps/worker/src/main.rs
+!apps/worker/src/linked.rs
+!crates/jobs/Cargo.toml
+!crates/jobs/src/lib.rs
+!crates/jobs/src/tests.rs
+!crates/reconstruction/Cargo.toml
+!crates/reconstruction/src/lib.rs
+!crates/reconstruction/src/pedigree.rs
+!crates/reconstruction/src/tests.rs
+!crates/reconstruction/data/markers.tsv
+!crates/reconstruction/data/wallachia.json
+!crates/reconstruction/data/transylvania.json
+!crates/reconstruction/data/olt.json
 !fixtures/synthetic/pedigree.json
 
 !apps/web/package.json
@@ -27,6 +41,9 @@
 !apps/web/src/Reports.tsx
 !apps/web/src/ReportEvidence.tsx
 !apps/web/src/report.ts
+!apps/web/src/Reconstruction.tsx
+!apps/web/src/reconstruction.ts
+!apps/web/src/reconstruction.css
 !apps/web/src/reports.css
 !apps/web/public/reports/wallachia.json
 !apps/web/public/reports/wallachia.pdf

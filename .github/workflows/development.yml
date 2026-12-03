@@ -51,6 +51,7 @@ jobs:
           DATABASE_URL: postgresql://postgres@127.0.0.1:5432/postgres
           DACIA_BIND: 127.0.0.1:8101
           DACIA_API_TARGET: http://127.0.0.1:8101
+          DACIA_RECONSTRUCTION_BASE_URL: http://127.0.0.1:5173
         run: |
           python3 -m venv "$RUNNER_TEMP/browser-tests"
           source "$RUNNER_TEMP/browser-tests/bin/activate"
@@ -60,7 +61,9 @@ jobs:
           target/debug/dacia-api &
           npm --prefix apps/web run dev -- --host 127.0.0.1 --strictPort &
           curl --fail --retry 20 --retry-delay 1 --retry-all-errors http://127.0.0.1:5173/api/readyz
+          target/debug/dacia-worker &
           python3 tests/api_contract/verify.py --base-url http://127.0.0.1:8101
+          python3 -B -m unittest discover -s tests/api_contract -p 'test_reconstructions.py' -v
           python3 -m unittest discover -s tests/web -v
       - name: Generate a source dependency inventory
         run: bash scripts/sbom.sh > "$RUNNER_TEMP/project-dacia.spdx.json"

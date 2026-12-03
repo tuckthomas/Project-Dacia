@@ -4,6 +4,8 @@ These Chromium tests cover PRO-6 (WP-01) web and API smoke checks and the bounde
 
 The research report tests cover the Wallachia, Transylvania and Olt guides and technical reports. They exercise homepage discovery, keyboard tab controls, technical deep links, family navigation, mobile layout and the relationship table. Each edition is checked against the live report data and downloads its own PDF. The two previous PDF URLs are checked against the corresponding technical editions. Run just these tests with `python -m unittest discover -s tests/web -p 'test_reports.py' -v`. The report JSON and PDF assets must be present in the running application. [Offline report checks](../reports/README.md)
 
+The reconstruction browser tests submit real native jobs from all three report pages. They check completion, marker filtering, downloaded data, and reloading the same saved job. The request rejection test simulates a single service error and then retries with the actual worker. Set `DACIA_RECONSTRUCTION_BASE_URL=http://127.0.0.1:5173` to include them in the suite. [API checks and worker lifecycle test](../api_contract/README.md)
+
 Start the synthetic development stack with `bash scripts/dev.sh`. From the repository root, install Playwright and Chromium and run the suite.
 
 ```sh

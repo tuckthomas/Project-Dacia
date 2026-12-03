@@ -1,4 +1,5 @@
 mod demo;
+mod jobs;
 
 use axum::{extract::State, http::StatusCode, routing::get, Json, Router};
 use demo::Pedigree;
@@ -12,6 +13,7 @@ use std::{env, net::SocketAddr, process::ExitCode, sync::Arc, time::Duration};
 struct AppState {
     pool: PgPool,
     fixture: Pedigree,
+    linked_olt_version: Option<String>,
 }
 
 #[derive(Serialize)]
@@ -68,14 +70,19 @@ async fn pedigree(
         ))
 }
 
-fn app(pool: PgPool, fixture: Pedigree) -> Router {
+fn app(pool: PgPool, fixture: Pedigree, linked_olt_version: Option<String>) -> Router {
     Router::new()
         .route("/healthz", get(health))
         .route("/api/healthz", get(health))
         .route("/readyz", get(readiness))
         .route("/api/readyz", get(readiness))
         .route("/api/v1/demo/pedigree", get(pedigree))
-        .with_state(Arc::new(AppState { pool, fixture }))
+        .merge(jobs::routes())
+        .with_state(Arc::new(AppState {
+            pool,
+            fixture,
+            linked_olt_version,
+        }))
 }
 
 #[tokio::main]
@@ -102,6 +109,7 @@ async fn run() -> Result<(), &'static str> {
         .map_err(|_| "DATABASE_URL must be a valid PostgreSQL URL")?
         .disable_statement_logging();
     let fixture = Pedigree::generated()?;
+    let linked_olt_version = jobs::configured_linked_olt_version()?;
 
     let pool = PgPoolOptions::new()
         .max_connections(5)
@@ -120,7 +128,7 @@ async fn run() -> Result<(), &'static str> {
         .await
         .map_err(|_| "could not listen on DACIA_BIND")?;
     println!("Project Dacia development API listening on {addr}");
-    axum::serve(listener, app(pool, fixture))
+    axum::serve(listener, app(pool, fixture, linked_olt_version))
         .with_graceful_shutdown(async {
             let _ = tokio::signal::ctrl_c().await;
         })
@@ -156,7 +164,7 @@ mod tests {
 
     #[tokio::test]
     async fn health_is_explicitly_development_only() {
-        let router = app(closed_pool().await, Pedigree::generated().unwrap());
+        let router = app(closed_pool().await, Pedigree::generated().unwrap(), None);
         for path in ["/healthz", "/api/healthz"] {
             let (status, json) = get_json(router.clone(), path).await;
             assert_eq!(status, StatusCode::OK);
@@ -167,7 +175,7 @@ mod tests {
 
     #[tokio::test]
     async fn database_loss_keeps_liveness_only() {
-        let router = app(closed_pool().await, Pedigree::generated().unwrap());
+        let router = app(closed_pool().await, Pedigree::generated().unwrap(), None);
         for path in ["/readyz", "/api/readyz"] {
             let (status, json) = get_json(router.clone(), path).await;
             assert_eq!(status, StatusCode::SERVICE_UNAVAILABLE);
@@ -180,7 +188,7 @@ mod tests {
 
     #[tokio::test]
     async fn no_genetic_upload_endpoint_exists() {
-        let router = app(closed_pool().await, Pedigree::generated().unwrap());
+        let router = app(closed_pool().await, Pedigree::generated().unwrap(), None);
         for (path, expected) in [
             ("/api/samples", StatusCode::NOT_FOUND),
             ("/api/v1/samples/uploads", StatusCode::NOT_FOUND),
@@ -204,7 +212,7 @@ mod tests {
     #[sqlx::test(migrations = false)]
     #[ignore = "requires a disposable PostgreSQL server in DATABASE_URL"]
     async fn readiness_and_pedigree_use_persisted_fixture_after_restart(pool: PgPool) {
-        let router = app(pool.clone(), Pedigree::generated().unwrap());
+        let router = app(pool.clone(), Pedigree::generated().unwrap(), None);
         let (status, _) = get_json(router.clone(), "/readyz").await;
         assert_eq!(status, StatusCode::SERVICE_UNAVAILABLE);
 
@@ -218,7 +226,7 @@ mod tests {
         let options = pool.connect_options().as_ref().clone();
         pool.close().await;
         let restarted_pool = PgPoolOptions::new().connect_with(options).await.unwrap();
-        let restarted = app(restarted_pool.clone(), Pedigree::generated().unwrap());
+        let restarted = app(restarted_pool.clone(), Pedigree::generated().unwrap(), None);
         let (status, _) = get_json(restarted.clone(), "/readyz").await;
         assert_eq!(status, StatusCode::OK);
         let (status, json) = get_json(restarted.clone(), "/api/v1/demo/pedigree").await;

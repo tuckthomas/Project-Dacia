@@ -1,5 +1,5 @@
 [workspace]
-members = ["apps/api", "apps/worker"]
+members = ["apps/api", "apps/worker", "crates/jobs", "crates/reconstruction"]
 resolver = "2"
 
 [workspace.package]
@@ -9,7 +9,7 @@ publish = false
 
 [workspace.dependencies]
 axum = "0.8"
-tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal", "time"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal", "time", "process", "io-util"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 sqlx = { version = "0.8.6", default-features = false, features = ["json", "macros", "migrate", "postgres", "runtime-tokio"] }

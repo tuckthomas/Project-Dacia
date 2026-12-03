@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { KeyboardEvent } from 'react';
+import { Reconstruction } from './Reconstruction';
 import { EvidenceGraphic, GuideModelSummary, ReportMetrics, ScenarioComparison } from './ReportEvidence';
 import { Workspace } from './Workspace';
 import { loadReport, reportExamples } from './report';
@@ -53,6 +54,7 @@ function ReportCover({ report }: { report: ResearchReport }) {
         <p className="report-category">Simulated inheritance study</p>
         <h1>{report.title}</h1>
         <p className="report-subtitle">{report.subtitle}</p>
+        <a className="report-run-link" href="#live-reconstruction">Run reconstruction <span aria-hidden="true">↓</span></a>
       </div>
       <dl className="report-cover-meta">
         <div><dt>Region</dt><dd>{report.region}</dd></div>
@@ -229,6 +231,7 @@ function ReportContent({ report }: { report: ResearchReport }) {
         </>}
       </section>;
     })}
+    <Reconstruction family={report.id} targetId={report.target_id} />
     <section className="research-section report-family" id="family-pedigree" aria-labelledby="family-title">
       <div className="research-section-heading">
         <h2 id="family-title">Family pedigree</h2>

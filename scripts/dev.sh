@@ -14,6 +14,9 @@ compose=(docker compose -f compose.yaml)
 if [[ -n "${DACIA_BUILD_CA_FILE:-}" ]]; then
     compose+=(-f infra/compose.build-ca.yaml)
 fi
+if [[ -n "${DACIA_WORKER_COMPOSE_FILE:-}" ]]; then
+    compose+=(-f "$DACIA_WORKER_COMPOSE_FILE")
+fi
 "${compose[@]}" config --quiet
 "${compose[@]}" up --build --detach --wait
 python3 scripts/check_demo.py

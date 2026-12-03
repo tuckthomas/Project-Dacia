@@ -1,0 +1,253 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Project Dacia synthetic reconstruction API",
+    "version": "0.1.0",
+    "description": "PRO-13 / WP-08 synthetic development preview. Runs accept a bundled family and a configured method. All input assays and pedigrees are bundled synthetic fixtures. Jobs execute asynchronously, and a successful job exposes an immutable result. Job routes send Cache-Control: no-store."
+  },
+  "servers": [
+    { "url": "http://127.0.0.1:5173", "description": "Default local web and same-origin API" },
+    { "url": "http://127.0.0.1:8100", "description": "Default local direct API" }
+  ],
+  "paths": {
+    "/api/v1/reconstructions": {
+      "get": {
+        "operationId": "listReconstructions",
+        "summary": "List reconstruction jobs",
+        "responses": {
+          "200": {
+            "description": "The 50 most recent persisted jobs, newest ID first, including all states.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["jobs"],
+                  "properties": {
+                    "jobs": { "type": "array", "maxItems": 50, "items": { "$ref": "#/components/schemas/Job" } }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "503": { "$ref": "#/components/responses/Error" }
+        }
+      },
+      "post": {
+        "operationId": "createReconstruction",
+        "summary": "Enqueue a new reconstruction for a bundled family",
+        "description": "An omitted method selects the native Mendelian solver. Same-origin browser clients and local API tooling may submit a JSON object of at most 1,024 bytes. An active run for the same family, method and input version is returned again. A new run can be submitted after the previous run reaches a terminal state. The queue holds up to 32 active jobs. Discover optional method availability with the methods endpoint.",
+        "requestBody": {
+          "required": true,
+          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/NewJob" } } }
+        },
+        "responses": {
+          "202": {
+            "description": "A job was enqueued or an active job was found for the same inputs.",
+            "headers": {
+              "Location": { "schema": { "type": "string" }, "description": "The job URI to poll." }
+            },
+            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Job" } } }
+          },
+          "400": { "$ref": "#/components/responses/Error" },
+          "403": { "$ref": "#/components/responses/Error" },
+          "413": { "$ref": "#/components/responses/Error" },
+          "415": { "$ref": "#/components/responses/Error" },
+          "422": { "$ref": "#/components/responses/Error" },
+          "429": { "$ref": "#/components/responses/Error" },
+          "503": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/api/v1/reconstructions/methods": {
+      "get": {
+        "operationId": "listReconstructionMethods",
+        "summary": "List enabled methods for a bundled family",
+        "description": "The optional linked AlphaPeel adapter is scoped to Olt. It is enabled only when the API is configured for the adapter and a worker has advertised the matching version within the previous 60 seconds.",
+        "parameters": [
+          { "name": "family", "in": "query", "required": true, "schema": { "$ref": "#/components/schemas/Family" } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Enabled methods.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["methods"],
+                  "properties": {
+                    "methods": {
+                      "type": "array", "uniqueItems": true, "minItems": 1,
+                      "items": { "$ref": "#/components/schemas/Method" }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": { "$ref": "#/components/responses/Error" },
+          "422": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/api/v1/reconstructions/{id}": {
+      "parameters": [{ "$ref": "#/components/parameters/JobId" }],
+      "get": {
+        "operationId": "getReconstruction",
+        "summary": "Read a reconstruction job and its state",
+        "responses": {
+          "200": { "$ref": "#/components/responses/Job" },
+          "404": { "$ref": "#/components/responses/Error" },
+          "503": { "$ref": "#/components/responses/Error" }
+        }
+      },
+      "delete": {
+        "operationId": "cancelReconstruction",
+        "summary": "Cancel a pending reconstruction",
+        "description": "Returns the persisted cancelled state for a queued or running job. Repeating the request returns the same terminal state and leaves a published result intact.",
+        "responses": {
+          "200": { "$ref": "#/components/responses/Job" },
+          "403": { "$ref": "#/components/responses/Error" },
+          "404": { "$ref": "#/components/responses/Error" },
+          "503": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    },
+    "/api/v1/reconstructions/{id}/result": {
+      "parameters": [{ "$ref": "#/components/parameters/JobId" }],
+      "get": {
+        "operationId": "getReconstructionResult",
+        "summary": "Read a successfully published reconstruction",
+        "description": "The result gives the outcome for each site in the bundled autosomal panel. State labels distinguish two alleles, one supported allele, unresolved evidence, and conflicts. Optional method provenance describes the evidence or threshold used.",
+        "responses": {
+          "200": {
+            "description": "Reconstruction artifact for a succeeded job.",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Result" } }
+            }
+          },
+          "404": { "$ref": "#/components/responses/Error" },
+          "409": { "$ref": "#/components/responses/Error" },
+          "503": { "$ref": "#/components/responses/Error" }
+        }
+      }
+    }
+  },
+  "components": {
+    "parameters": {
+      "JobId": { "name": "id", "in": "path", "required": true, "schema": { "$ref": "#/components/schemas/Id" } }
+    },
+    "responses": {
+      "Job": {
+        "description": "Reconstruction job metadata.",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Job" } } }
+      },
+      "Error": {
+        "description": "An error identified by a machine-readable code and a human-readable message.",
+        "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Error" } } }
+      }
+    },
+    "schemas": {
+      "Family": { "enum": ["wallachia", "transylvania", "olt"] },
+      "Method": { "enum": ["mendelian", "alphapeel-linked"] },
+      "Id": { "type": "string", "pattern": "^[1-9][0-9]{0,18}$" },
+      "NewJob": {
+        "type": "object",
+        "required": ["family"],
+        "properties": {
+          "family": { "$ref": "#/components/schemas/Family" },
+          "method": { "$ref": "#/components/schemas/Method", "default": "mendelian" }
+        },
+        "additionalProperties": false
+      },
+      "Job": {
+        "type": "object",
+        "required": ["id", "family", "method", "version", "status", "attempts", "created_at", "updated_at"],
+        "properties": {
+          "id": { "$ref": "#/components/schemas/Id" },
+          "family": { "$ref": "#/components/schemas/Family" },
+          "method": { "$ref": "#/components/schemas/Method" },
+          "version": { "type": "string", "pattern": "^(mendelian-v1|olt-linked-v1):[a-f0-9]{64}$" },
+          "status": { "enum": ["queued", "running", "succeeded", "failed", "cancelled"] },
+          "attempts": { "type": "integer", "minimum": 0, "maximum": 3 },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" },
+          "summary": { "$ref": "#/components/schemas/Summary" }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "required": ["code", "message"],
+        "properties": {
+          "code": { "type": "string", "minLength": 1 },
+          "message": { "type": "string", "minLength": 1 }
+        }
+      },
+      "Summary": {
+        "type": "object",
+        "required": ["total", "two_copy", "one_copy", "unresolved", "conflict"],
+        "propertyNames": { "enum": ["total", "two_copy", "one_copy", "unresolved", "conflict"] },
+        "additionalProperties": { "type": "integer", "minimum": 0 }
+      },
+      "Result": {
+        "type": "object",
+        "required": ["family", "target_id", "cohort", "method", "assembly", "input_sha256", "provenance", "summary", "calls"],
+        "properties": {
+          "family": { "$ref": "#/components/schemas/Family" },
+          "target_id": { "type": "string", "pattern": "^synthetic-[a-z0-9-]+$" },
+          "cohort": { "type": "string", "minLength": 1 },
+          "method": { "enum": ["mendelian-v1", "alphapeel-linked"] },
+          "assembly": { "const": "GRCh37/hg19" },
+          "input_sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "provenance": { "type": "object" },
+          "summary": { "$ref": "#/components/schemas/Summary" },
+          "calls": { "type": "array", "minItems": 2464, "maxItems": 2464, "items": { "$ref": "#/components/schemas/Call" } }
+        },
+        "if": { "properties": { "method": { "const": "mendelian-v1" } }, "required": ["method"] },
+        "then": {
+          "properties": {
+            "calls": { "items": { "required": ["feasible_alt_dosages"] } },
+            "provenance": {
+              "required": ["synthetic", "target_masked", "observed_count", "observations", "pedigree_sha256", "catalog_sha256", "coordinate_system", "scope", "assumptions"],
+              "properties": {
+                "synthetic": { "const": true },
+                "target_masked": { "const": true },
+                "observed_count": { "type": "integer", "minimum": 1 }
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "family": { "const": "olt" },
+            "calls": { "items": { "required": ["probabilities"] } }
+          }
+        }
+      },
+      "Call": {
+        "type": "object",
+        "required": ["marker_id", "chromosome", "position", "ref_allele", "alt_allele", "state", "alleles"],
+        "properties": {
+          "marker_id": { "type": "string", "minLength": 1 },
+          "chromosome": { "type": "integer", "minimum": 1, "maximum": 22 },
+          "position": { "type": "integer", "minimum": 1 },
+          "ref_allele": { "$ref": "#/components/schemas/Allele" },
+          "alt_allele": { "$ref": "#/components/schemas/Allele" },
+          "state": { "enum": ["two_copy", "one_copy", "unresolved", "conflict"] },
+          "alleles": { "type": "array", "maxItems": 2, "items": { "$ref": "#/components/schemas/Allele" } },
+          "feasible_alt_dosages": {
+            "type": "array", "maxItems": 3, "uniqueItems": true,
+            "items": { "type": "integer", "minimum": 0, "maximum": 2 }
+          },
+          "probabilities": {
+            "type": "array", "minItems": 3, "maxItems": 3,
+            "description": "Linked model probabilities in REF/REF, REF/ALT, ALT/ALT order.",
+            "items": { "type": "number", "minimum": 0, "maximum": 1 }
+          }
+        }
+      },
+      "Allele": { "enum": ["A", "C", "G", "T"] }
+    }
+  }
+}

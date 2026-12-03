@@ -5,4 +5,11 @@ edition.workspace = true
 publish.workspace = true
 
 [dependencies]
-tokio.workspace = true
+dacia-jobs = { path = "../../crates/jobs" }
+dacia-reconstruction = { path = "../../crates/reconstruction" }
+serde.workspace = true
+serde_json.workspace = true
+sha2 = "0.10"
+sqlx.workspace = true
+tempfile = "3"
+tokio = { workspace = true, features = ["process", "io-util"] }

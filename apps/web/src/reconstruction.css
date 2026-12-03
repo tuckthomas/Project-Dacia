@@ -1,0 +1,266 @@
+.report-run-link {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .55rem;
+  margin-top: 1.05rem;
+  padding: .4rem .75rem;
+  border: 1px solid #a6b9ab;
+  border-radius: .45rem;
+  color: #f8f5e9;
+  font-size: .85rem;
+  font-weight: 680;
+  text-decoration: none;
+}
+
+.report-run-link:hover {
+  background: #ffffff19;
+}
+
+.report-run-link:focus-visible {
+  outline-color: #f3d695;
+}
+
+.live-reconstruction {
+  padding: clamp(1.05rem, 3vw, 2rem);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent);
+  border-radius: .85rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.run-method,
+.marker-filters label {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: .3rem;
+  font-size: .83rem;
+  font-weight: 680;
+}
+
+.run-method-name {
+  margin-bottom: .18rem;
+  font-size: .88rem;
+  font-weight: 700;
+}
+
+.run-method select,
+.marker-filters select,
+.marker-filters input {
+  min-height: 42px;
+  max-width: 100%;
+  padding: .35rem .58rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 530;
+}
+
+.run-method-description,
+.run-marker-description,
+.run-summary > p {
+  max-width: 76ch;
+  margin-bottom: .75rem;
+  color: var(--muted);
+  font-size: .89rem;
+  line-height: 1.55;
+}
+
+.run-method + .run-method-description {
+  margin-top: .6rem;
+}
+
+.run-controls,
+.marker-pages {
+  display: flex;
+  gap: .65rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.run-controls .action-button,
+.run-secondary {
+  min-height: 44px;
+}
+
+.run-secondary {
+  padding: .4rem .68rem;
+  border: 1px solid var(--line);
+  border-radius: .45rem;
+  background: var(--surface);
+  color: var(--accent-strong);
+  font-size: .83rem;
+  font-weight: 675;
+}
+
+.run-secondary:hover:enabled {
+  background: var(--accent-soft);
+}
+
+.run-status p {
+  display: flex;
+  align-items: center;
+  gap: .35rem .65rem;
+  flex-wrap: wrap;
+  margin-top: .75rem;
+  color: var(--muted);
+  font-size: .87rem;
+}
+
+.run-status strong {
+  padding: .18rem .5rem;
+  border-radius: .4rem;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+.run-error {
+  display: flex;
+  align-items: center;
+  gap: .55rem .75rem;
+  flex-wrap: wrap;
+  margin-top: .75rem;
+  color: var(--ink);
+  font-size: .88rem;
+}
+
+.run-error[role='alert'],
+.run-error [role='alert'] {
+  padding: .42rem 0 .42rem .65rem;
+  border-inline-start: 3px solid var(--line);
+}
+
+.completed-run {
+  margin-top: 1.1rem;
+  padding-top: .95rem;
+  border-top: 1px solid var(--border);
+}
+
+.completed-run h3 {
+  margin-bottom: .3rem;
+  font-size: 1.12rem;
+  line-height: 1.35;
+}
+
+.run-counts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .55rem;
+  margin: .85rem 0 .95rem;
+}
+
+.run-count {
+  display: flex;
+  min-width: 0;
+  flex-direction: column-reverse;
+  gap: .15rem;
+  padding: .62rem .82rem;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  background: var(--soft);
+}
+
+.run-count.run-two_copy {
+  background: var(--accent-soft);
+}
+
+.run-count dt {
+  color: var(--muted);
+  font-size: .8rem;
+  font-weight: 630;
+}
+
+.run-count dd {
+  margin: 0;
+  color: var(--accent-strong);
+  font: 400 clamp(1.55rem, 3vw, 2.2rem)/1.1 Georgia, 'Times New Roman', serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.run-download {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--accent-strong);
+  font-size: .84rem;
+  font-weight: 660;
+  text-underline-offset: .2em;
+}
+
+.live-marker-results {
+  margin-top: .95rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--border);
+}
+
+.marker-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem .9rem;
+  margin-block: .75rem;
+}
+
+.marker-rows,
+.marker-pages {
+  color: var(--muted);
+  font-size: .83rem;
+}
+
+.marker-table {
+  margin-block: .5rem .85rem;
+}
+
+.marker-table .report-table {
+  min-width: 38rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.marker-table td {
+  white-space: nowrap;
+}
+
+.run-details {
+  margin-top: .8rem;
+  color: var(--muted);
+  font-size: .84rem;
+}
+
+.run-details summary {
+  min-height: 44px;
+  padding-block: .5rem;
+  color: var(--accent-strong);
+  font-weight: 675;
+  cursor: pointer;
+}
+
+.run-details dl {
+  display: grid;
+  gap: .42rem;
+  margin: .2rem 0 .45rem;
+}
+
+.run-details dl div {
+  display: grid;
+  grid-template-columns: minmax(5rem, 8.5rem) minmax(0, 1fr);
+  gap: .6rem;
+}
+
+.run-details dt {
+  font-weight: 680;
+}
+
+.run-details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 38rem) {
+  .run-counts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

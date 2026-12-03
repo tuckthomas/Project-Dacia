@@ -6,6 +6,8 @@ publish.workspace = true
 
 [dependencies]
 axum.workspace = true
+dacia-jobs = { path = "../../crates/jobs" }
+dacia-reconstruction = { path = "../../crates/reconstruction" }
 tokio.workspace = true
 serde.workspace = true
 serde_json.workspace = true

@@ -23,7 +23,7 @@
 
 Project Dacia is a self-hosted genetic genealogy research project. Each study starts with a family tree and a simulated genome for every person. We hide one ancestor’s DNA, give the reconstruction software selected relatives’ DNA, and compare its predictions with the hidden answer. Because we know what the ancestor inherited in the simulation, we can count exactly where the software was right, where it guessed wrong, and where the family leaves a question open.
 
-The local app includes a read-only pedigree browser and a library of completed studies. Search 24 fictional profiles, follow their 35 relationships in the interactive tree, or switch to the keyboard-accessible table. In **Research reports**, choose a **Family guide** for a plain-language account or a **Technical report** for methods, counts, and limitations. Each edition has its own downloadable PDF.
+The local app includes a read-only pedigree browser, a library of completed studies, and a Rust worker that runs new reconstructions. Search 24 fictional profiles, follow their 35 relationships in the interactive tree, or switch to the keyboard-accessible table. In **Research reports**, choose a **Family guide** for a plain-language account or a **Technical report** for methods, counts, and limitations. Each edition has its own downloadable PDF. Open a family and choose **Calculate new reconstruction** to compute a fresh result from its observed synthetic relatives. You can leave the page, return to the job, and inspect its marker calls.
 
 ## Family studies
 
@@ -51,18 +51,21 @@ To stop the stack and keep its local database, run `docker compose down`. For a 
 
 ## Architecture
 
-The browser reads its demo pedigree from PostgreSQL through the Rust API. Report generation runs offline. The web app serves the saved study results and PDFs, so you can explore every example without installing a genetics engine.
+The browser reads its demo pedigree from PostgreSQL through the Rust API. The API puts reconstruction requests into PostgreSQL and immediately returns a job ID. A separate Rust worker claims one job at a time and publishes its marker calls. All three families have a built-in Mendelian method. For Elena, an operator can also configure the linked-marker AlphaPeel study using a separately installed engine. The published reports and PDFs are generated offline and remain available while a new job runs.
 
 ```mermaid
 flowchart LR
     DB[(PostgreSQL)] --> API[Rust / Axum API] --> Tree[Pedigree browser]
     Data[Synthetic pedigrees and DNA] --> Study[Offline inheritance studies]
+    API --> Queue[(PostgreSQL job queue)]
+    Queue --> Worker[Rust reconstruction worker]
+    Worker --> Calls[Live per-marker results]
     Study --> JSON[Report JSON]
     JSON --> Views[Family guide and technical web views]
     JSON --> PDF[PDF editions]
 ```
 
-The development app uses synthetic data only. Authentication, personal DNA uploads, and running inference jobs from the UI are planned. The external engines used in the research are installed separately for authorized use. [Development roadmap](docs/plan.md) · [Engine distribution policy](docs/adr/ADR-011-distribution.md)
+The development app uses synthetic data only. Authentication and personal DNA uploads are planned. The external engines used in the research are installed separately for authorized use. [Development roadmap](docs/plan.md) · [Engine distribution policy](docs/adr/ADR-011-distribution.md)
 
 ## Repository guide
 

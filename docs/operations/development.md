@@ -1,6 +1,6 @@
 # Local development
 
-This is a synthetic-only development stack. Docker Compose runs PostgreSQL, the API, Vite, and an idle worker. The API uses the checked-in generated synthetic pedigree JSON (also compiled into the API binary) and persists its demo copy in PostgreSQL. The worker does not consume jobs or perform genetic processing. There is no authentication or real-data workflow; do not expose this stack beyond local development.
+This local, single-operator stack serves built-in synthetic data. Docker Compose starts PostgreSQL, the Rust API and reconstruction worker, and the web application. PostgreSQL stores the demo pedigree, job history, attempts, and completed results. The stack binds its published ports to loopback. Authentication and real-data uploads remain outside this deployment.
 
 ## Compose quickstart
 
@@ -32,6 +32,14 @@ docker compose down
 
 This preserves the disposable local database volume for the next run. Do not use `docker compose down -v` unless intentionally deleting that local development database.
 
+## Run a reconstruction
+
+Open **Research reports**, choose a family, and use the live reconstruction controls. The native Mendelian method reports which allele copies the measured relatives force under the documented inheritance assumptions. The optional Olt linked study uses a different family cohort and reports model predictions. Each completed job returns its input version and calls for all 2,464 catalog markers. The downloadable research reports retain their original published study results. [Native algorithm and observation inputs](../../crates/reconstruction/README.md) · [Operator setup for linked Olt inference](../../experiments/linked-family-comparison/olt/live-worker/README.md)
+
+The API stores a request before returning HTTP 202. An identical request joins an active job. Submitting after completion creates a fresh run. Cancel from the live controls, or retrieve status and results using the job ID. The queue admits up to 32 active jobs. Each worker claims one compatible job at a time, executes it in a child process, and renews its database lease. Cancellation invalidates the lease. A stopped or failed worker can be replaced, with at most three attempts and a single published result per job. A worker that restarts can claim pending work as soon as the database is available. [Job API](../../api/reconstructions.openapi.json)
+
+Compose uses release-mode Rust binaries. The standard worker receives one CPU and 512 MiB of memory and connects only to the internal storage network. For linked Olt jobs, mount the operator's installation read-only into the worker, set its executable and checksum there, and set the matching checksum on the API. The API offers the linked method while a matching worker is checking in. Supply those machine-specific settings in a private Compose override and start the app with `DACIA_WORKER_COMPOSE_FILE=/absolute/path/to/override.yaml bash scripts/dev.sh`. The default deployment runs the native method without any operator files.
+
 ## Native API and web
 
 Requirements: Rust 1.90.0, Node.js 22, npm, and a local PostgreSQL database. Create a local development database and a role that can apply the demo migration. The ignored SQLx migration rollback test creates a disposable database, so its test role needs `CREATEDB`; use only a disposable development instance for that test.
@@ -42,7 +50,7 @@ In one shell, set `DATABASE_URL` to the local database URL and start the API on 
 DATABASE_URL='postgresql://<local-role>:<local-password>@127.0.0.1:5432/<local-database>' DACIA_BIND=127.0.0.1:8101 cargo run --locked -p dacia-api
 ```
 
-Without `DACIA_BIND`, the native API defaults to `127.0.0.1:8080`. In another shell, install the locked web dependencies and start Vite with its proxy target set to the API address:
+Without `DACIA_BIND`, the native API defaults to `127.0.0.1:8080`. For live jobs, also run `cargo run --locked -p dacia-worker` with the same `DATABASE_URL` as the API. In another shell, install the locked web dependencies and start Vite with its proxy target set to the API address:
 
 ```sh
 npm --prefix apps/web ci
@@ -61,4 +69,4 @@ python3 scripts/check_demo.py
 
 Run `bash scripts/check.sh` for the fixture consistency check, Rust format/Clippy/tests, and web production build. The SQLx migration rollback integration test is ignored unless a `DATABASE_URL` is supplied; it needs `CREATEDB` and must target a disposable PostgreSQL instance.
 
-The current demo is not a completed application foundation: there is no authentication, uploads, genotype storage, inference, durable queue, or worker execution. A healthy API and successful demo check do not pass G0, G1, G2, or scientific validation gates. Production deployment and real-data use remain out of scope pending the required architecture, security, privacy, and validation reviews.
+The current worker operates on the packaged synthetic cohorts. Production deployment, authentication, sample authorization, and processing user-supplied genetic files require the architecture, security, privacy, and validation reviews in the project plan.

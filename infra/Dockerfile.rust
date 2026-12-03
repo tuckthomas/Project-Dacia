@@ -6,6 +6,8 @@ RUN chown dacia:dacia /app
 COPY --chown=dacia:dacia Cargo.toml Cargo.lock ./
 COPY --chown=dacia:dacia apps/api ./apps/api
 COPY --chown=dacia:dacia apps/worker ./apps/worker
+COPY --chown=dacia:dacia crates/jobs ./crates/jobs
+COPY --chown=dacia:dacia crates/reconstruction ./crates/reconstruction
 COPY --chown=dacia:dacia fixtures/synthetic/pedigree.json ./fixtures/synthetic/pedigree.json
 USER dacia
 ENV CARGO_TARGET_DIR=/home/dacia/target
@@ -13,4 +15,4 @@ RUN --mount=type=secret,id=build_ca,uid=10001 \
     if [ -s /run/secrets/build_ca ]; then \
         export CARGO_HTTP_CAINFO=/run/secrets/build_ca CARGO_HTTP_PROXY_CAINFO=/run/secrets/build_ca; \
     fi \
-    && cargo build --locked --workspace
+    && cargo build --release --locked --workspace

@@ -18,10 +18,11 @@ services:
     build:
       context: .
       dockerfile: infra/Dockerfile.rust
-    command: ["/home/dacia/target/debug/dacia-api"]
+    command: ["/home/dacia/target/release/dacia-api"]
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER:-dacia}:${POSTGRES_PASSWORD:?Set a URL-safe password in .env}@db:5432/${POSTGRES_DB:-dacia}
       DACIA_BIND: "0.0.0.0:8080"
+      DACIA_LINKED_OLT_SHA256: ${DACIA_LINKED_OLT_SHA256:-}
     ports: ["127.0.0.1:${DACIA_API_PORT:-8100}:8080"]
     depends_on:
       db:
@@ -36,8 +37,17 @@ services:
     build:
       context: .
       dockerfile: infra/Dockerfile.rust
-    command: ["/home/dacia/target/debug/dacia-worker"]
-    network_mode: none
+    command: ["/home/dacia/target/release/dacia-worker"]
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER:-dacia}:${POSTGRES_PASSWORD:?Set a URL-safe password in .env}@db:5432/${POSTGRES_DB:-dacia}
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [storage]
+    cpus: 1.0
+    mem_limit: 512m
+    pids_limit: 96
+    init: true
   web:
     build:
       context: .
