@@ -1,6 +1,7 @@
 //! Exact Mendelian evidence for the three built-in target-masked synthetic fixtures.
 mod pedigree;
 
+use std::borrow::Cow;
 use std::collections::HashSet;
 use std::sync::OnceLock;
 
@@ -28,11 +29,20 @@ impl Embedded {
             let mut h = Sha256::new();
             h.update(b"dacia-mendelian-observations-v1\0");
             for file in [CATALOG, self.observations] {
-                h.update((file.len() as u64).to_be_bytes());
-                h.update(file.as_bytes());
+                let bytes = canonical_lf(file);
+                h.update((bytes.len() as u64).to_be_bytes());
+                h.update(&bytes);
             }
             format!("{:x}", h.finalize())
         })
+    }
+}
+
+fn canonical_lf(text: &str) -> Cow<'_, [u8]> {
+    if text.as_bytes().contains(&b'\r') {
+        Cow::Owned(text.replace("\r\n", "\n").into_bytes())
+    } else {
+        Cow::Borrowed(text.as_bytes())
     }
 }
 
@@ -232,7 +242,7 @@ pub fn reconstruct(family: &str) -> Result<Reconstruction, String> {
     let input: Snapshot =
         serde_json::from_str(data.observations).map_err(|_| "invalid embedded observations")?;
     if input.family != family
-        || format!("{:x}", Sha256::digest(CATALOG.as_bytes())) != input.catalog_sha256
+        || format!("{:x}", Sha256::digest(canonical_lf(CATALOG))) != input.catalog_sha256
     {
         return Err("embedded source identity mismatch".into());
     }

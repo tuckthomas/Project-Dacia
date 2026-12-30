@@ -1,9 +1,20 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/.."
+PYTHON_BIN=python3
+if ! command -v "$PYTHON_BIN" >/dev/null 2>&1; then
+    PYTHON_BIN=python
+fi
+if ! command -v docker >/dev/null 2>&1 || [[ -z "$(docker info --format '{{.ServerVersion}}' 2>/dev/null || true)" ]]; then
+    echo "Docker daemon unavailable; starting native local development stack..."
+    if [[ $# -eq 0 ]]; then
+        exec "$PYTHON_BIN" scripts/dev.py --native --detach
+    fi
+    exec "$PYTHON_BIN" scripts/dev.py --native "$@"
+fi
 # Create local credentials only for a new development stack.
 if [[ ! -e .env ]]; then
-    python3 - <<'PY'
+    "$PYTHON_BIN" - <<'PY'
 import os
 import secrets
 with os.fdopen(os.open('.env', os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600), 'w') as config:

@@ -46,7 +46,21 @@ During the deployed recovery check, a browser started a linked run from Elena's 
 
 ## Native API and web
 
-Requirements: Rust 1.90.0, Node.js 22, npm, and a local PostgreSQL database. Create a local development database and a role that can apply the demo migration. The ignored SQLx migration rollback test creates a disposable database, so its test role needs `CREATEDB`; use only a disposable development instance for that test.
+When Docker Desktop or the Docker daemon is unavailable (including native Windows workstations without admin elevation), start the full local stack—embedded PostgreSQL (`pgserver` in `data/dev-pgdata`), `dacia-api`, `dacia-worker`, and Vite—automatically with:
+
+```sh
+python scripts/dev.py --native --detach
+```
+
+On Windows PowerShell:
+
+```powershell
+.\scripts\dev.ps1 --detach
+```
+
+Stop the detached native stack with `python scripts/dev.py --stop` (or `.\scripts\dev.ps1 --stop`), or omit `--detach` to run attached in the current terminal. `bash scripts/dev.sh` also falls back to `scripts/dev.py --native --detach` automatically when `docker info` is unreachable.
+
+To run each process manually instead, use Rust 1.90.0, Node.js 22+, npm, and a local PostgreSQL database. Create a local development database and a role that can apply the demo migration. The ignored SQLx migration rollback test creates a disposable database, so its test role needs `CREATEDB`; use only a disposable development instance for that test.
 
 In one shell, set `DATABASE_URL` to the local database URL and start the API on port 8101:
 

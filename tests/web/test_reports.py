@@ -288,10 +288,12 @@ class ReportBrowserTests(unittest.TestCase):
                 target = next(person["label"] for person in report["pedigree"]["persons"]
                               if person["id"] == report["target_id"])
                 main.get_by_role("region", name="Relationship table", exact=True).get_by_role("button", name=target, exact=True).first.click()
-                expect(main.get_by_role("heading", name=target, level=3, exact=True)).to_be_visible()
-                main.get_by_role("button", name="Close panel").click()
+                target_name = target.rsplit(" (", maxsplit=1)[0]
+                expect(main.get_by_role("heading", name=target_name, level=3, exact=True)).to_be_visible()
                 if family == "olt":
                     self.assertEqual(target, "Elena Popescu (1932)")
+                    expect(main.get_by_text("Born 1932", exact=True)).to_be_visible()
+                main.get_by_role("button", name="Close").click()
                 family_table = main.get_by_role("region", name="Relationship table", exact=True)
                 expect(family_table.get_by_role("button", name=target, exact=True).first).to_be_visible()
                 self.assertGreater(family_table.get_by_role("row").count(), 1)
@@ -308,13 +310,18 @@ class ReportBrowserTests(unittest.TestCase):
                     if len({person["label"] for person in people}) > 1)
         distinct = list({person["label"]: person for person in pair}.values())
         page.get_by_role("button", name="Find a person").click()
-        search = page.get_by_role("searchbox", name="Search people by name or ID")
         for person in distinct[:2]:
+            all_tab = page.get_by_role("tab", name=re.compile(r"^All people"))
+            if all_tab.get_attribute("aria-selected") != "true":
+                all_tab.click()
+            search = page.get_by_role("searchbox", name="Search people by name or ID")
             search.fill(person["id"])
             results = page.get_by_role("list", name="Search results")
             profile = results.get_by_role("button", name=re.compile(rf"^{re.escape(person['label'])}(?: |$)"))
             profile.click()
-            expect(page.get_by_role("heading", name=person["label"], level=3, exact=True)).to_be_visible()
+            person_name, year_part = person["label"].rsplit(" (", maxsplit=1)
+            expect(page.get_by_role("heading", name=person_name, level=3, exact=True)).to_be_visible()
+            expect(page.get_by_text(f"Born {year_part.rstrip(')')}", exact=True)).to_be_visible()
 
     def test_previous_pdf_urls_still_serve_technical_reports(self):
         page = self.open_page()

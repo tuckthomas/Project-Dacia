@@ -54,11 +54,12 @@ function ReportCover({ report, treeHref }: { report: ResearchReport; treeHref: s
     <a className="report-back" href="/reports"><span aria-hidden="true">←</span> All reports</a>
     <header className="report-cover">
       <div className="report-cover-copy">
-        <p className="report-category">Simulated inheritance study</p>
         <h1>{report.title}</h1>
         <p className="report-subtitle">{report.subtitle}</p>
-        <a className="report-run-link" href={treeHref}>Explore family tree →</a>
-        <a className="report-run-link" href="#live-reconstruction">Run reconstruction <span aria-hidden="true">↓</span></a>
+        <div className="report-cover-links">
+          <a className="report-run-link" href={treeHref}>Explore family tree →</a>
+          <a className="report-run-link" href="#live-reconstruction">Run reconstruction <span aria-hidden="true">↓</span></a>
+        </div>
       </div>
       <dl className="report-cover-meta">
         <div><dt>Region</dt><dd>{report.region}</dd></div>

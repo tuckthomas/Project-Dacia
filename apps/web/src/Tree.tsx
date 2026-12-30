@@ -1,49 +1,49 @@
-import { useLayoutEffect, useRef, useState } from 'react';
-import type { PointerEvent, ReactNode } from 'react';
-import { nodeHeight, nodeWidth } from './pedigree';
-import type { IndexedPerson, layoutBranch } from './pedigree';
-
-type Layout = NonNullable<ReturnType<typeof layoutBranch>>;
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import type { PointerEvent } from 'react';
+import { nodeHeight, nodeWidth, splitPersonLabel } from './pedigree';
+import type { IndexedPerson, TreeLayout } from './pedigree';
 
 const initialZoom = 1;
-const standardMinZoom = 0.45;
+const defaultMinZoom = 0.2;
 const maxZoom = 1.5;
+const boardMarginX = 1200;
+const boardMarginY = 900;
 
 export function Avatar({ person, large = false }: { person: IndexedPerson; large?: boolean }) {
-  const initials = person.label.trim().split(/\s+/).slice(0, 2)
+  const { name } = splitPersonLabel(person.label);
+  const initials = name.trim().split(/\s+/).slice(0, 2)
     .map((word) => [...word][0]).join('').toUpperCase();
   return <span aria-hidden="true" className={`avatar tone-${person.order % 4}${large ? ' avatar-large' : ''}`}>{initials}</span>;
 }
 
-function Edges({ layout, scale }: { layout: Layout; scale: number }) {
-  const segments = new Map<string, ReactNode>();
-  function segment(x: number, y: number, length: number, vertical: boolean, biological: boolean) {
-    if (length === 0) return;
-    const key = `${x}:${y}:${length}:${vertical}:${biological}`;
-    segments.set(key, <span
-      key={key}
-      className={`edge${vertical ? ' edge-vertical' : ''}${biological ? '' : ' edge-other'}`}
-      style={{ left: x, top: y, [vertical ? 'height' : 'width']: length }}
-    />);
-  }
-  for (const edge of layout.relationships) {
-    const from = layout.positions.get(edge.parent_id);
-    const to = layout.positions.get(edge.child_id);
-    if (!from || !to) continue;
-    const biological = edge.kind.toLowerCase() === 'biological';
-    const fromX = from.x + (biological ? 0 : 4);
-    const toX = to.x + (biological ? 0 : 4);
-    const startY = from.y + nodeHeight;
-    const middle = Math.round((startY + to.y) / 2) + (biological ? 0 : 9);
-    segment(fromX, startY, middle - startY, true, biological);
-    segment(Math.min(fromX, toX), middle, Math.abs(fromX - toX), false, biological);
-    segment(toX, middle, to.y - middle, true, biological);
-  }
-  return <div aria-hidden="true" className="tree-edges" style={{ transform: `scale(${scale})` }}>{[...segments.values()]}</div>;
+function Connectors({ layout, unit }: { layout: TreeLayout; unit: number }) {
+  const w = Math.ceil(layout.width * unit);
+  const h = Math.ceil(layout.height * unit);
+  return (
+    <svg
+      aria-hidden="true"
+      className="tree-edges"
+      width={w}
+      height={h}
+      viewBox={`0 0 ${layout.width} ${layout.height}`}
+    >
+      {layout.segments.map((seg, idx) => (
+        <line
+          key={`${idx}:${seg.x1}:${seg.y1}:${seg.x2}:${seg.y2}`}
+          x1={seg.x1}
+          y1={seg.y1}
+          x2={seg.x2}
+          y2={seg.y2}
+          className={`tree-line${seg.union ? ' tree-line-union' : ''}${seg.dashed ? ' tree-line-other' : ''}`}
+        />
+      ))}
+    </svg>
+  );
 }
 
 interface TreeProps {
-  layout: Layout | undefined;
+  layout: TreeLayout | undefined;
+  mode: 'family' | 'pedigree';
   focus: IndexedPerson;
   selectedId: string;
   selectedFromDirectory: { id: string } | undefined;
@@ -60,113 +60,189 @@ interface PanStart {
   top: number;
 }
 
-export function Tree({ layout, focus, selectedId, selectedFromDirectory, expanded, onSelect, onToggleBranch, onShowTable }: TreeProps) {
+interface ZoomAnchor {
+  worldX: number;
+  worldY: number;
+  cursorX: number;
+  cursorY: number;
+}
+
+export function Tree({
+  layout,
+  mode,
+  focus,
+  selectedId,
+  selectedFromDirectory,
+  expanded,
+  onSelect,
+  onToggleBranch,
+  onShowTable,
+}: TreeProps) {
   const viewport = useRef<HTMLDivElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const drag = useRef<PanStart | undefined>(undefined);
-  const zoomCenter = useRef<{ x: number; y: number } | undefined>(undefined);
+  const zoomAnchor = useRef<ZoomAnchor | undefined>(undefined);
   const [zoom, setZoom] = useState(initialZoom);
-  const [minZoom, setMinZoom] = useState(standardMinZoom);
+  const [fitted, setFitted] = useState(false);
+  const [minZoom, setMinZoom] = useState(defaultMinZoom);
+  const zoomRef = useRef(zoom);
+  const minZoomRef = useRef(minZoom);
+  const padXRef = useRef(boardMarginX);
+  const padYRef = useRef(boardMarginY);
+  zoomRef.current = zoom;
+  minZoomRef.current = minZoom;
+
+  const padX = fitted ? 0 : boardMarginX;
+  const padY = fitted ? 0 : boardMarginY;
+  padXRef.current = padX;
+  padYRef.current = padY;
+
   const [panning, setPanning] = useState(false);
-  const detailWindow = useRef<{ x: number; y: number; width: number; height: number } | undefined>(undefined);
   const [unit, setUnit] = useState(1);
   const measure = useRef<HTMLSpanElement>(null);
+
   useLayoutEffect(() => {
     const element = measure.current;
     if (!element) return;
-    const sync = () => setUnit(element.getBoundingClientRect().width / 16);
+    const sync = () => setUnit(element.getBoundingClientRect().width / 16 || 1);
     sync();
     const observer = new ResizeObserver(sync);
     observer.observe(element);
     return () => observer.disconnect();
   }, [Boolean(layout)]);
-  const geometry = Math.min(1, zoom) * unit;
-  const overview = zoom < .76;
 
-  function rememberDetailWindow() {
+  // Ancestry-style scroll-wheel zoom anchored directly under the mouse pointer.
+  useEffect(() => {
     const element = viewport.current;
-    const chart = frame.current;
-    if (!element || !chart || overview) return;
-    detailWindow.current = {
-      x: (element.scrollLeft + element.clientWidth / 2 - chart.offsetLeft) / zoom,
-      y: (element.scrollTop + element.clientHeight / 2 - chart.offsetTop) / zoom,
-      width: element.clientWidth,
-      height: element.clientHeight,
-    };
-  }
+    if (!element) return;
 
-  function returnToCards(x = detailWindow.current?.x, y = detailWindow.current?.y) {
-    if (x !== undefined && y !== undefined) zoomCenter.current = { x, y };
-    setZoom(1);
-    viewport.current?.focus({ preventScroll: true });
-  }
+    function handleWheel(event: WheelEvent) {
+      if (!element) return;
+      const inFullTree = Boolean(element.closest('.tree-page'));
+      const isFocused = element.contains(document.activeElement);
+      if (!inFullTree && !event.ctrlKey && !isFocused) return;
+      if (!event.ctrlKey && Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+
+      event.preventDefault();
+      const frameEl = frame.current;
+      if (!frameEl) return;
+
+      const rect = element.getBoundingClientRect();
+      const cursorX = event.clientX - rect.left;
+      const cursorY = event.clientY - rect.top;
+      const current = zoomRef.current;
+      const factor = Math.exp(-event.deltaY * 0.0018);
+      const next = Math.round(Math.min(maxZoom, Math.max(minZoomRef.current, current * factor)) * 1000) / 1000;
+      if (next === current) return;
+
+      const originX = frameEl.offsetLeft + padXRef.current;
+      const originY = frameEl.offsetTop + padYRef.current;
+      const worldX = (element.scrollLeft + cursorX - originX) / current;
+      const worldY = (element.scrollTop + cursorY - originY) / current;
+      zoomAnchor.current = { worldX, worldY, cursorX, cursorY };
+      if (next > current) setFitted(false);
+      zoomRef.current = next;
+      setZoom(next);
+    }
+
+    element.addEventListener('wheel', handleWheel, { passive: false });
+    return () => element.removeEventListener('wheel', handleWheel);
+  }, [Boolean(layout)]);
 
   useLayoutEffect(() => {
     const element = viewport.current;
-    const chart = frame.current;
-    if (!element || !chart || !layout) return;
-    const center = zoomCenter.current;
-    if (center) {
-      zoomCenter.current = undefined;
+    const frameEl = frame.current;
+    if (!element || !frameEl || !layout) return;
+    const anchor = zoomAnchor.current;
+    if (anchor) {
+      zoomAnchor.current = undefined;
+      const originX = frameEl.offsetLeft + padX;
+      const originY = frameEl.offsetTop + padY;
       element.scrollTo(
-        center.x * zoom + chart.offsetLeft - element.clientWidth / 2,
-        center.y * zoom - element.clientHeight / 2,
+        anchor.worldX * zoom + originX - anchor.cursorX,
+        anchor.worldY * zoom + originY - anchor.cursorY,
       );
     }
-  }, [layout, zoom]);
+  }, [layout, zoom, unit, padX, padY]);
+
+  function centerOnPerson(personId: string, targetZoom = zoomRef.current) {
+    const element = viewport.current;
+    const frameEl = frame.current;
+    if (!element || !frameEl || !layout) return;
+    const pos = layout.positions.get(personId);
+    if (!pos) return;
+    const worldX = pos.x * unit;
+    const worldY = (pos.y + nodeHeight / 2) * unit;
+    setFitted(false);
+    if (targetZoom !== zoomRef.current) {
+      zoomAnchor.current = {
+        worldX,
+        worldY,
+        cursorX: element.clientWidth / 2,
+        cursorY: element.clientHeight / 2,
+      };
+      zoomRef.current = targetZoom;
+      setZoom(targetZoom);
+    } else {
+      const originX = frameEl.offsetLeft + boardMarginX;
+      const originY = frameEl.offsetTop + boardMarginY;
+      element.scrollTo(
+        worldX * targetZoom + originX - element.clientWidth / 2,
+        worldY * targetZoom + originY - element.clientHeight / 2,
+      );
+    }
+  }
 
   useLayoutEffect(() => {
-    const element = viewport.current;
-    const chart = frame.current;
     const personId = selectedFromDirectory?.id ?? focus.id;
-    const person = [...(chart?.querySelectorAll<HTMLElement>('[data-person]') ?? [])]
-      .find((node) => node.dataset.person === personId);
-    if (overview && selectedFromDirectory) {
-      const position = layout?.positions.get(personId);
-      if (position) { zoomCenter.current = { x: position.x * unit, y: (position.y + nodeHeight / 2) * unit }; setZoom(1); }
-      return;
-    }
-    if (!element || !chart || !person) return;
-    const bounds = person.getBoundingClientRect();
-    const viewportBounds = element.getBoundingClientRect();
-    const centeredLeft = element.scrollLeft + bounds.left + bounds.width / 2 - viewportBounds.left - element.clientWidth / 2;
-    const centeredTop = element.scrollTop + bounds.top + bounds.height / 2 - viewportBounds.top - element.clientHeight / 2;
-    element.scrollTo(centeredLeft, centeredTop);
-  }, [focus.id, selectedFromDirectory, Boolean(layout)]);
+    centerOnPerson(personId, selectedFromDirectory ? Math.max(1, zoomRef.current) : zoomRef.current);
+  }, [focus.id, mode, selectedFromDirectory, Boolean(layout)]);
 
-  function changeZoom(value: number) {
-    const next = Math.min(maxZoom, Math.max(minZoom, value));
-    if (next === zoom) return;
-    if (next < .76) rememberDetailWindow();
+  function stepZoom(delta: number) {
     const element = viewport.current;
-    const chart = frame.current;
-    if (element && chart) {
-      zoomCenter.current = {
-        x: (element.scrollLeft + element.clientWidth / 2 - chart.offsetLeft) / zoom,
-        y: (element.scrollTop + element.clientHeight / 2) / zoom,
+    const frameEl = frame.current;
+    const current = zoomRef.current;
+    const next = Math.round(Math.min(maxZoom, Math.max(minZoomRef.current, current + delta)) * 1000) / 1000;
+    if (next === current) return;
+    setFitted(false);
+    if (element && frameEl) {
+      const originX = frameEl.offsetLeft + padX;
+      const originY = frameEl.offsetTop + padY;
+      zoomAnchor.current = {
+        worldX: (element.scrollLeft + element.clientWidth / 2 - originX) / current,
+        worldY: (element.scrollTop + element.clientHeight / 2 - originY) / current,
+        cursorX: element.clientWidth / 2,
+        cursorY: element.clientHeight / 2,
       };
     }
+    zoomRef.current = next;
     setZoom(next);
   }
 
   function fitTree() {
     const element = viewport.current;
     if (!layout || !element) return;
-    const fits = Math.min(element.clientWidth / (layout.width * unit), element.clientHeight / (layout.height * unit), maxZoom);
-    const next = Math.floor(fits * 1000) / 1000;
-    if (next <= 0) return;
-    rememberDetailWindow();
-    zoomCenter.current = {
-      x: layout.width * unit / 2,
-      y: layout.height * unit / 2,
+    const fits = Math.min(
+      (element.clientWidth - 24) / (layout.width * unit),
+      (element.clientHeight - 24) / (layout.height * unit),
+      1,
+    );
+    const next = Math.max(0.05, Math.floor(fits * 1000) / 1000);
+    setMinZoom(Math.min(defaultMinZoom, next));
+    setFitted(true);
+    zoomAnchor.current = {
+      worldX: (layout.width * unit) / 2,
+      worldY: (layout.height * unit) / 2,
+      cursorX: element.clientWidth / 2,
+      cursorY: element.clientHeight / 2,
     };
-    setMinZoom(Math.min(standardMinZoom, next));
-    if (next === zoom) {
-      zoomCenter.current = undefined;
-      element.scrollTo((element.scrollWidth - element.clientWidth) / 2, (element.scrollHeight - element.clientHeight) / 2);
-    } else {
-      setZoom(next);
-    }
+    zoomRef.current = next;
+    setZoom(next);
+  }
+
+  function centerFocus() {
+    centerOnPerson(focus.id, initialZoom);
+    viewport.current?.focus({ preventScroll: true });
   }
 
   function startPan(event: PointerEvent<HTMLDivElement>) {
@@ -192,92 +268,157 @@ export function Tree({ layout, focus, selectedId, selectedFromDirectory, expande
   }
 
   if (!layout) {
-    return <div className="state-panel">
-      <h3>This branch can’t be drawn</h3>
-      <p>It contains a circular parent–child path. Open the table to inspect the individual relationships.</p>
-      <button className="text-button" type="button" onClick={onShowTable}>Show relationship table <span aria-hidden="true">→</span></button>
-    </div>;
+    return (
+      <div className="state-panel">
+        <h3>This branch can’t be drawn</h3>
+        <p>It contains a circular parent–child path. Open the relationship table to inspect individual links.</p>
+        <button className="text-button" type="button" onClick={onShowTable}>
+          Show relationship table <span aria-hidden="true">→</span>
+        </button>
+      </div>
+    );
   }
 
-  return <>
-    <div className="tree-toolbar" data-overview={overview}>
-      <p className="tree-focus"><span className="icon icon-focus" aria-hidden="true" /> {overview ? 'Overview · Choose an area to zoom in' : <>Focus <strong>{focus.label}</strong></>}</p>
-      <div className="zoom-controls" role="group" aria-label="Tree zoom">
-        <button type="button" className="zoom-step" disabled={zoom <= minZoom} onClick={() => changeZoom(zoom - 0.12)} aria-label="Zoom out">−</button>
-        <output aria-label="Zoom level">{Math.round(zoom * 100)}%</output>
-        <button type="button" className="zoom-step" disabled={zoom >= maxZoom} onClick={() => changeZoom(zoom + 0.12)} aria-label="Zoom in">+</button>
-        <button type="button" className="fit-button" onClick={fitTree}><span className="icon icon-fit" aria-hidden="true" /> Fit tree</button>
-        {overview && <button type="button" className="fit-button" onClick={() => returnToCards()}>Actual size</button>}
-      </div>
-    </div>
-    <div
-      aria-label="Family tree canvas"
-      aria-describedby="tree-instructions"
-      className={`tree-viewport${overview ? ' is-overview' : ''}${panning ? ' is-panning' : ''}`}
-      ref={viewport}
-      role="region"
-      tabIndex={0}
-      onPointerDown={startPan}
-      onPointerMove={movePan}
-      onPointerUp={stopPan}
-      onPointerCancel={stopPan}
-      onLostPointerCapture={stopPan}
-    >
-      <span className="tree-unit" aria-hidden="true" ref={measure} />
-      <div className="tree-frame" ref={frame} style={{ width: Math.ceil(layout.width * zoom * unit), height: Math.ceil(layout.height * zoom * unit) }}>
-        <div className={`tree-chart${overview ? ' tree-overview' : ''}`} style={{ width: layout.width * geometry, height: layout.height * geometry, transform: `scale(${Math.max(1, zoom)})` }}>
-          <Edges layout={layout} scale={geometry} />
-          {layout.nodes.map((person) => {
-            const position = layout.positions.get(person.id);
-            const open = expanded.has(person.id);
-            if (!position) return null;
-            const bounds = { left: (position.x - nodeWidth / 2) * geometry, top: position.y * geometry, width: nodeWidth * geometry, height: nodeHeight * geometry };
-            if (overview) return <span key={person.id} className="overview-marker" aria-hidden="true" style={bounds} />;
-            return <div key={person.id} className="tree-node" data-person={person.id} style={bounds}>
-              <button
-                type="button"
-                className="profile-node"
-                aria-label={person.label}
-                aria-pressed={person.id === selectedId}
-                onClick={() => onSelect(person.id)}
-              >
-                {zoom >= 1 && <Avatar person={person} />}
-                <span className="node-name">{person.label}</span>
-              </button>
-              {onToggleBranch && person.children.length > 0 && <button
-                type="button"
-                className="branch-toggle"
-                aria-label={`${open ? 'Collapse' : 'Expand'} children of ${person.label}`}
-                aria-expanded={open}
-                onClick={() => onToggleBranch(person.id)}
-              ><span aria-hidden="true">{open ? '−' : '+'}</span></button>}
-            </div>;
-          })}
-          {overview && detailWindow.current && <span className="overview-window" aria-hidden="true" style={{
-            left: (detailWindow.current.x - detailWindow.current.width / 2) * zoom,
-            top: (detailWindow.current.y - detailWindow.current.height / 2) * zoom,
-            width: detailWindow.current.width * zoom,
-            height: detailWindow.current.height * zoom,
-          }} />}
+  const hasNonBiological = layout.relationships.some((edge) => edge.kind.toLowerCase() !== 'biological');
+  const chartW = Math.ceil(layout.width * unit);
+  const chartH = Math.ceil(layout.height * unit);
+
+  return (
+    <div className="tree-canvas-shell">
+      <div
+        aria-label="Family tree canvas"
+        aria-describedby="tree-instructions"
+        className={`tree-viewport${panning ? ' is-panning' : ''}`}
+        ref={viewport}
+        role="region"
+        tabIndex={0}
+        onPointerDown={startPan}
+        onPointerMove={movePan}
+        onPointerUp={stopPan}
+        onPointerCancel={stopPan}
+        onLostPointerCapture={stopPan}
+      >
+        <span className="tree-unit" aria-hidden="true" ref={measure} />
+        <div
+          className="tree-frame"
+          ref={frame}
+          style={{
+            width: Math.ceil(chartW * zoom) + padX * 2,
+            height: Math.ceil(chartH * zoom) + padY * 2,
+          }}
+        >
+          <div
+            className="tree-chart"
+            style={{
+              left: padX,
+              top: padY,
+              width: chartW,
+              height: chartH,
+              transform: zoom === 1 ? undefined : `scale(${zoom})`,
+            }}
+          >
+            <Connectors layout={layout} unit={unit} />
+            {layout.nodes.map((person) => {
+              const position = layout.positions.get(person.id);
+              if (!position) return null;
+              const open = expanded.has(person.id);
+              const { name, year } = splitPersonLabel(person.label);
+              const childCount = new Set(person.children.map((e) => e.child_id)).size;
+              const isFocus = person.id === focus.id;
+              const bounds = {
+                left: (position.x - nodeWidth / 2) * unit,
+                top: position.y * unit,
+                width: nodeWidth * unit,
+                height: nodeHeight * unit,
+              };
+
+              return (
+                <div
+                  key={person.id}
+                  className={`tree-node${isFocus ? ' is-focus' : ''}`}
+                  data-person={person.id}
+                  style={bounds}
+                >
+                  <button
+                    type="button"
+                    className="profile-node"
+                    aria-label={person.label}
+                    aria-pressed={person.id === selectedId}
+                    onClick={() => onSelect(person.id)}
+                  >
+                    <Avatar person={person} />
+                    <span className="node-text">
+                      <span className="node-name">{name}</span>
+                      {(year || childCount > 0) && (
+                        <span className="node-meta">
+                          {year ? `b. ${year}` : `${childCount} ${childCount === 1 ? 'child' : 'children'}`}
+                        </span>
+                      )}
+                    </span>
+                  </button>
+                  {mode === 'family' && onToggleBranch && person.children.length > 0 && (
+                    <button
+                      type="button"
+                      className="branch-toggle"
+                      aria-label={`${open ? 'Collapse' : 'Expand'} children of ${person.label}`}
+                      aria-expanded={open}
+                      onClick={() => onToggleBranch(person.id)}
+                    >
+                      <span aria-hidden="true">{open ? '−' : '+'}</span>
+                    </button>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
-        {overview && <button type="button" className="overview-surface" aria-label="Explore this area at actual size" onClick={event => {
-          const chart = frame.current?.querySelector('.tree-chart')?.getBoundingClientRect();
-          if (!chart || event.detail === 0) { returnToCards(); return; }
-          const x = (event.clientX - chart.x) / zoom;
-          const y = (event.clientY - chart.y) / zoom;
-          returnToCards(Math.max(0, Math.min(layout.width * unit, x)), Math.max(0, Math.min(layout.height * unit, y)));
-        }} />}
+      </div>
+
+      <p className="sr-only" id="tree-instructions">
+        Use the scroll wheel to zoom in or out, drag freely in any direction to pan the board, or tab to any person card to inspect their family.
+      </p>
+
+      <div className="tree-overlay-controls">
+        <div className="zoom-controls" role="group" aria-label="Tree zoom">
+          <button
+            type="button"
+            className="zoom-step"
+            disabled={zoom <= minZoom}
+            onClick={() => stepZoom(-0.15)}
+            aria-label="Zoom out"
+          >
+            −
+          </button>
+          <output aria-label="Zoom level">{Math.round(zoom * 100)}%</output>
+          <button
+            type="button"
+            className="zoom-step"
+            disabled={zoom >= maxZoom}
+            onClick={() => stepZoom(0.15)}
+            aria-label="Zoom in"
+          >
+            +
+          </button>
+          <button type="button" className="fit-button" onClick={fitTree}>
+            Fit
+          </button>
+          <button
+            type="button"
+            className="fit-button"
+            aria-label={`Center on ${splitPersonLabel(focus.label).name}`}
+            onClick={centerFocus}
+          >
+            <span className="icon icon-focus" aria-hidden="true" /> Center
+          </button>
+        </div>
+
+        {hasNonBiological && (
+          <div className="edge-legend" aria-label="Relationship line key">
+            <span><i aria-hidden="true" /> Biological</span>
+            <span><i className="legend-dashed" aria-hidden="true" /> Non-biological</span>
+          </div>
+        )}
       </div>
     </div>
-    <p className="sr-only" id="tree-instructions">{overview
-      ? 'Choose an area to zoom to readable cards. Actual size returns to your previous location. Find a person opens the searchable directory.'
-      : 'Scroll or drag to move the tree. Tab to a profile or a branch toggle. Use the relationship table for a text view.'}</p>
-    <div className="tree-footer">
-      <div className="edge-legend" aria-label="Relationship legend">
-        {layout.relationships.some((edge) => edge.kind.toLowerCase() === 'biological') && <span><i aria-hidden="true" /> Biological</span>}
-        {layout.relationships.some((edge) => edge.kind.toLowerCase() !== 'biological') && <span><i className="legend-dashed" aria-hidden="true" /> Other</span>}
-      </div>
-      <span className="pan-help">Scroll or drag to explore</span>
-    </div>
-  </>;
+  );
 }

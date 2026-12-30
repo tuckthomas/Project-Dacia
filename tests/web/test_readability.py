@@ -2,6 +2,7 @@
 import json
 import os
 from pathlib import Path
+import re
 import unittest
 from urllib.parse import urlsplit
 
@@ -76,14 +77,20 @@ class ReadableWorkspaceTests(unittest.TestCase):
                     expect(first_name).to_be_attached()
                     self.assertGreaterEqual(first_name.evaluate("e=>parseFloat(getComputedStyle(e).fontSize)"), 20)
                     self.assert_readable(page)
-                    page.get_by_role("button", name="Fit tree").click()
+                    page.get_by_role("button", name="Fit", exact=True).click()
+                    expect(canvas.locator(".node-name").first).to_be_attached()
+                    page.get_by_role("button", name=re.compile(r"^Center on ")).click()
                     self.assert_readable(page)
-                    navigator = canvas.get_by_role("button", name="Explore this area at actual size")
-                    if navigator.is_visible():
-                        self.assertGreaterEqual(navigator.bounding_box()["height"], 44)
-                        expect(canvas.locator(".profile-node")).to_have_count(0)
-                        navigator.click()
-                        expect(canvas.locator(".node-name").first).to_be_attached()
+                    options = page.get_by_role("button", name="Options")
+                    if options.is_visible():
+                        options.click()
+                    page.get_by_role("button", name="Pedigree", exact=True).click()
+                    self.assert_canvas_space(page)
+                    expect(canvas.locator(".node-name").first).to_be_visible()
+                    self.assert_readable(page)
+                    if options.is_visible():
+                        options.click()
+                    page.get_by_role("button", name="Family", exact=True).click()
                     page.get_by_role("button", name="Find a person").click()
                     expect(page.get_by_role("searchbox")).to_be_focused()
                     self.assert_readable(page)
@@ -154,13 +161,13 @@ class ReadableWorkspaceTests(unittest.TestCase):
             self.assertEqual(page.evaluate("getComputedStyle(document.documentElement).fontSize"), "32px")
             self.assert_readable(page)
             if path.startswith("/trees/"):
-                options = page.get_by_role("button", name="Tree options")
+                options = page.get_by_role("button", name="Options")
                 options.click()
                 page.get_by_role("button", name="Table", exact=True).press("Enter")
                 expect(options).to_be_focused()
             else:
                 page.get_by_role("link", name="Explore family tree").click()
-                page.get_by_role("button", name="Tree options").click()
+                page.get_by_role("button", name="Options").click()
                 page.get_by_role("link", name="Read study").click()
                 expect(page.get_by_role("tab", name="Technical report")).to_have_attribute("aria-selected", "true")
 
@@ -187,7 +194,7 @@ class ReadableWorkspaceTests(unittest.TestCase):
         self.assertTrue(any("future-action-label" in issue for issue in problems))
         self.assertTrue(any("future-prose" in issue for issue in problems))
         self.assertTrue(any("input" in issue for issue in problems))
-        page.get_by_role("button", name="Close panel").click()
+        page.get_by_role("button", name="Close").click()
         page.add_style_tag(content=".tree-page .tree-viewport {flex:none;width:55vw;height:32vh}")
         with self.assertRaises(AssertionError):
             self.assert_canvas_space(page)

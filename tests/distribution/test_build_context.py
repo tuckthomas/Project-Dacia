@@ -89,9 +89,12 @@ class BuildContextTests(unittest.TestCase):
         if shutil.which("docker") is None:
             self.skipTest("BuildKit check requires a local Docker daemon")
         status = subprocess.run(
-            ["docker", "info", "--format", "{{.ServerVersion}}"], capture_output=True, timeout=15
+            ["docker", "info", "--format", "{{.ServerVersion}}"],
+            capture_output=True,
+            text=True,
+            timeout=15,
         )
-        if status.returncode:
+        if status.returncode or not status.stdout.strip():
             self.skipTest("local Docker daemon unavailable")
 
         # Use a disposable context with inert text in every file, including the

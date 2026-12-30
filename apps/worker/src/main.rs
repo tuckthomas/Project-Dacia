@@ -216,15 +216,19 @@ async fn run_job(
 async fn run_mendelian(executable: &Path, family: &str) -> Result<Value, ()> {
     // The executable and arguments come from this binary and its embedded family list.
     // Dropping the computation on cancellation, timeout or shutdown kills the child.
-    let mut child = Command::new(executable)
+    let mut command = Command::new(executable);
+    command
         .args(["--compute", family])
         .env_clear()
         .stdin(Stdio::null())
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
-        .kill_on_drop(true)
-        .spawn()
-        .map_err(|_| ())?;
+        .kill_on_drop(true);
+    #[cfg(windows)]
+    if let Some(root) = env::var_os("SystemRoot") {
+        command.env("SystemRoot", root);
+    }
+    let mut child = command.spawn().map_err(|_| ())?;
     let mut bytes = Vec::new();
     child
         .stdout

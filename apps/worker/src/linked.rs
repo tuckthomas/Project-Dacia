@@ -2,14 +2,13 @@
 use serde::Deserialize;
 use serde_json::Value;
 use sha2::{Digest, Sha256};
+use std::{env, fs, io::Read, path::Path, sync::OnceLock};
+#[cfg(unix)]
 use std::{
-    env, fs,
-    io::Read,
     os::unix::fs::{MetadataExt, PermissionsExt},
-    path::Path,
     process::Stdio,
-    sync::OnceLock,
 };
+#[cfg(unix)]
 use tokio::{io::AsyncReadExt, process::Command};
 
 const MAX_LAUNCHER_BYTES: u64 = 1024 * 1024;
@@ -40,10 +39,11 @@ impl Runner {
             return Err("invalid linked adapter configuration".into());
         }
         let metadata = fs::symlink_metadata(path).map_err(|_| "linked adapter unavailable")?;
-        if !metadata.is_file()
-            || metadata.mode() & 0o111 == 0
-            || metadata.len() > MAX_LAUNCHER_BYTES
-        {
+        #[cfg(unix)]
+        let is_executable = metadata.mode() & 0o111 != 0;
+        #[cfg(not(unix))]
+        let is_executable = false;
+        if !metadata.is_file() || !is_executable || metadata.len() > MAX_LAUNCHER_BYTES {
             return Err("expected a bounded, executable linked adapter file".into());
         }
         let file = fs::File::open(path).map_err(|_| "linked adapter unavailable")?;
@@ -99,15 +99,24 @@ impl Runner {
 
     async fn invoke(&self, args: &[&str], limit: u64) -> Result<Value, String> {
         // Retain the verified bytes even if another deployment replaces the install.
-        let work = tempfile::Builder::new()
-            .prefix("dacia-linked-")
-            .permissions(fs::Permissions::from_mode(0o700))
+        let mut builder = tempfile::Builder::new();
+        builder.prefix("dacia-linked-");
+        #[cfg(unix)]
+        builder.permissions(fs::Permissions::from_mode(0o700));
+        let work = builder
             .tempdir()
             .map_err(|_| "cannot create private job directory")?;
         let executable = work.path().join("adapter");
         fs::write(&executable, &self.launcher).map_err(|_| "cannot stage adapter")?;
+        #[cfg(unix)]
         fs::set_permissions(&executable, fs::Permissions::from_mode(0o500))
             .map_err(|_| "cannot prepare adapter")?;
+        #[cfg(not(unix))]
+        {
+            let _ = (args, limit);
+            Err("linked adapter execution requires a Unix worker".into())
+        }
+        #[cfg(unix)]
         let mut child = Command::new(executable)
             .args(args)
             .current_dir(work.path())
@@ -124,28 +133,31 @@ impl Runner {
             .kill_on_drop(true)
             .spawn()
             .map_err(|_| "could not start linked adapter")?;
-        let stdout = child
-            .stdout
-            .take()
-            .ok_or("linked adapter has no output stream")?;
-        let mut output = Vec::new();
-        stdout
-            .take(limit + 1)
-            .read_to_end(&mut output)
-            .await
-            .map_err(|_| "could not read linked result")?;
-        if output.len() as u64 > limit {
-            return Err("linked result exceeds size limit".into());
-        }
-        if !child
-            .wait()
-            .await
-            .map_err(|_| "linked adapter wait failed")?
-            .success()
+        #[cfg(unix)]
         {
-            return Err("linked adapter failed".into());
+            let stdout = child
+                .stdout
+                .take()
+                .ok_or("linked adapter has no output stream")?;
+            let mut output = Vec::new();
+            stdout
+                .take(limit + 1)
+                .read_to_end(&mut output)
+                .await
+                .map_err(|_| "could not read linked result")?;
+            if output.len() as u64 > limit {
+                return Err("linked result exceeds size limit".into());
+            }
+            if !child
+                .wait()
+                .await
+                .map_err(|_| "linked adapter wait failed")?
+                .success()
+            {
+                return Err("linked adapter failed".into());
+            }
+            serde_json::from_slice(&output).map_err(|_| "invalid linked adapter JSON".into())
         }
-        serde_json::from_slice(&output).map_err(|_| "invalid linked adapter JSON".into())
     }
 }
 
@@ -268,6 +280,7 @@ mod tests {
         assert!(call.validate(&marker).is_err());
     }
 
+    #[cfg(unix)]
     #[test]
     fn adapter_is_pinned_to_the_bytes_loaded_at_startup() {
         let dir = tempfile::tempdir().unwrap();
