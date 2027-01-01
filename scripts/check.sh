@@ -3,12 +3,6 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 python3 scripts/generate_synthetic_pedigree.py | diff -u fixtures/synthetic/pedigree.json -
 cargo fmt --all -- --check
-# Show Cargo's required lockfile changes when a locked check fails in CI.
-if [[ "${GITHUB_ACTIONS:-}" == true ]] && ! cargo metadata --locked --format-version 1 >/dev/null; then
-    cargo metadata --format-version 1 >/dev/null
-    git diff -- Cargo.lock
-    exit 1
-fi
 cargo clippy --locked --workspace --all-targets -- -D warnings
 cargo test --locked --workspace
 if [[ -n "${DATABASE_URL:-}" ]]; then
