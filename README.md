@@ -1,6 +1,9 @@
 <div align="center">
 
-  <p><em>[Project Dacia logo placeholder]</em></p>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="apps/web/public/brand/logo-dark.svg">
+    <img src="apps/web/public/brand/logo-light.svg" alt="Project Dacia – Dacian Draco" width="144" height="144">
+  </picture>
   <h1>Project Dacia</h1>
   <p><strong>How much of an ancestor’s DNA can we recover from the relatives they left behind?</strong></p>
 
