@@ -7,6 +7,7 @@ COPY --chown=dacia:dacia Cargo.toml Cargo.lock ./
 COPY --chown=dacia:dacia apps/api ./apps/api
 COPY --chown=dacia:dacia apps/worker ./apps/worker
 COPY --chown=dacia:dacia crates/jobs ./crates/jobs
+COPY --chown=dacia:dacia crates/postgres ./crates/postgres
 COPY --chown=dacia:dacia crates/reconstruction ./crates/reconstruction
 COPY --chown=dacia:dacia fixtures/synthetic/pedigree.json ./fixtures/synthetic/pedigree.json
 USER dacia

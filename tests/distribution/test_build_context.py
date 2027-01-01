@@ -27,6 +27,8 @@ BUILD_INPUTS = {
     "crates/jobs/Cargo.toml",
     "crates/jobs/src/lib.rs",
     "crates/jobs/src/tests.rs",
+    "crates/postgres/Cargo.toml",
+    "crates/postgres/src/lib.rs",
     "crates/reconstruction/Cargo.toml",
     "crates/reconstruction/src/lib.rs",
     "crates/reconstruction/src/pedigree.rs",

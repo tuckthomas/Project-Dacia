@@ -6,7 +6,7 @@ const SCHEMA: &str = "draft-fixture-1";
 const READ_TIMEOUT: Duration = Duration::from_secs(2);
 const GENERATED_FIXTURE: &[u8] = include_bytes!("../../../fixtures/synthetic/pedigree.json");
 
-static MIGRATOR: Migrator = sqlx::migrate!();
+static MIGRATOR: Migrator = sqlx::migrate!("./migrations");
 
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
