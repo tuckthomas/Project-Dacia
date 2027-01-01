@@ -1,5 +1,5 @@
 [workspace]
-members = ["apps/api", "apps/worker", "crates/jobs", "crates/reconstruction"]
+members = ["apps/api", "apps/worker", "crates/jobs", "crates/postgres", "crates/reconstruction"]
 resolver = "2"
 
 [workspace.package]
@@ -12,4 +12,4 @@ axum = "0.8"
 tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "signal", "time", "process", "io-util"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-sqlx = { version = "0.8.6", default-features = false, features = ["json", "macros", "migrate", "postgres", "runtime-tokio"] }
+sqlx = { package = "dacia-postgres", path = "crates/postgres" }
